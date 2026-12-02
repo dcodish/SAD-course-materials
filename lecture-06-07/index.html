@@ -16,7 +16,7 @@
       <div class="course">ניתוח ועיצוב מערכות מידע</div>
       <h1>תרשים מחלקות — Class Diagram</h1>
       <div class="lecture-no">הרצאה 6-7</div>
-      <div class="updated">עודכן: 28.11.2026</div>
+      <div class="updated">עודכן: 02.12.2026</div>
     </section>
     <section class="toc-slide" data-slug="toc">
       <h1>סדר היום</h1>
@@ -6316,6 +6316,129 @@
         במערך בעמודה, כך שגם זה אינו חוק טבע — אבל בקורס נדרוש פירוק.)
       </aside>
     <div class="acro-footer"><span class="acro"><span class="en">UML</span> = <span class="en">Unified Modeling Language</span> · שפת מידול אחידה</span></div>
+    </section>
+    <section data-slug="class-not-enum">
+      <div class="sdlc-chip" title="שלב 5 מתוך 8 ב-SDLC"><span class="sdlc-chip-dot"></span>עיצוב</div>
+      <style>
+        section[data-slug="class-not-enum"] svg text:not([direction="rtl"]) { direction: ltr; }
+        section[data-slug="class-not-enum"] > .body { display:flex; flex-direction:column; gap:10px; }
+        section[data-slug="class-not-enum"] .row{ flex:1 1 auto; min-height:0; display:grid;
+          grid-template-columns:0.85fr 1.1fr 1.15fr; gap:12px; }
+        section[data-slug="class-not-enum"] .pn{ border-radius:14px; padding:7px 11px; display:flex;
+          flex-direction:column; gap:6px; min-height:0; }
+        section[data-slug="class-not-enum"] .pn.bad{ background:#FBEAEA; border:2px solid var(--red); }
+        section[data-slug="class-not-enum"] .pn.good{ background:#EAF6EC; border:2px solid var(--green); }
+        section[data-slug="class-not-enum"] .pn .h{ flex:0 0 auto; font-size:16px; font-weight:800; }
+        section[data-slug="class-not-enum"] .pn.bad .h{ color:var(--red); }
+        section[data-slug="class-not-enum"] .pn.good .h{ color:var(--green); }
+        section[data-slug="class-not-enum"] .pn .h small{ display:block; font-size:12.5px; font-weight:600; color:var(--muted); }
+        section[data-slug="class-not-enum"] .pn svg{ display:block; width:100%; height:auto; max-height:100%;
+          flex:1 1 auto; min-height:0; }
+        section[data-slug="class-not-enum"] .cap{ flex:0 0 auto; background:#fff; border-radius:8px; padding:5px 9px;
+          font-size:13px; line-height:1.4; color:var(--body); }
+        section[data-slug="class-not-enum"] .pn.bad .cap{ border-right:4px solid var(--red); }
+        section[data-slug="class-not-enum"] .pn.good .cap{ border-right:4px solid var(--green); }
+        section[data-slug="class-not-enum"] .cap b{ color:var(--dark-blue); }
+        section[data-slug="class-not-enum"] .why{ flex:0 0 auto; background:var(--card-bg);
+          border:2px solid var(--card-border); border-radius:12px; padding:6px 13px; }
+        section[data-slug="class-not-enum"] .why .lbl{ font-weight:800; color:var(--muted); font-size:13.5px; }
+        section[data-slug="class-not-enum"] .why ul{ list-style:none; margin:2px 0 0; padding:0; display:grid;
+          grid-template-columns:repeat(3,1fr); gap:8px; }
+        section[data-slug="class-not-enum"] .why li{ position:relative; padding-inline-start:16px; font-size:12.5px;
+          line-height:1.35; color:var(--body); }
+        section[data-slug="class-not-enum"] .why li::before{ content:"✗"; position:absolute; inset-inline-start:0;
+          color:var(--red); font-weight:800; }
+        section[data-slug="class-not-enum"] .why li b{ color:var(--dark-blue); }
+      </style>
+      <h1>יש מחלקה? אין <span class="en">enum</span></h1>
+      <div class="subtitle">לבגד יש עד שלושה צבעים. ברגע שהצבע הוא <b>מחלקה</b>, אין לו גם <span class="en">«enumeration»</span></div>
+      <div class="body">
+
+        <div class="row">
+
+          <div class="pn bad">
+            <div class="h">✗ שלוש תכונות<small>הניסיון הראשון</small></div>
+            <svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" role="img"
+                 aria-label="A Clothing class with three colour attributes">
+              <rect x="20" y="20" width="220" height="110" fill="#fff" stroke="#3b82f6" stroke-width="1.8"/>
+              <rect x="20" y="20" width="220" height="30" fill="#1e40af"/>
+              <text x="130" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="'Segoe UI',Arial,sans-serif">Clothing</text>
+              <text x="30" y="70" font-size="12" fill="#1e293b" font-family="Consolas,monospace">+ size : String</text>
+              <rect x="26" y="77" width="208" height="48" fill="#FBEAEA" stroke="#C62828" stroke-width="1.3"/>
+              <text x="32" y="92" font-size="12" font-weight="700" fill="#C62828" font-family="Consolas,monospace">+ color1 : String</text>
+              <text x="32" y="106" font-size="12" font-weight="700" fill="#C62828" font-family="Consolas,monospace">+ color2 : String</text>
+              <text x="32" y="120" font-size="12" font-weight="700" fill="#C62828" font-family="Consolas,monospace">+ color3 : String</text>
+            </svg>
+            <div class="cap">ומה עם בגד ב<b>ארבעה</b> צבעים? וזו רשימה מפוזרת על שלוש תכונות: הפרת <span class="en">1ONF</span>.
+              הפתרון: <b>מחלקת צבע</b>.</div>
+          </div>
+
+          <div class="pn bad">
+            <div class="h">✗ מחלקה וגם <span class="en">enum</span><small>הטעות שחוזרת בכל סמסטר</small></div>
+            <svg viewBox="0 0 330 150" xmlns="http://www.w3.org/2000/svg" role="img"
+                 aria-label="A Color class whose name is typed by a ColorName enumeration with the same values">
+              <rect x="6" y="28" width="160" height="80" fill="#fff" stroke="#3b82f6" stroke-width="1.8"/>
+              <rect x="6" y="28" width="160" height="28" fill="#1e40af"/>
+              <text x="86" y="47" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff" font-family="'Segoe UI',Arial,sans-serif">Color</text>
+              <rect x="11" y="63" width="150" height="18" fill="#FBEAEA" stroke="#C62828" stroke-width="1.2"/>
+              <text x="15" y="76" font-size="11.5" font-weight="700" fill="#C62828" font-family="Consolas,monospace">+ name : ColorName</text>
+              <text x="15" y="98" font-size="11.5" fill="#1e293b" font-family="Consolas,monospace">+ hexCode : String</text>
+              <rect x="190" y="10" width="134" height="130" fill="#f8fafc" stroke="#C62828" stroke-width="1.6" stroke-dasharray="5 3"/>
+              <rect x="190" y="10" width="134" height="38" fill="#475569"/>
+              <text x="257" y="25" text-anchor="middle" font-size="10" fill="#fff" font-family="'Segoe UI',Arial,sans-serif">«enumeration»</text>
+              <text x="257" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="'Segoe UI',Arial,sans-serif">ColorName</text>
+              <text x="200" y="66" font-size="11.5" fill="#1e293b" font-family="Consolas,monospace">Red</text>
+              <text x="200" y="83" font-size="11.5" fill="#1e293b" font-family="Consolas,monospace">Blue</text>
+              <text x="200" y="100" font-size="11.5" fill="#1e293b" font-family="Consolas,monospace">Green</text>
+              <text x="200" y="117" font-size="11.5" fill="#1e293b" font-family="Consolas,monospace">Black</text>
+              <text x="200" y="133" font-size="11.5" fill="#64748b" font-family="Consolas,monospace">...</text>
+            </svg>
+            <div class="cap">אותם ערכים <b>פעמיים</b>: פעם כשורות במחלקה, פעם כרשימה בקוד. צבע חדש מחייב <b>גרסה</b>,
+              ו״טורקיז״ לא נכנס כי אין לו ערך ברשימה.</div>
+          </div>
+
+          <div class="pn good">
+            <div class="h">✓ מחלקה בלבד<small>השם הוא טקסט, הגוון המדויק בקוד הצבע</small></div>
+            <svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" role="img"
+                 aria-label="Clothing many-to-many Color, Color has name and hexCode as Strings, constraint colors at most 3">
+              <rect x="4" y="40" width="106" height="62" fill="#fff" stroke="#3b82f6" stroke-width="1.7"/>
+              <rect x="4" y="40" width="106" height="28" fill="#1e40af"/>
+              <text x="57" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="'Segoe UI',Arial,sans-serif">Clothing</text>
+              <text x="11" y="89" font-size="11" fill="#1e293b" font-family="Consolas,monospace">+ size : String</text>
+              <line x1="110" y1="71" x2="216" y2="71" stroke="#334155" stroke-width="1.6"/>
+              <text x="115" y="63" font-size="11" font-weight="700" fill="#334155" font-family="Consolas,monospace">0..*</text>
+              <text x="211" y="63" text-anchor="end" font-size="11" font-weight="700" fill="#334155" font-family="Consolas,monospace">1..*</text>
+              <text x="163" y="89" text-anchor="middle" font-size="10" fill="#334155" font-family="Consolas,monospace">{ colors &#8804; 3 }</text>
+              <rect x="216" y="34" width="140" height="76" fill="#fff" stroke="#3b82f6" stroke-width="1.7"/>
+              <rect x="216" y="34" width="140" height="28" fill="#1e40af"/>
+              <text x="286" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="'Segoe UI',Arial,sans-serif">Color</text>
+              <text x="222" y="81" font-size="11" fill="#1e293b" font-family="Consolas,monospace">+ name : String</text>
+              <text x="222" y="99" font-size="11" fill="#1e293b" font-family="Consolas,monospace">+ hexCode : String</text>
+            </svg>
+            <div class="cap">צבע חדש הוא <b>שורה חדשה</b>, לא גרסה. אם מישהו כתב ״טורקיז חציל״, הקוד מראה את הגוון.
+              ״עד שלושה״ הוא <b>כלל עסקי</b>: אילוץ על הקשר, לא ריבוי.</div>
+          </div>
+
+        </div>
+
+        <div class="why"><span class="lbl">למה <span class="en">enum</span> ליד המחלקה לא מוסיף כלום:</span>
+          <ul>
+            <li>בשביל זה עשינו מחלקה: שערך חדש ייכנס <b>כנתון</b>, בלי לגעת בקוד. ה-<span class="en">enum</span> מבטל את זה</li>
+            <li>שתי רשימות של אותם ערכים, ש<b>חייבות</b> להישאר מסונכרנות. מישהו ישכח</li>
+            <li>אותו מבחן בכל מקום: קטגוריה, סיבת ביטול, תחום, סוג מנוי. יש מחלקה? השם הוא <span class="en">String</span></li>
+          </ul>
+        </div>
+
+        <p class="bottom-line">מחלקה <b>או</b> <span class="en">enum</span>, אף פעם לא שניהם לאותם ערכים.</p>
+
+      </div>
+      <aside class="notes">
+        <b>הכלל:</b> אם הערכים הפכו למחלקה (כי יש להם נתונים משלהם, כי העסק מנהל את הרשימה, או כי אובייקט מחזיק כמה מהם בבת אחת), השם של כל ערך הוא תכונה מסוג <code>String</code>. לא מוסיפים <span class="en">«enumeration»</span> עם אותם ערכים כדי ״לסגור״ את הרשימה.
+        <b>למה זו טעות ולא סתם עודף:</b> המחלקה קיימת כדי שערך חדש ייכנס כשורה, דרך מסך ניהול, בלי גרסה חדשה. <span class="en">enum</span> נכתב בקוד, ולכן כל ערך חדש בו הוא שוב גרסה. מה שהמחלקה פתחה, ה-<span class="en">enum</span> סוגר. ובנוסף יש עכשיו שתי רשימות של אותם ערכים שצריך לסנכרן.
+        <b>הדוגמה:</b> לבגד יש עד שלושה צבעים. <code>color1, color2, color3</code> נכשל ברגע שמגיע בגד בארבעה צבעים, והוא רשימה בתוך תכונות (<span class="en">1ONF</span>). מחלקת <span class="en">Color</span> עם שם וקוד צבע (<code>hexCode</code>) פותרת את זה: השם הוא מה שהמשתמש קורא לצבע, והקוד הוא הגוון המדויק, כך שגם ״טורקיז חציל״ מובן. שם הצבע לא צריך להיבחר מתוך רשימה סגורה.
+        <b>הריבוי:</b> בגד 1..* צבעים, צבע 0..* בגדים. ״לכל היותר שלושה״ הוא מספר ספציפי, ולכן הוא לא נכנס לריבוי אלא נרשם כאילוץ על הקשר, כמו בשקף הקרדינליות.
+        <b>מתי כן enum:</b> כשאין מחלקה בכלל: רשימה סגורה שהקוד מתנהג לפיה, כמו סטטוס הזמנה או יום בשבוע. ההחלטה היא בין השניים, והיא נעשית פעם אחת.
+      </aside>
     </section>
     <section data-slug="onf-2">
       <div class="sdlc-chip" title="שלב 5 מתוך 8 ב-SDLC"><span class="sdlc-chip-dot"></span>עיצוב</div>
