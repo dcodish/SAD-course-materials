@@ -1,29 +1,29 @@
-# ניתוח ועיצוב מערכות מידע — חומרי הקורס
+# ניתוח ועיצוב מערכות מידע: חומרי הקורס
 
-המאגר המרכזי של הקורס. כאן מתפרסמים **כל** החומרים — מצגות ההרצאות, קובצי Markdown, דוגמאות וחומרי עזר. אפשר לעיין בקבצים ישירות כאן ב-GitHub (התיקיות למעלה), או להוריד את הכול.
+המאגר המרכזי של הקורס. כאן מתפרסמים **כל** החומרים: מצגות ההרצאות, קובצי Markdown, דוגמאות וחומרי עזר. אפשר לעיין בקבצים ישירות כאן ב-GitHub (התיקיות למעלה), או להוריד את הכול.
 
 ## 📄 סילבוס הקורס
 
-**[הסילבוס העדכני](https://dcodish.github.io/SAD-course-materials/syllabus.html)** — דרישות הקורס, מבנה הציון, לוח המפגשים ומדיניות השימוש בכלי AI. הגרסה שכאן היא הגרסה הקובעת ומתעדכנת במהלך הסמסטר.
+**[הסילבוס העדכני](https://dcodish.github.io/SAD-course-materials/syllabus.html)**: דרישות הקורס, מבנה הציון, לוח המפגשים ומדיניות השימוש בכלי AI. הגרסה שכאן היא הגרסה הקובעת ומתעדכנת במהלך הסמסטר.
 
-## 📚 הרצאות — צפייה אונליין
+## 📚 הרצאות: צפייה אונליין
 
-לחצו על הרצאה כדי לצפות במצגת האינטראקטיבית בדפדפן. לצד כל הרצאה יש גם קובץ PDF להדפסה — שימו לב שהחלקים האינטראקטיביים (תרשימים שנפתחים בלחיצה, חלוניות הסבר) קיימים **רק** בגרסת ה-HTML:
+לחצו על הרצאה כדי לצפות במצגת האינטראקטיבית בדפדפן. לצד כל הרצאה יש גם קובץ PDF להדפסה. שימו לב שהחלקים האינטראקטיביים (תרשימים שנפתחים בלחיצה, חלוניות הסבר) קיימים **רק** בגרסת ה-HTML:
 
-- **הרצאה 1** — מבוא לניתוח ועיצוב מערכות מידע → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-01/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-01.pdf) · _עודכן 07.11.2026_
-- **הרצאה 2** — תיעוד תהליכים עסקיים — BPMN → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-02/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-02.pdf) · _עודכן 07.11.2026_
-- **הרצאה 3** — דרישות → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-03/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-03.pdf) · _עודכן 07.11.2026_
-- **הרצאה 4-5** — תרשים תרחישי שימוש — Use Case → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-04-05/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-04-05.pdf) · _עודכן 09.11.2026_
-- **הרצאה 6-7** — תרשים מחלקות — Class Diagram → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-06-07/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-06-07.pdf) · _עודכן 02.12.2026_
-- **הרצאה 8** — תרשים מצבים — State Diagram → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-08/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-08.pdf) · _עודכן 06.12.2026_
-- **הרצאה 10** — חקר ישימות והערכת חלופות → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-10/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-10.pdf) · _עודכן 07.11.2026_
-- **הרצאה 11** — מתודולוגיות פיתוח → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-11/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-11.pdf) · _עודכן 07.11.2026_
+- **הרצאה 1**: מבוא לניתוח ועיצוב מערכות מידע → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-01/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-01.pdf) · _עודכן 07.11.2026_
+- **הרצאה 2**: תיעוד תהליכים עסקיים (BPMN) → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-02/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-02.pdf) · _עודכן 07.11.2026_
+- **הרצאה 3**: דרישות → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-03/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-03.pdf) · _עודכן 07.11.2026_
+- **הרצאה 4-5**: תרשים תרחישי שימוש (Use Case) → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-04-05/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-04-05.pdf) · _עודכן 09.11.2026_
+- **הרצאה 6-7**: תרשים מחלקות (Class Diagram) → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-06-07/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-06-07.pdf) · _עודכן 02.12.2026_
+- **הרצאה 8**: תרשים מצבים (State Diagram) → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-08/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-08.pdf) · _עודכן 06.12.2026_
+- **הרצאה 10**: חקר ישימות והערכת חלופות → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-10/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-10.pdf) · _עודכן 07.11.2026_
+- **הרצאה 11**: מתודולוגיות פיתוח → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-11/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-11.pdf) · _עודכן 07.11.2026_
 
 עמוד נחיתה מסודר לכל ההרצאות: <https://dcodish.github.io/SAD-course-materials/>
 
-## 📂 חומרי הקורס — לפי שלבי ה-SDLC
+## 📂 חומרי הקורס, לפי שלבי ה-SDLC
 
-החומרים מאורגנים לפי **שלבי מחזור חיי הפיתוח (SDLC)** בתיקיית [`materials/`](materials/) — כך אפשר לעקוב אחרי הדוגמה הרצה (הזמנת אוכל בקמפוס) שלב אחרי שלב. כל תיקייה מתמלאת ככל שמתקדמים בקורס.
+החומרים מאורגנים לפי **שלבי מחזור חיי הפיתוח (SDLC)** בתיקיית [`materials/`](materials/). כך אפשר לעקוב אחרי הדוגמה הרצה (הזמנת אוכל בקמפוס) שלב אחרי שלב. כל תיקייה מתמלאת ככל שמתקדמים בקורס.
 
 - [`1-ייזום/`](materials/1-ייזום/)
 - [`2-חקר-מצב-קיים/`](materials/2-חקר-מצב-קיים/)
@@ -103,7 +103,7 @@ irm https://dcodish.github.io/SAD-course-materials/install.ps1 | iex
 
 ## ⬇️ הורדה למחשב
 
-כפתור ירוק **Code → Download ZIP**. המצגות עובדות גם ללא אינטרנט — פתחו את `index.html` של ההרצאה.
+כפתור ירוק **Code → Download ZIP**. המצגות עובדות גם ללא אינטרנט: פתחו את `index.html` של ההרצאה.
 
 ---
 
