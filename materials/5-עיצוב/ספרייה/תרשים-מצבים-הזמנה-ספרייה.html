@@ -202,7 +202,7 @@
    "to": "readyForPickup",
    "event": "הוקצה עותק",
    "guard": "BR-19: ראשונה בתור",
-   "action": "holdCopy(copy)",
+   "action": "",
    "br": "BR-19 · BR-8",
    "label": {
     "x": 208,
@@ -230,7 +230,7 @@
    "to": "awaitingTransfer",
    "event": "נדרשה העברה",
    "guard": "",
-   "action": "awaitTransfer()",
+   "action": "",
    "br": "BR-16",
    "label": {
     "x": 510,
@@ -260,7 +260,7 @@
    "to": "queued",
    "event": "ההעברה נדחתה",
    "guard": "",
-   "action": "returnToQueue()",
+   "action": "",
    "br": "BR-16",
    "label": {
     "x": 510,
@@ -290,7 +290,7 @@
    "to": "readyForPickup",
    "event": "העותק הגיע",
    "guard": "",
-   "action": "holdCopy(copy)",
+   "action": "",
    "br": "BR-8",
    "label": {
     "x": 833,
@@ -318,7 +318,7 @@
    "to": "collected",
    "event": "מסירה לחבר",
    "guard": "BR-20: בעל ההזמנה",
-   "action": "collect(member)",
+   "action": "",
    "br": "BR-20 (· BR-4 · BR-5 · BR-11)",
    "label": {
     "x": 282,
@@ -382,7 +382,7 @@
    "to": "cancelled",
    "event": "ביטול ע\"י החבר",
    "guard": "",
-   "action": "cancel()",
+   "action": "",
    "br": "BR-21",
    "label": {
     "x": 523,
@@ -537,7 +537,8 @@
   function drawLabel(t, parent) {
     if (!t.label) return;
     const parts = labelParts(t);
-    const rows = t.label.rows || parts.map((_, i) => [i]);
+    const rows = (t.label.rows || parts.map((_, i) => [i]))
+      .map(row => row.filter(pi => pi < parts.length)).filter(row => row.length);
     const g = el('g', { class: 'sd-label' }, parent);
     rows.forEach((row, ri) => row.forEach(pi => {
       const [kind, s] = parts[pi];

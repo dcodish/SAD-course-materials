@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Campus food ORDER lifecycle — SAD lecture 8 marquee asset (state diagram).
+<!-- Campus food ORDER lifecycle: SAD lecture 8 marquee asset (state diagram).
      Drawn per the uml_state_diagram skill (SKILL.md §2/§4/§6) + NOTATION.md +
      LIFECYCLE-END.md, and EXACTLY the canonical model in lecture-08/PORTING_BRIEF.md
      ("CANONICAL CAMPUS ORDER LIFECYCLE"): 8 states + composite פעילה, T0–T13,
      two self-loops, ONE ◎ with two incoming arcs (archive tail + bypass), and a UML
-     NOTE on לא נאספה for BR-3 (decided 2026-08-30: החיוב נשאר — ללא זיכוי). The rule is
-     visible as an ABSENT action — לא נאספה has no refund() in its entry, בוטלה does;
+     NOTE on לא נאספה for BR-3 (decided 2026-08-30: החיוב נשאר, ללא זיכוי). The rule is
+     visible as an ABSENT action: לא נאספה has no refund() in its entry, בוטלה does;
      the note only explains why. (Until L8 this was drawn as an open ❓ hole.)
      Embedded by lecture-08/slides/slide-campus-order-lifecycle.html as
        <iframe src="assets/statediagram-campus-order.html?embed=1">
@@ -16,7 +16,7 @@
      and neither does <body> or the <svg>. SVG coordinates are LTR. Only Hebrew
      <text> elements carry direction="rtl" (their text-anchor="start" then anchors
      the RIGHT edge); mono / Latin labels stay LTR. The click panel is HTML and is
-     dir="rtl" on its own. Do NOT add dir="rtl" higher up — it is inherited into
+     dir="rtl" on its own. Do NOT add dir="rtl" higher up; it is inherited into
      <text> and flips every anchor.
 
      Labels are laid out at runtime: each label segment (event / [guard] / action)
@@ -26,7 +26,7 @@
 <html lang="he">
 <head>
   <meta charset="UTF-8">
-  <title>תרשים מצבים — מחזור החיים של הזמנה בקמפוס</title>
+  <title>תרשים מצבים: מחזור החיים של הזמנה בקמפוס</title>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Noto+Sans+Hebrew:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body { margin: 0; background: #f1f5f9; font-family: 'Noto Sans Hebrew', 'Segoe UI', Arial, sans-serif; }
@@ -50,7 +50,7 @@
     }
     .vp-export-btn:hover { background: #1e3a8a; }
 
-    /* Click-an-element description panel (HTML overlay — RTL lives ONLY here) */
+    /* Click-an-element description panel (HTML overlay; RTL lives ONLY here) */
     .sd-hint {
       position: fixed; top: 8px; left: 50%; transform: translateX(-50%);
       z-index: 1100; background: rgba(30,64,175,.92); color: #fff;
@@ -80,7 +80,7 @@
       font-size: 17px; line-height: 1; color: #64748b; cursor: pointer;
     }
 
-    /* Embed mode — full-viewport iframe with no chrome */
+    /* Embed mode: full-viewport iframe with no chrome */
     body.embed { overflow: hidden; margin: 0; }
     body.embed .vp-export-btn,
     body.embed .page-title { display: none; }
@@ -92,7 +92,7 @@
   </style>
 </head>
 <body>
-  <div class="page-title">תרשים מצבים — מחזור החיים של הזמנה בקמפיטריה של הקמפוס (Order)</div>
+  <div class="page-title">תרשים מצבים: מחזור החיים של הזמנה בקמפיטריה של הקמפוס (Order)</div>
 
   <div class="sd-wrap">
     <svg id="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="תרשים מצבים של הזמנה בקמפוס"></svg>
@@ -109,7 +109,7 @@
 
   <script>
   /* ============================================================
-     1. DATA — the canonical model (PORTING_BRIEF.md, verbatim)
+     1. DATA: the canonical model (PORTING_BRIEF.md, verbatim)
      viewBox 0 0 1200 735. Rows: ● / ממתינה לתשלום / composite פעילה /
      outcomes / ארכיון / ◎. All coordinates hand-placed; every polyline
      orthogonal (validated at render), endpoints on box edges.
@@ -122,39 +122,39 @@
     { id: 'awaiting', name: 'ממתינה לתשלום', constant: 'AWAITING_PAYMENT',
       lines: ["entry / setStatus('AWAITING_PAYMENT')"],
       x: 185, y: 58, w: 250,
-      desc: "ההזמנה נוצרה אך טרם שולמה — מצב <b>טרום-התחייבות</b>: אף אחד לא חויב, אף מטבח לא התחיל לעבוד. לכן דווקא כאן יש שתי יציאות מיוחדות: לולאה-עצמית על <b>תשלום נכשל</b> (הנתונים מתעדכנים, המצב לא), ו<b>מעקף ישיר</b> אל ◎ עם <span class='en ac'>delete()</span> — הזמנה שלא שולמה מעולם לא הפכה לעובדה עסקית, אין מה לשמור בארכיון." },
+      desc: "ההזמנה נוצרה אך טרם שולמה, מצב <b>טרום-התחייבות</b>: אף אחד לא חויב, אף מטבח לא התחיל לעבוד. לכן דווקא כאן יש שתי יציאות מיוחדות: לולאה-עצמית על <b>תשלום נכשל</b> (הנתונים מתעדכנים, המצב לא), ו<b>מעקף ישיר</b> אל ◎ עם <span class='en ac'>delete()</span>. הזמנה שלא שולמה מעולם לא הפכה לעובדה עסקית, אין מה לשמור בארכיון." },
     { id: 'active', name: 'פעילה', constant: 'ACTIVE', composite: true,
       lines: ["entry / setStatus('ACTIVE')"],
       x: 170, y: 175, w: 900, h: 200,
-      desc: "<b>מצב-על</b> (קו מקווקו): ההזמנה שולמה והיא בטיפול. שלושת המצבים הפנימיים חולקים חץ אחד שיוצא <b>מהגבול</b> — <b>ביטול ע״י הצוות [פריט אזל]</b> — והוא יורה מכל אחד מהם. בלי מצב-העל היינו מציירים אותו שלוש פעמים. הכניסה אל מצב-העל היא דרך ה-● הפנימי אל ממתינה; <span class='en'>entry / setStatus('ACTIVE')</span> רץ לפני ה-<span class='en'>entry</span> של המצב הפנימי." },
+      desc: "<b>מצב-על</b> (קו מקווקו): ההזמנה שולמה והיא בטיפול. שלושת המצבים הפנימיים חולקים חץ אחד שיוצא <b>מהגבול</b> (<b>ביטול ע״י הצוות [פריט אזל]</b>), והוא יורה מכל אחד מהם. בלי מצב-העל היינו מציירים אותו שלוש פעמים. הכניסה אל מצב-העל היא דרך ה-● הפנימי אל ממתינה; <span class='en'>entry / setStatus('ACTIVE')</span> רץ לפני ה-<span class='en'>entry</span> של המצב הפנימי." },
     { id: 'pending', name: 'ממתינה', constant: 'PENDING',
       lines: ["entry / queueForKitchen()"],
       x: 190, y: 235, w: 230,
-      desc: "שולם, והמטבח קיבל התראה. שתי פעולות בכניסה, ולכן פעולה אחת שעוטפת אותן: <span class='en'>queueForKitchen() = setStatus('PENDING'); notifyKitchen()</span>. זה המצב היחיד שבו הסטודנט עדיין יכול לבטל בעצמו (<span class='en g'>[BR-4]</span>) או לעדכן את שעת האיסוף (לולאה-עצמית: הנתון משתנה, המצב לא — וה-<span class='en'>entry</span> רץ שוב). יציאות: <b>תחילת הכנה</b> ← בהכנה · <b>ביטול ע״י הסטודנט</b> ← בוטלה · ביטול ע״י הצוות (מהגבול)." },
+      desc: "שולם, והמטבח קיבל התראה. שתי פעולות בכניסה, ולכן פעולה אחת שעוטפת אותן: <span class='en'>queueForKitchen() = setStatus('PENDING'); notifyKitchen()</span>. זה המצב היחיד שבו הסטודנט עדיין יכול לבטל בעצמו (<span class='en g'>[BR-4]</span>) או לעדכן את שעת האיסוף (לולאה-עצמית: הנתון משתנה, המצב לא; וה-<span class='en'>entry</span> רץ שוב). יציאות: <b>הטבח התחיל להכין</b> ← בהכנה · <b>ביטול ע״י הסטודנט</b> ← בוטלה · ביטול ע״י הצוות (מהגבול)." },
     { id: 'prep', name: 'בהכנה', constant: 'IN_PREPARATION',
       lines: ["entry / setStatus('IN_PREPARATION')", "do / prepareItems()"],
       x: 500, y: 235, w: 240,
-      desc: "המצב היחיד עם <span class='en'>do /</span> — כי כאן באמת <b>משהו רץ</b> לאורך זמן (הכנת המנות). שימו לב למה <b>אין</b> כאן: אין חץ <b>ביטול ע״י הסטודנט</b>. זהו <span class='en g'>BR-4</span> — חוק עסקי שמצויר כ<b>חץ שחסר</b>, לא כתנאי. רק הצוות יכול לבטל (מהגבול של פעילה)." },
+      desc: "המצב היחיד עם <span class='en'>do /</span>, כי כאן באמת <b>משהו רץ</b> לאורך זמן (הכנת המנות). שימו לב למה <b>אין</b> כאן: אין חץ <b>ביטול ע״י הסטודנט</b>. זהו <span class='en g'>BR-4</span>: חוק עסקי שמצויר כ<b>חץ שחסר</b>, לא כתנאי. רק הצוות יכול לבטל (מהגבול של פעילה)." },
     { id: 'ready', name: 'מוכנה', constant: 'READY',
       lines: ["entry / announceReady()"],
       x: 825, y: 235, w: 230,
-      desc: "המנות מוכנות והסטודנט קיבל התראה — <span class='en'>announceReady() = setStatus('READY'); notifyStudent()</span>. שלוש יציאות — זה לא תרשים זרימה: <b>אימות איסוף</b> <span class='en g'>[BR-2: קוד תואם]</span> ← נאספה · <b>תיקון</b> <span class='en g'>[מנה חסרה]</span> ← <b>חזרה</b> לבהכנה (חץ אחורה!) · <span class='en'>after(60 דקות מזמן האיסוף)</span> ← לא נאספה (אירוע זמן). קוד לא תואם? התנאי נכשל — <b>לא קורה כלום</b>, ולכן אין חץ." },
+      desc: "המנות מוכנות והסטודנט קיבל התראה: <span class='en'>announceReady() = setStatus('READY'); notifyStudent()</span>. שלוש יציאות (זה לא תרשים זרימה): <b>אימות איסוף</b> <span class='en g'>[BR-2: קוד תואם]</span> ← נאספה · <b>תיקון</b> <span class='en g'>[מנה חסרה]</span> ← <b>חזרה</b> לבהכנה (חץ אחורה!) · <span class='en'>after(60 דקות מזמן האיסוף)</span> ← לא נאספה (אירוע זמן). קוד לא תואם? התנאי נכשל, <b>לא קורה כלום</b>, ולכן אין חץ." },
     { id: 'cancelled', name: 'בוטלה', constant: 'CANCELLED',
       lines: ["entry / closeAsCancelled()"],
       x: 185, y: 460, w: 250,
-      desc: "<b>תוצאה עסקית = מצב</b>, לא ◎. ההזמנה שולמה, ולכן ביטול הוא <b>עובדה</b> (יש זיכוי, יש דוח ביטולים) — היא הולכת לארכיון ולא נמחקת. בכניסה רצה פעולה אחת, <span class='en'>closeAsCancelled() = setStatus('CANCELLED'); setClosureReason('CANCELLED'); refund()</span>; ה-<span class='en'>setClosureReason</span> שומר את <i>הסיבה</i> בתכונה נפרדת, כי הארכיון ידרוס את <span class='en'>status</span>. שני חצים נכנסים: מממתינה (הסטודנט) ומגבול פעילה (הצוות)." },
+      desc: "<b>תוצאה עסקית = מצב</b>, לא ◎. ההזמנה שולמה, ולכן ביטול הוא <b>עובדה</b> (יש זיכוי, יש דוח ביטולים): היא הולכת לארכיון ולא נמחקת. בכניסה רצה פעולה אחת, <span class='en'>closeAsCancelled() = setStatus('CANCELLED'); setClosureReason('CANCELLED'); refund()</span>; ה-<span class='en'>setClosureReason</span> שומר את <i>הסיבה</i> בתכונה נפרדת, כי הארכיון ידרוס את <span class='en'>status</span>. שני חצים נכנסים: מממתינה (הסטודנט) ומגבול פעילה (הצוות)." },
     { id: 'collected', name: 'נאספה', constant: 'COLLECTED',
       lines: ["entry / closeAsCollected()"],
       x: 575, y: 460, w: 250,
-      desc: "התוצאה הטובה. נכנסים אליה רק דרך <b>אימות איסוף</b> עם התנאי <span class='en g'>[BR-2: קוד תואם]</span> — ההזמנה נמסרת רק למי שהזמין ושילם. גם כאן: מצב, לא ◎ — ״מה הזמנתי בשבוע שעבר?״ היא שאלה שהמערכת חייבת לענות עליה. <span class='en'>closureReason</span> שורד את הארכיון." },
+      desc: "התוצאה הטובה. נכנסים אליה רק דרך <b>אימות איסוף</b> עם התנאי <span class='en g'>[BR-2: קוד תואם]</span>: ההזמנה נמסרת רק למי שהזמין ושילם. גם כאן: מצב, לא ◎. ״מה הזמנתי בשבוע שעבר?״ היא שאלה שהמערכת חייבת לענות עליה. <span class='en'>closureReason</span> שורד את הארכיון." },
     { id: 'notcollected', name: 'לא נאספה', constant: 'NOT_COLLECTED',
       lines: ["entry / closeAsNotCollected()"],
       x: 875, y: 460, w: 250,
-      desc: "נכנסים לכאן ב<b>אירוע זמן</b>: <span class='en'>after(60 דקות מזמן האיסוף)</span>. שתי העטיפות נראות זהות בתרשים, וההבדל בגוף: <span class='en'>closeAsNotCollected() = setStatus('NOT_COLLECTED'); setClosureReason('NOT_COLLECTED')</span> — <b>בלי</b> <span class='en ac'>refund()</span>, לעומת בוטלה. זהו <span class='rule'>BR-3</span>: הזמנה ששולמה ולא נאספה — <b>החיוב נשאר, ללא זיכוי</b>. החוק היה פתוח מאז הרצאה 3; בניית התרשים הכריחה את הקמפוס להכריע, וההכרעה נראית כאן כ<b>פעולה שחסרה</b>. הפתק ליד המצב רק מסביר למה." },
+      desc: "נכנסים לכאן ב<b>אירוע זמן</b>: <span class='en'>after(60 דקות מזמן האיסוף)</span>. שתי העטיפות נראות זהות בתרשים, וההבדל בגוף: <span class='en'>closeAsNotCollected() = setStatus('NOT_COLLECTED'); setClosureReason('NOT_COLLECTED')</span>, <b>בלי</b> <span class='en ac'>refund()</span>, לעומת בוטלה. זהו <span class='rule'>BR-3</span> (הזמנה ששולמה ולא נאספה): <b>החיוב נשאר, ללא זיכוי</b>. החוק היה פתוח מאז הרצאה 3; בניית התרשים הכריחה את הקמפוס להכריע, וההכרעה נראית כאן כ<b>פעולה שחסרה</b>. הפתק ליד המצב רק מסביר למה." },
     { id: 'archived', name: 'ארכיון', constant: 'ARCHIVED',
       lines: ["entry / setStatus('ARCHIVED')"],
       x: 600, y: 610, w: 200,
-      desc: "<b>סוף הרלוונטיות</b>, לא סוף הקיום: ההזמנה יצאה מהמסכים התפעוליים אבל עדיין קיימת — לדוחות, לביקורת, לשאלות. שלוש התוצאות <b>מתכנסות</b> לארכיון אחד (לא ארכיון לכל תוצאה). אין <span class='en'>do /</span> — ״להישמר״ אינו התנהגות. יציאה אחת בלבד: פקיעת תקופת השמירה." }
+      desc: "<b>סוף הרלוונטיות</b>, לא סוף הקיום: ההזמנה יצאה מהמסכים התפעוליים אבל עדיין קיימת, לדוחות, לביקורת, לשאלות. שלוש התוצאות <b>מתכנסות</b> לארכיון אחד (לא ארכיון לכל תוצאה). אין <span class='en'>do /</span>: ״להישמר״ אינו התנהגות. יציאה אחת בלבד: פקיעת תקופת השמירה." }
   ];
   for (const s of STATES) if (!s.h) s.h = boxH(s.lines.length);
 
@@ -168,71 +168,71 @@
 
   const TRANSITIONS = [
     { id: 'T0', from: 'initial', to: 'awaiting', pts: [[310, 32], [310, 58]], label: null,
-      title: 'T0 — ● ← ממתינה לתשלום',
-      desc: "החץ מה-● ההתחלתי — <b>היחיד</b> בתרשים בלי תווית. הוא אומר: ״כשנוצרת הזמנה חדשה, היא מתחילה כאן.״ כל חץ אחר חייב לשאת אירוע." },
+      title: 'T0: ● ← ממתינה לתשלום',
+      desc: "החץ מה-● ההתחלתי: <b>היחיד</b> בתרשים בלי תווית. הוא אומר: ״כשנוצרת הזמנה חדשה, היא מתחילה כאן.״ כל חץ אחר חייב לשאת אירוע." },
     { id: 'T1', from: 'awaiting', to: 'awaiting', self: true, d: 'M435,72 C500,50 500,122 435,100',
       label: { lines: [[ev('תשלום נכשל'), ac('/ showError()')]], x: 492, y: 91, align: 'left' },
-      title: 'T1 — לולאה-עצמית: תשלום נכשל',
-      desc: "<b>לולאה-עצמית</b>: אירוע שמעדכן נתונים (הודעת שגיאה, ניסיון נוסף) אבל <b>לא משנה מצב</b> — ההזמנה עדיין ממתינה לתשלום. שימו לב: ה-<span class='en'>entry</span> רץ מחדש בכל כניסה, גם בלולאה." },
+      title: 'T1 (לולאה-עצמית): תשלום נכשל',
+      desc: "<b>לולאה-עצמית</b>: אירוע שמעדכן נתונים (הודעת שגיאה, ניסיון נוסף) אבל <b>לא משנה מצב</b>: ההזמנה עדיין ממתינה לתשלום. שימו לב: ה-<span class='en'>entry</span> רץ מחדש בכל כניסה, גם בלולאה. <span class='en ac'>showError()</span> היא שיטה של <b>מסך התשלום</b>, לא של <span class='en'>Order</span>: פעולה על חץ שייכת תמיד לאובייקט אחר במערכת." },
     { id: 'T2', from: 'awaiting', to: 'active', pts: [[310, 113], [310, 175]],
-      label: { lines: [[ev('תשלום אושר'), ac('/ recordPayment()')]], x: 320, y: 148, align: 'left' },
-      title: 'T2 — תשלום אושר ← פעילה',
-      desc: "האירוע שהופך את ההזמנה ל<b>עובדה עסקית</b>: מכאן והלאה היא כבר לא נמחקת — היא מבוטלת ומתועדת. החץ מגיע אל <b>גבול</b> מצב-העל, והכניסה ממשיכה דרך ה-● הפנימי אל ממתינה." },
+      label: { lines: [[ev('תשלום אושר')]], x: 320, y: 148, align: 'left' },
+      title: 'T2: תשלום אושר ← פעילה',
+      desc: "האירוע שהופך את ההזמנה ל<b>עובדה עסקית</b>: מכאן והלאה היא כבר לא נמחקת; היא מבוטלת ומתועדת. החץ מגיע אל <b>גבול</b> מצב-העל, והכניסה ממשיכה דרך ה-● הפנימי אל ממתינה." },
     { id: 'T3', from: 'awaiting', to: 'final', pts: [[185, 85], [60, 85], [60, 710], [686, 710]],
       label: { lines: [[ev('ביטול'), ac('/ delete()')]], x: 370, y: 699, align: 'center' },
-      title: 'T3 — המעקף: ביטול / delete() ← ◎',
-      desc: "<b>מבחן העובדה העסקית</b>: הזמנה שבוטלה <i>לפני</i> תשלום מעולם לא חייבה אף אחד, לא נשלחה למטבח, לא תופיע בשום דוח — היא <b>מעולם לא הייתה עובדה</b>. לכן היא נמחקת ישירות, ולא עוברת בארכיון. החץ מגיע לאותו ◎ יחיד (לא ◎ שני!), נושא <b>אירוע עסקי</b> אמיתי ולא <span class='en'>after(...)</span>, ומותר רק ממצב טרום-התחייבות." },
+      title: 'T3 (המעקף): ביטול / delete() ← ◎',
+      desc: "<b>מבחן העובדה העסקית</b>: הזמנה שבוטלה <i>לפני</i> תשלום מעולם לא חייבה אף אחד, לא נשלחה למטבח, לא תופיע בשום דוח; היא <b>מעולם לא הייתה עובדה</b>. לכן היא נמחקת ישירות, ולא עוברת בארכיון. החץ מגיע לאותו ◎ יחיד (לא ◎ שני!), נושא <b>אירוע עסקי</b> אמיתי ולא <span class='en'>after(...)</span>, ומותר רק ממצב טרום-התחייבות. את <span class='en ac'>delete()</span> מבצע <b>בסיס הנתונים</b> של המערכת, לא ההזמנה עצמה." },
     { id: 'Tin', from: 'innerInitial', to: 'pending', pts: [[310, 207], [310, 235]], label: null,
       title: '● פנימי ← ממתינה',
-      desc: "ה-● הפנימי של מצב-העל: כל חץ שמגיע אל הגבול של פעילה נכנס דרכו — ולכן תמיד מתחילים בממתינה." },
+      desc: "ה-● הפנימי של מצב-העל: כל חץ שמגיע אל הגבול של פעילה נכנס דרכו, ולכן תמיד מתחילים בממתינה." },
     { id: 'T4', from: 'pending', to: 'pending', self: true, d: 'M345,235 C345,186 405,186 405,235',
-      label: { lines: [[ev('עדכון שעת איסוף')], [ac('/ updatePickupTime()')]], x: 422, y: 200, align: 'left' },
-      title: 'T4 — לולאה-עצמית: עדכון שעת איסוף',
-      desc: "הסטודנט משנה את שעת האיסוף (תרחיש <i>Schedule Pickup</i> מהרצאה 4-5). הנתון <span class='en'>pickupTime</span> מתעדכן, ההזמנה נשארת ממתינה — <b>לולאה-עצמית</b>, לא מצב חדש. ה-<span class='en'>entry</span> רץ שוב: המטבח מקבל התראה מעודכנת." },
+      label: { lines: [[ev('עדכון שעת איסוף')]], x: 422, y: 200, align: 'left' },
+      title: 'T4 (לולאה-עצמית): עדכון שעת איסוף',
+      desc: "הסטודנט משנה את שעת האיסוף (תרחיש <i>Schedule Pickup</i> מהרצאה 4-5). הנתון <span class='en'>pickupTime</span> מתעדכן, ההזמנה נשארת ממתינה: <b>לולאה-עצמית</b>, לא מצב חדש. ה-<span class='en'>entry</span> רץ שוב: המטבח מקבל התראה מעודכנת." },
     { id: 'T5', from: 'pending', to: 'prep', pts: [[420, 265], [500, 265]],
-      label: { lines: [[ev('תחילת הכנה')]], x: 460, y: 254, align: 'center' },
-      title: 'T5 — תחילת הכנה',
-      desc: "עובד המטבח לוקח את ההזמנה. שימו לב לניסוח: <b>״תחילת הכנה״</b> הוא אירוע (רגע), ״הכנה״ היא פעילות — ופעילות לא כותבים על חץ. מרגע זה הסטודנט כבר לא יכול לבטל (<span class='en g'>BR-4</span>)." },
+      label: { lines: [[ev('הטבח התחיל להכין')]], x: 460, y: 254, align: 'center' },
+      title: 'T5: הטבח התחיל להכין',
+      desc: "הטבח לוקח את ההזמנה. שימו לב לניסוח: <b>״הטבח התחיל להכין״</b> הוא אירוע (רגע), ״הכנה״ היא פעילות, ופעילות לא כותבים על חץ. מרגע זה הסטודנט כבר לא יכול לבטל (<span class='en g'>BR-4</span>)." },
     { id: 'T6', from: 'pending', to: 'cancelled', pts: [[260, 305], [260, 460]],
       label: { lines: [[ev('ביטול ע״י הסטודנט')], [g('[BR-4: לפני תחילת הכנה]')]], x: 250, y: 400, align: 'right' },
-      title: 'T6 — ביטול ע״י הסטודנט [BR-4]',
-      desc: "הסטודנט מבטל — מותר רק מממתינה. התנאי <span class='en g'>[BR-4: לפני תחילת הכנה]</span> <b>מפנה</b> לקטלוג החוקים של הרצאה 3 במקום לנסח את החוק מחדש. והצד השני של אותו חוק: החץ הזה <b>לא</b> מצויר מבהכנה או ממוכנה — חוק עסקי הוא חץ שחסר." },
+      title: 'T6: ביטול ע״י הסטודנט [BR-4]',
+      desc: "הסטודנט מבטל: מותר רק מממתינה. התנאי <span class='en g'>[BR-4: לפני תחילת הכנה]</span> <b>מפנה</b> לקטלוג החוקים של הרצאה 3 במקום לנסח את החוק מחדש. והצד השני של אותו חוק: החץ הזה <b>לא</b> מצויר מבהכנה או ממוכנה. חוק עסקי הוא חץ שחסר." },
     { id: 'T7', from: 'prep', to: 'ready', pts: [[740, 265], [825, 265]],
       label: { lines: [[ev('סימון מוכן')]], x: 782, y: 254, align: 'center' },
-      title: 'T7 — סימון מוכן',
+      title: 'T7: סימון מוכן',
       desc: "עובד המטבח מסמן שההזמנה מוכנה (תרחיש <i>Mark Order Ready</i>). ה-<span class='en'>do / prepareItems()</span> של בהכנה נפסק, וה-<span class='en'>entry</span> של מוכנה שולח התראה לסטודנט." },
     { id: 'T8', from: 'ready', to: 'collected', pts: [[860, 305], [860, 430], [700, 430], [700, 460]],
-      label: { lines: [[ev('אימות איסוף'), g('[BR-2: קוד תואם]')], [ac('/ markCollected()')]], x: 848, y: 345, align: 'right' },
-      title: 'T8 — אימות איסוף [BR-2: קוד תואם] / markCollected()',
-      desc: "תווית מלאה: <b>אירוע</b> <span class='en g'>[תנאי]</span> <span class='en ac'>/ פעולה</span>. עובד הדלפק מאמת את קוד האיסוף; רק אם הקוד תואם (<span class='en g'>BR-2</span> — מוסרים רק למי שהזמין ושילם) ההזמנה נאספת. <b>קוד לא תואם = התנאי נכשל = לא קורה כלום</b> — ולכן אין חץ ״חזרה למוכנה״ עבור זה." },
+      label: { lines: [[ev('אימות איסוף'), g('[BR-2: קוד תואם]')]], x: 848, y: 345, align: 'right' },
+      title: 'T8: אימות איסוף [BR-2: קוד תואם]',
+      desc: "<b>אירוע</b> <span class='en g'>[תנאי]</span>, <b>בלי פעולה</b>: מה שההזמנה עצמה עושה כשהיא נאספת כבר כתוב ב-<span class='en'>entry / closeAsCollected()</span> של נאספה. פעולה על חץ היא תמיד שיטה של <b>אובייקט אחר</b> במערכת. עובד הדלפק מאמת את קוד האיסוף; רק אם הקוד תואם (<span class='en g'>BR-2</span>: מוסרים רק למי שהזמין ושילם) ההזמנה נאספת. <b>קוד לא תואם = התנאי נכשל = לא קורה כלום</b>, ולכן אין חץ ״חזרה למוכנה״ עבור זה." },
     { id: 'T9', from: 'ready', to: 'prep', pts: [[870, 235], [870, 212], [690, 212], [690, 235]],
       label: { lines: [[ev('תיקון'), g('[מנה חסרה]')]], x: 780, y: 199, align: 'center' },
-      title: 'T9 — תיקון [מנה חסרה] — חץ אחורה',
-      desc: "<b>חץ אחורה</b>: הסטודנט הגיע, חסרה מנה (תרחיש <i>Refund/Adjust Order</i>) — ההזמנה חוזרת לבהכנה. זה מה שמבדיל תרשים מצבים מתרשים זרימה: <b>מעגלים</b>. הזמנה יכולה לעבור בהכנה ← מוכנה ← בהכנה ← מוכנה." },
+      title: 'T9: תיקון [מנה חסרה] (חץ אחורה)',
+      desc: "<b>חץ אחורה</b>: הסטודנט הגיע, חסרה מנה (תרחיש <i>Refund/Adjust Order</i>); ההזמנה חוזרת לבהכנה. זה מה שמבדיל תרשים מצבים מתרשים זרימה: <b>מעגלים</b>. הזמנה יכולה לעבור בהכנה ← מוכנה ← בהכנה ← מוכנה." },
     { id: 'T10', from: 'ready', to: 'notcollected', pts: [[1055, 285], [1110, 285], [1110, 460]],
       label: { lines: [[ev('after(60'), ev('דקות מזמן האיסוף'), { t: ')', k: 'ev', nogap: true }]], x: 1100, y: 405, align: 'right' },
-      title: 'T10 — after(60 דקות מזמן האיסוף)',
-      desc: "<b>אירוע זמן</b>: אף אחד לא לחץ על כלום — השעון הוא הטריגר. שעה אחרי זמן האיסוף שנקבע, ההזמנה עוברת ללא נאספה. <span class='en'>after(...)</span> נושא תקופה <b>קונקרטית</b>, לא ״X דקות״." },
+      title: 'T10: after(60 דקות מזמן האיסוף)',
+      desc: "<b>אירוע זמן</b>: אף אחד לא לחץ על כלום; השעון הוא הטריגר. שעה אחרי זמן האיסוף שנקבע, ההזמנה עוברת ללא נאספה. <span class='en'>after(...)</span> נושא תקופה <b>קונקרטית</b>, לא ״X דקות״." },
     { id: 'T11', from: 'active', to: 'cancelled', pts: [[400, 375], [400, 460]],
       label: { lines: [[ev('ביטול ע״י הצוות'), g('[פריט אזל]')]], x: 412, y: 405, align: 'left' },
-      title: 'T11 — ביטול ע״י הצוות [פריט אזל] — מהגבול',
-      desc: "החץ יוצא מ<b>גבול</b> מצב-העל פעילה, ולכן הוא יורה מ<b>כל</b> מצב פנימי: ממתינה, בהכנה או מוכנה. חץ אחד במקום שלושה זהים — זו הסיבה לצייר מצב-על. (לסטודנט, לעומת זאת, יש רק את T6 מממתינה.)" },
+      title: 'T11: ביטול ע״י הצוות [פריט אזל] (מהגבול)',
+      desc: "החץ יוצא מ<b>גבול</b> מצב-העל פעילה, ולכן הוא יורה מ<b>כל</b> מצב פנימי: ממתינה, בהכנה או מוכנה. חץ אחד במקום שלושה זהים: זו הסיבה לצייר מצב-על. (לסטודנט, לעומת זאת, יש רק את T6 מממתינה.)" },
     { id: 'T12a', from: 'cancelled', to: 'archived', pts: [[310, 545], [310, 590], [680, 590], [680, 610]],
       label: { lines: [[ev('סגירת יום'), ac('/ archive()')]], x: 495, y: 580, align: 'center' },
-      title: 'T12 — סגירת יום / archive()',
-      desc: "שלוש התוצאות <b>מתכנסות</b> לארכיון אחד באותו אירוע — סגירת היום. ההזמנה יוצאת מהמסכים התפעוליים אבל נשארת קיימת. <span class='en'>closureReason</span> שנקבע בתוצאה שורד; רק <span class='en'>status</span> נדרס." },
+      title: 'T12: סגירת יום / archive()',
+      desc: "שלוש התוצאות <b>מתכנסות</b> לארכיון אחד באותו אירוע: סגירת היום. ההזמנה יוצאת מהמסכים התפעוליים אבל נשארת קיימת. <span class='en'>closureReason</span> שנקבע בתוצאה שורד; רק <span class='en'>status</span> נדרס. את <span class='en ac'>archive()</span> מבצע <b>בסיס הנתונים</b> של המערכת, לא ההזמנה." },
     { id: 'T12b', from: 'collected', to: 'archived', pts: [[700, 530], [700, 610]],
       label: { lines: [[ev('סגירת יום'), ac('/ archive()')]], x: 708, y: 556, align: 'left' },
-      title: 'T12 — סגירת יום / archive()',
-      desc: "שלוש התוצאות <b>מתכנסות</b> לארכיון אחד באותו אירוע — סגירת היום. ההזמנה יוצאת מהמסכים התפעוליים אבל נשארת קיימת. <span class='en'>closureReason</span> שנקבע בתוצאה שורד; רק <span class='en'>status</span> נדרס." },
+      title: 'T12: סגירת יום / archive()',
+      desc: "שלוש התוצאות <b>מתכנסות</b> לארכיון אחד באותו אירוע: סגירת היום. ההזמנה יוצאת מהמסכים התפעוליים אבל נשארת קיימת. <span class='en'>closureReason</span> שנקבע בתוצאה שורד; רק <span class='en'>status</span> נדרס. את <span class='en ac'>archive()</span> מבצע <b>בסיס הנתונים</b> של המערכת, לא ההזמנה." },
     { id: 'T12c', from: 'notcollected', to: 'archived', pts: [[930, 530], [930, 590], [720, 590], [720, 610]],
       label: { lines: [[ev('סגירת יום'), ac('/ archive()')]], x: 830, y: 580, align: 'center' },
-      title: 'T12 — סגירת יום / archive()',
-      desc: "שלוש התוצאות <b>מתכנסות</b> לארכיון אחד באותו אירוע — סגירת היום. ההזמנה יוצאת מהמסכים התפעוליים אבל נשארת קיימת. <span class='en'>closureReason</span> שנקבע בתוצאה שורד; רק <span class='en'>status</span> נדרס." },
+      title: 'T12: סגירת יום / archive()',
+      desc: "שלוש התוצאות <b>מתכנסות</b> לארכיון אחד באותו אירוע: סגירת היום. ההזמנה יוצאת מהמסכים התפעוליים אבל נשארת קיימת. <span class='en'>closureReason</span> שנקבע בתוצאה שורד; רק <span class='en'>status</span> נדרס. את <span class='en ac'>archive()</span> מבצע <b>בסיס הנתונים</b> של המערכת, לא ההזמנה." },
     { id: 'T13', from: 'archived', to: 'final', pts: [[700, 665], [700, 698]],
       label: { lines: [[ev('after(7'), ev('שנים'), { t: ')', k: 'ev', nogap: true }, ac('/ purge()')]], x: 708, y: 686, align: 'left' },
-      title: 'T13 — after(7 שנים) / purge() ← ◎',
-      desc: "<b>סוף הקיום</b>: הרשומה נמחקת רק כש<b>תקופת השמירה פוקעת</b> — אירוע זמן, לא אירוע עסקי. 7 שנים כי הזמנה היא <b>רשומה כספית</b> (חויבה / זוכתה) — חובת שמירת ספרים בישראל. ״<span class='en'>after(X ימים)</span>״ הוא מציין-מקום, לא החלטה." }
+      title: 'T13: after(7 שנים) / purge() ← ◎',
+      desc: "<b>סוף הקיום</b>: הרשומה נמחקת רק כש<b>תקופת השמירה פוקעת</b> (אירוע זמן, לא אירוע עסקי). 7 שנים כי הזמנה היא <b>רשומה כספית</b> (חויבה / זוכתה): חובת שמירת ספרים בישראל. ״<span class='en'>after(X ימים)</span>״ הוא מציין-מקום, לא החלטה. גם <span class='en ac'>purge()</span> היא פעולה של <b>בסיס הנתונים</b>, לא של ההזמנה." }
   ];
 
   // UML NOTES (dog-eared rectangle + dashed anchor to the element it explains).
@@ -241,8 +241,8 @@
     { id: 'BR3', attachTo: 'notcollected', x: 975, y: 556, w: 150, h: 42,
       anchor: [[1050, 530], [1050, 556]],
       latin: 'BR-3:', heb: 'ללא זיכוי',
-      title: 'BR-3 — ללא זיכוי (הוכרע תוך כדי העיצוב)',
-      desc: "<b>פתק</b> (<span class='en'>UML note</span>) — לא מעבר. <span class='rule'>BR-3</span>: הזמנה ששולמה ולא נאספה עד סוף חלון האיסוף — <b>החיוב נשאר, ללא זיכוי</b> (בעלים: אגף שירותי קמפוס). החוק היה פתוח בקטלוג מאז הרצאה 3; תרשים המצבים הוא מה שהכריח להכריע — אי אפשר לכתוב את ה-<span class='en'>entry</span> של לא נאספה בלי לדעת אם יש <span class='en ac'>refund()</span>. ההכרעה נראית בתרשים כ<b>פעולה שחסרה</b>: בבוטלה יש <span class='en ac'>refund()</span>, בלא נאספה — אין. חוק שלא מוצאים בתרשים הוא חוק שטרם הוחלט — הולכים להשיג את ההחלטה, לא מנחשים." }
+      title: 'BR-3: ללא זיכוי (הוכרע תוך כדי העיצוב)',
+      desc: "<b>פתק</b> (<span class='en'>UML note</span>), לא מעבר. <span class='rule'>BR-3</span> (הזמנה ששולמה ולא נאספה עד סוף חלון האיסוף): <b>החיוב נשאר, ללא זיכוי</b> (בעלים: אגף שירותי קמפוס). החוק היה פתוח בקטלוג מאז הרצאה 3; תרשים המצבים הוא מה שהכריח להכריע: אי אפשר לכתוב את ה-<span class='en'>entry</span> של לא נאספה בלי לדעת אם יש <span class='en ac'>refund()</span>. ההכרעה נראית בתרשים כ<b>פעולה שחסרה</b>: בבוטלה יש <span class='en ac'>refund()</span>, בלא נאספה אין. חוק שלא מוצאים בתרשים הוא חוק שטרם הוחלט: הולכים להשיג את ההחלטה, לא מנחשים." }
   ];
 
   /* ============================================================
@@ -350,7 +350,7 @@
       for (let li = 0; li < nLines; li++) {
         const segs = texts.filter(t => +t.getAttribute('data-line') === li);
         const widths = segs.map(t => t.getComputedTextLength());
-        // gap BEFORE each segment (0 for a glued ')' segment of an after(...) label —
+        // gap BEFORE each segment (0 for a glued ')' segment of an after(...) label,
         // split into its own <text> so bidi never mirrors the paren across the Hebrew)
         const gaps = segs.map((t, i) => (i === 0 || t.getAttribute('data-nogap') === '1') ? 0 : 8);
         const total = widths.reduce((a, b) => a + b, 0) + gaps.reduce((a, b) => a + b, 0);
@@ -379,7 +379,7 @@
 
   function drawNote(n, parent) {
     const gr = el('g', { class: 'sd-note', 'data-id': n.id }, parent);
-    // dashed anchor line to the element the note explains (no arrowhead — a UML note anchor)
+    // dashed anchor line to the element the note explains (no arrowhead: a UML note anchor)
     el('path', { d: n.anchor.map((p, i) => (i ? 'L' : 'M') + p[0] + ',' + p[1]).join(' '),
                  fill: 'none', stroke: '#64748b', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, gr);
     const e = 11; // dog-ear size
@@ -517,7 +517,7 @@
     layoutLabels(svg);
     wireClicks(svg);
     // Re-layout whenever measurement could have changed: web fonts arriving, the page
-    // load, and — crucially — the iframe gaining size. Inside a reveal deck the slide's
+    // load, and, crucially, the iframe gaining size. Inside a reveal deck the slide's
     // lazy iframe is laid out while the slide is hidden (display:none), where
     // getComputedTextLength() returns 0 and every segment collapses onto x=left.
     // A ResizeObserver on the svg fires when the slide becomes visible; a bounded
@@ -540,7 +540,7 @@
   }
 
   /* ============================================================
-     3. VP EXPORT — export-buttons.md (state-diagram xmiBody)
+     3. VP EXPORT: export-buttons.md (state-diagram xmiBody)
      ============================================================ */
   function xmlEscape(s) {
     return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -599,14 +599,14 @@ ${body}
   }
 
   /* ============================================================
-     4. diagramModel — model-shape.md, kind: 'state'
+     4. diagramModel: model-shape.md, kind: 'state'
      ============================================================ */
   const st = (s, extra) => ({ kind: 'state', id: s.id, name: s.name, isComposite: !!s.composite,
     statusConstant: s.constant, activities: extra, x: s.x, y: s.y, w: s.w, h: s.h, subElements: [] });
   const S = Object.fromEntries(STATES.map(s => [s.id, s]));
   const diagramModel = {
     kind: 'state',
-    title: 'מחזור החיים של הזמנה בקמפוס — Order',
+    title: 'מחזור החיים של הזמנה בקמפוס (Order)',
     parts: [{
       id: 'part-1', label: 'Order lifecycle', splitRationale: '',
       elements: [
@@ -627,14 +627,14 @@ ${body}
       relationships: [
         { kind: 'transition', id: 'T0', from: 'initial', to: 'awaiting', event: '', guard: '', action: '', isSelf: false },
         { kind: 'transition', id: 'T1', from: 'awaiting', to: 'awaiting', event: 'תשלום נכשל', guard: '', action: 'showError()', isSelf: true },
-        { kind: 'transition', id: 'T2', from: 'awaiting', to: 'active', event: 'תשלום אושר', guard: '', action: 'recordPayment()', isSelf: false },
+        { kind: 'transition', id: 'T2', from: 'awaiting', to: 'active', event: 'תשלום אושר', guard: '', action: '', isSelf: false },
         { kind: 'transition', id: 'T3', from: 'awaiting', to: 'final', event: 'ביטול', guard: '', action: 'delete()', isSelf: false },
         { kind: 'transition', id: 'Tin', from: 'innerInitial', to: 'pending', event: '', guard: '', action: '', isSelf: false },
-        { kind: 'transition', id: 'T4', from: 'pending', to: 'pending', event: 'עדכון שעת איסוף', guard: '', action: 'updatePickupTime()', isSelf: true },
-        { kind: 'transition', id: 'T5', from: 'pending', to: 'prep', event: 'תחילת הכנה', guard: '', action: '', isSelf: false },
+        { kind: 'transition', id: 'T4', from: 'pending', to: 'pending', event: 'עדכון שעת איסוף', guard: '', action: '', isSelf: true },
+        { kind: 'transition', id: 'T5', from: 'pending', to: 'prep', event: 'הטבח התחיל להכין', guard: '', action: '', isSelf: false },
         { kind: 'transition', id: 'T6', from: 'pending', to: 'cancelled', event: 'ביטול ע״י הסטודנט', guard: 'BR-4: לפני תחילת הכנה', action: '', isSelf: false },
         { kind: 'transition', id: 'T7', from: 'prep', to: 'ready', event: 'סימון מוכן', guard: '', action: '', isSelf: false },
-        { kind: 'transition', id: 'T8', from: 'ready', to: 'collected', event: 'אימות איסוף', guard: 'BR-2: קוד תואם', action: 'markCollected()', isSelf: false },
+        { kind: 'transition', id: 'T8', from: 'ready', to: 'collected', event: 'אימות איסוף', guard: 'BR-2: קוד תואם', action: '', isSelf: false },
         { kind: 'transition', id: 'T9', from: 'ready', to: 'prep', event: 'תיקון', guard: 'מנה חסרה', action: '', isSelf: false },
         { kind: 'transition', id: 'T10', from: 'ready', to: 'notcollected', event: 'after(60 דקות מזמן האיסוף)', guard: '', action: '', isSelf: false },
         { kind: 'transition', id: 'T11', from: 'active', to: 'cancelled', event: 'ביטול ע״י הצוות', guard: 'פריט אזל', action: '', isSelf: false },
@@ -642,13 +642,13 @@ ${body}
         { kind: 'transition', id: 'T12b', from: 'collected', to: 'archived', event: 'סגירת יום', guard: '', action: 'archive()', isSelf: false },
         { kind: 'transition', id: 'T12c', from: 'notcollected', to: 'archived', event: 'סגירת יום', guard: '', action: 'archive()', isSelf: false },
         { kind: 'transition', id: 'T13', from: 'archived', to: 'final', event: 'after(7 שנים)', guard: '', action: 'purge()', isSelf: false }
-        // BR-3 (decided: no refund) is NOT a transition — it is the ABSENT refund() in notcollected's entry.
+        // BR-3 (decided: no refund) is NOT a transition; it is the ABSENT refund() in notcollected's entry.
       ]
     }]
   };
 
   /* ============================================================
-     Boot — embed mode + render
+     Boot: embed mode + render
      ============================================================ */
   function boot() {
     if (location.search.includes('embed=1')) document.body.classList.add('embed');

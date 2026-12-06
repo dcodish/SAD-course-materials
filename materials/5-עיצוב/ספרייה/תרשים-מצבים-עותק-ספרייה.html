@@ -197,7 +197,7 @@
    "to": "onLoan",
    "event": "השאלה",
    "guard": "BR-4, BR-5, BR-11: החבר כשיר",
-   "action": "checkOut(member)",
+   "action": "",
    "br": "BR-4 · BR-5 · BR-11",
    "label": {
     "x": 430,
@@ -221,7 +221,7 @@
    "to": "available",
    "event": "החזרה",
    "guard": "BR-19: אין הזמנה ממתינה",
-   "action": "checkIn()",
+   "action": "",
    "br": "BR-19 · BR-14",
    "label": {
     "x": 430,
@@ -245,7 +245,7 @@
    "to": "reserved",
    "event": "החזרה",
    "guard": "BR-19: יש הזמנה ממתינה",
-   "action": "checkIn()",
+   "action": "",
    "br": "BR-19",
    "label": {
     "x": 240,
@@ -273,7 +273,7 @@
    "to": "onLoan",
    "event": "מסירה לחבר",
    "guard": "BR-20: בעל ההזמנה",
-   "action": "checkOut(member)",
+   "action": "",
    "br": "BR-20 (· BR-4 · BR-5 · BR-11)",
    "label": {
     "x": 238,
@@ -301,7 +301,7 @@
    "to": "reserved",
    "event": "שחרור ההחזקה",
    "guard": "BR-19: יש הזמנה ממתינה",
-   "action": "releaseHold()",
+   "action": "",
    "br": "BR-8 · BR-21 · BR-19",
    "label": {
     "x": 488,
@@ -316,7 +316,7 @@
    "to": "available",
    "event": "שחרור ההחזקה",
    "guard": "BR-19: אין הזמנה ממתינה",
-   "action": "releaseHold()",
+   "action": "",
    "br": "BR-8 · BR-21 · BR-19",
    "label": {
     "x": 592,
@@ -340,7 +340,7 @@
    "to": "inTransit",
    "event": "יציאה לדרך",
    "guard": "BR-16: ההעברה אושרה",
-   "action": "dispatch()",
+   "action": "",
    "br": "BR-16",
    "label": {
     "x": 1108,
@@ -368,7 +368,7 @@
    "to": "reserved",
    "event": "קליטה בסניף היעד",
    "guard": "BR-19: יש הזמנה ממתינה",
-   "action": "receive()",
+   "action": "",
    "br": "BR-19 · BR-8",
    "label": {
     "x": 810,
@@ -392,7 +392,7 @@
    "to": "available",
    "event": "קליטה בסניף היעד",
    "guard": "BR-19: אין הזמנה ממתינה",
-   "action": "receive()",
+   "action": "",
    "br": "BR-19",
    "label": {
     "x": 885,
@@ -420,7 +420,7 @@
    "to": "lost",
    "event": "סימון אבוד",
    "guard": "",
-   "action": "markLost()",
+   "action": "",
    "br": "BR-9",
    "label": {
     "x": 142,
@@ -444,7 +444,7 @@
    "to": "damaged",
    "event": "סימון פגום",
    "guard": "",
-   "action": "markDamaged()",
+   "action": "",
    "br": "BR-22",
    "label": {
     "x": 440,
@@ -482,7 +482,7 @@
    "to": "damaged",
    "event": "סימון פגום",
    "guard": "",
-   "action": "markDamaged()",
+   "action": "",
    "br": "BR-22",
    "label": {
     "x": 672,
@@ -506,7 +506,7 @@
    "to": "available",
    "event": "החזרה למדף",
    "guard": "BR-22: תוקן",
-   "action": "returnToShelf()",
+   "action": "",
    "br": "BR-22",
    "label": {
     "x": 748,
@@ -530,7 +530,7 @@
    "to": "removed",
    "event": "גריעה",
    "guard": "",
-   "action": "writeOff(reason)",
+   "action": "",
    "br": "BR-23",
    "label": {
     "x": 915,
@@ -554,7 +554,7 @@
    "to": "removed",
    "event": "גריעה",
    "guard": "",
-   "action": "writeOff(reason)",
+   "action": "",
    "br": "BR-23",
    "label": {
     "x": 1052,
@@ -746,7 +746,8 @@
   function drawLabel(t, parent) {
     if (!t.label) return;
     const parts = labelParts(t);
-    const rows = t.label.rows || parts.map((_, i) => [i]);
+    const rows = (t.label.rows || parts.map((_, i) => [i]))
+      .map(row => row.filter(pi => pi < parts.length)).filter(row => row.length);
     const g = el('g', { class: 'sd-label' }, parent);
     rows.forEach((row, ri) => row.forEach(pi => {
       const [kind, s] = parts[pi];
