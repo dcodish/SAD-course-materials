@@ -361,24 +361,24 @@ Procedures</a></li>
 “העתק” על כל אחד).</p>
 </blockquote>
 <p><strong>לפני השיעור:</strong> השלימו כל שלב ב-<code>PREREQS</code>
-וודאו ששלוש הפקודות עובדות בטרמינל חדש:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dotnet <span class="op">--</span>version       <span class="co"># 8.x</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>git <span class="op">--</span>version</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>uvx <span class="op">--</span>version</span></code></pre></div>
+וודאו שהפקודות עובדות בטרמינל חדש:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dotnet <span class="op">--</span>list-sdks     <span class="co"># SDK 8 ומעלה (גם 10 תקין)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>uvx <span class="op">--</span>version</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>git <span class="op">--</span>version          <span class="co"># רק אם הקבוצה עובדת עם git</span></span></code></pre></div>
 <p>בנוסף, <strong>בסיס הנתונים של הקבוצה</strong> חייב להיות כבר מוקם
 (<code>PREREQS</code> חלק ג׳). בלעדיו שום דבר בשלב 1 לא יעבוד.</p>
-<h3 id="שני-מסלולים-בחרו-את-שלכם">שני מסלולים — בחרו את שלכם</h3>
-<p>בכל מקום שבו יש הבדל בין המסלולים, מופיעים <strong>שני Prompts
-נפרדים</strong> מסומנים כך:</p>
+<h3 id="בסיס-הנתונים-azure-sql-ומסלול-חלופי">בסיס הנתונים: Azure SQL,
+ומסלול חלופי</h3>
+<p>הקורס מניח <strong>Azure SQL</strong>, וזה המסלול שהסדנה עוברת בו.
+בכל מקום שבו יש הבדל, מופיעים שני Prompts מסומנים כך:</p>
 <ul>
-<li><strong>☁️ מסלול א׳ — Azure SQL</strong> — בסיס נתונים בענן, משותף
-לכל הקבוצה.</li>
-<li><strong>💻 מסלול ב׳ — SQL Server מקומי</strong> — מופע על המחשב
-שלכם.</li>
+<li><strong>☁️ Azure SQL (ברירת המחדל):</strong> בסיס נתונים בענן, משותף
+לכל הקבוצה. זה ה-Prompt שרוב הקבוצות מדביקות.</li>
+<li><strong>💻 מסלול חלופי, SQL Server מקומי:</strong> רק לקבוצה שאין לה
+דרך לעבוד מול Azure.</li>
 </ul>
-<p><strong>הדביקו רק את זה שמתאים למסלול שהקבוצה שלכם בחרה.</strong> בכל
-שאר המקומות (שלבים 2, 3, 4.1 והלאה) ה-Prompts זהים לחלוטין בשני
-המסלולים.</p>
+<p><strong>הדביקו רק את זה שמתאים לקבוצה שלכם.</strong> בכל שאר המקומות
+(שלבים 2, 3, 4.1 והלאה) ה-Prompts זהים לחלוטין בשני המסלולים.</p>
 <p>מה שצריך להיות בידיכם לפני שלב 1:</p>
 <table>
 <colgroup>
@@ -643,7 +643,7 @@ with two entries: <code>cloned/</code> and <code>.mcp.json</code></p>
 האינטרנט (hotspot) של הטלפון. ה-Prompt שלמטה בודק את זה לבד ועוצר אם
 הפורט חסום. במסלול המקומי אין בעיה כזו.</p>
 </blockquote>
-<h3 id="מסלול-א-azure-sql">☁️ מסלול א׳ — Azure SQL</h3>
+<h3 id="azure-sql-ברירת-המחדל">☁️ Azure SQL (ברירת המחדל)</h3>
 <blockquote class="prompt">
 <p>Set up the MSSQL MCP server for this project so you can talk to our
 Azure SQL database. Follow every step.</p>
@@ -759,7 +759,8 @@ VSCode).</p>
 <code>SELECT @@VERSION</code> and
 <code>SELECT DB_NAME()</code>.”</em></p>
 </blockquote>
-<h3 id="מסלול-ב-sql-server-מקומי">💻 מסלול ב׳ — SQL Server מקומי</h3>
+<h3 id="מסלול-חלופי-sql-server-מקומי">💻 מסלול חלופי: SQL Server
+מקומי</h3>
 <blockquote class="prompt">
 <p>Set up the MSSQL MCP server for this project so you can talk to my
 local SQL Server instance. Follow every step.</p>
@@ -1033,10 +1034,7 @@ reconstruct it from the surrounding prose. Do not draw it back as ASCII
 art; leave a placeholder
 <code>![class diagram](class-diagram.png)</code> at the top. -
 <code>docs/design/state-diagram.md</code> — states, transitions, guards,
-and entry actions in text. Placeholder image at top. -
-<code>docs/design/sequence-diagram.md</code> — participants, ordered
-messages with parameters, and any alt/opt fragments in text. Placeholder
-image at top.</p>
+and entry actions in text. Placeholder image at top.</p>
 <p>If a category above is not present in our PDFs, skip that file and
 tell me at the end which ones you skipped. If our PDFs contain content
 categories not covered above, tell me where you placed them.</p>
@@ -1054,17 +1052,17 @@ open that page in the PDF and treat the PDF as the source of truth.</p>
 summarize, or invent content. - Match the section structure of the
 source documents (headings, ordering). - <strong>The diagrams are images
 inside the PDFs — read them.</strong> Every diagram we produced (use
-case, class, state, sequence) is embedded as a picture on a PDF page,
-and those are the pages step 2.0 flagged as having little or no text.
-Open the PDFs at <strong>those pages</strong> and actually look at them;
-extract the model from what the diagram shows, not only from the text
-around it. The PDFs are the source of truth and I should not have to
-hand you anything else. - Do not re-draw diagrams as ASCII art. Extract
-their <em>content</em> in structured text, and leave the image
-placeholder at the top of the file. - <strong>If you genuinely cannot
-read a diagram</strong> — too low resolution, cropped, rotated, or
-rendered in a way you cannot interpret — then STOP on that file. Do not
-guess, do not infer it from the prose, and do not invent entities or
+case, class, state) is embedded as a picture on a PDF page, and those
+are the pages step 2.0 flagged as having little or no text. Open the
+PDFs at <strong>those pages</strong> and actually look at them; extract
+the model from what the diagram shows, not only from the text around it.
+The PDFs are the source of truth and I should not have to hand you
+anything else. - Do not re-draw diagrams as ASCII art. Extract their
+<em>content</em> in structured text, and leave the image placeholder at
+the top of the file. - <strong>If you genuinely cannot read a
+diagram</strong> — too low resolution, cropped, rotated, or rendered in
+a way you cannot interpret — then STOP on that file. Do not guess, do
+not infer it from the prose, and do not invent entities or
 relationships. Tell me exactly which diagram you cannot read and why. I
 can then give you the same diagram another way: an <strong>exported HTML
 version</strong>, a <strong>PNG/SVG export</strong>, or the original
@@ -1077,8 +1075,8 @@ make.</p>
 </blockquote>
 <blockquote class="note">
 <p><strong>על הדיאגרמות:</strong> כל הדיאגרמות שלכם (תרחישי שימוש,
-מחלקות, מצבים, רצף) נמצאות כתמונות בתוך קובצי ה-PDF — ו-Claude יודע
-לקרוא תמונות. <strong>אתם לא אמורים להעלות שום קובץ נוסף</strong>; ה-PDF
+מחלקות, מצבים) נמצאות כתמונות בתוך קובצי ה-PDF — ו-Claude יודע לקרוא
+תמונות. <strong>אתם לא אמורים להעלות שום קובץ נוסף</strong>; ה-PDF
 מספיק.</p>
 <p>אם בכל זאת Claude מדווח שהוא לא מצליח לקרוא דיאגרמה מסוימת (רזולוציה
 נמוכה, חיתוך, סריקה מטושטשת) — הוא אמור <strong>לעצור ולבקש</strong>,
@@ -1133,7 +1131,7 @@ ambiguous.</p>
 <h1 id="שלב-4-סכמת-בסיס-הנתונים-ו-stored-procedures">שלב 4 — סכמת בסיס
 הנתונים ו-Stored Procedures</h1>
 <h2 id="בסיס-הנתונים-של-הפרויקט">4.0 — בסיס הנתונים של הפרויקט</h2>
-<h3 id="מסלול-א-azure-sql-1">☁️ מסלול א׳ — Azure SQL</h3>
+<h3 id="azure-sql-ברירת-המחדל-1">☁️ Azure SQL (ברירת המחדל)</h3>
 <p>בסיס הנתונים כבר קיים ו-<code>.mcp.json</code> מצביע ישירות עליו —
 <strong>אין מה ליצור</strong>. רק לאמת:</p>
 <blockquote class="prompt">
@@ -1150,7 +1148,8 @@ project database is <code>&lt;your_database_name&gt;</code> on Azure SQL
 directly to it, so no <code>USE</code> statement is needed at the start
 of a batch; Azure SQL does not support <code>USE</code>.</p>
 </blockquote>
-<h3 id="מסלול-ב-sql-server-מקומי-1">💻 מסלול ב׳ — SQL Server מקומי</h3>
+<h3 id="מסלול-חלופי-sql-server-מקומי-1">💻 מסלול חלופי: SQL Server
+מקומי</h3>
 <p>כאן בסיס הנתונים <strong>עדיין לא קיים</strong> — ה-MCP מחובר
 ל-<code>master</code>. צרו אותו:</p>
 <blockquote class="prompt">
@@ -1301,7 +1300,7 @@ sample’s *.cs files.</p>
 sample’s csproj into ours.</p>
 </blockquote>
 <h2 id="חיבור-בסיס-הנתונים">5.2 — חיבור בסיס הנתונים</h2>
-<h3 id="מסלול-א-azure-sql-2">☁️ מסלול א׳ — Azure SQL</h3>
+<h3 id="azure-sql-ברירת-המחדל-2">☁️ Azure SQL (ברירת המחדל)</h3>
 <blockquote class="prompt">
 <p>Look at how the sample project handles the SQL connection
 (<code>cloned/example_project/SQL_CON.cs</code>). Create the equivalent
@@ -1314,7 +1313,8 @@ use this shape and ask me for the four values:</p>
 Authentication. Then add <code>app.config</code> to
 <code>.gitignore</code>, because it will contain our password.</p>
 </blockquote>
-<h3 id="מסלול-ב-sql-server-מקומי-2">💻 מסלול ב׳ — SQL Server מקומי</h3>
+<h3 id="מסלול-חלופי-sql-server-מקומי-2">💻 מסלול חלופי: SQL Server
+מקומי</h3>
 <blockquote class="prompt">
 <p>Look at how the sample project handles the SQL connection
 (<code>cloned/example_project/SQL_CON.cs</code>). Create the equivalent
