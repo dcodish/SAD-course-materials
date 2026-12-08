@@ -1027,12 +1027,12 @@
           </div>
           <div class="w tog fragment">
             <div class="who">ביחד</div>
-            <div class="what">הישות הראשונה + מסך הכניסה</div>
-            <div class="files">&lt;FirstEntity&gt;.cs<br>LoginPanel.cs</div>
+            <div class="what">מחלקות הישויות + מסך הכניסה</div>
+            <div class="files">&lt;Entity&gt;.cs<br>LoginPanel.cs</div>
           </div>
           <div class="w ent fragment">
             <div class="who">לפי ישות</div>
-            <div class="what">מסכי ה-<span class="en">CRUD</span>: <b>מסך לכל אחד</b></div>
+            <div class="what">תיקון מסכי ה-<span class="en">CRUD</span>: <b>מסך לכל אחד</b></div>
             <div class="files">&lt;Entity&gt;Panel.cs</div>
           </div>
         </div>
@@ -1043,8 +1043,8 @@
       </div>
       <aside class="notes">
         אחרי השיעור כל אחד עובד על המחשב שלו, וכאן נכנס הכלל הפשוט ביותר שמונע קונפליקטים: <b>כל קובץ שייך לאדם אחד בכל רגע נתון.</b>
-        החלוקה בשקף עוקבת אחרי השלבים: המסמכים ו-CLAUDE.md (שלבים 2-3), קובצי ה-SQL (שלב 4), הישות הראשונה ומסך הכניסה ביחד,
-        כי הם קובעים את התבנית לכל השאר (שלב 5), ואז מסך CRUD לכל אחד (שלב 6).
+        החלוקה בשקף עוקבת אחרי השלבים: המסמכים ו-CLAUDE.md (שלבים 2-3), קובצי ה-SQL (שלב 4), מחלקות הישויות ומסך הכניסה ביחד,
+        כי הם קובעים את התבנית לכל השאר (שלב 5). שלב 6 מייצר את כל המסכים ב-Prompt אחד, ואחריו כל אחד אחראי לתקן את המסכים שלו.
         כששניים חייבים לגעת באותו קובץ, מתאמים בזמן: הראשון מסיים, עושה commit ו-push, והשני מתחיל רק אחרי pull.
         הטעות הנפוצה: שניים מתקנים את CLAUDE.md במקביל, וכל אחד דורס את השינוי של השני.
         הנוהל המלא נמצא ב-GIT_GROUP_WORKFLOW.
@@ -1739,7 +1739,7 @@
         section[data-slug="phase5-scaffold"] .bottom-line { margin:0; font-size:20px; }
       </style>
       <h1>שלב 5: שלד ה-<span class="en">C#</span></h1>
-      <div class="subtitle">פרויקט <span class="en">WinForms</span> במבנה של פרויקט הדוגמה, וישות ראשונה אחת</div>
+      <div class="subtitle">פרויקט <span class="en">WinForms</span> במבנה של פרויקט הדוגמה, וכל מחלקות הישויות</div>
       <div class="body">
 
         <div class="marks">
@@ -1755,11 +1755,11 @@
             <div class="f">app.config → SQL_CON.cs</div>
             <div class="d">מחרוזת החיבור של <span class="en">Azure SQL</span>, עם סיסמה. לכן <code class="inline">app.config</code> נכנס ל-<code class="inline">.gitignore</code>.</div></div>
           <div class="arw">←</div>
-          <div class="st fragment"><div class="n">5.3</div><div class="h">הישות <b>הראשונה</b></div>
+          <div class="st fragment"><div class="n">5.3</div><div class="h"><b>כל</b> מחלקות הישויות</div>
             <div class="f">&lt;Entity&gt;.cs + Program.cs</div>
-            <div class="d">ישות בסיס בלי מפתחות זרים, והרשימה הסטטית שלה ב-<code class="inline">Program.cs</code>.</div></div>
+            <div class="d"><span class="en">Prompt</span> אחד לכולן, והרשימות הסטטיות ב-<code class="inline">Program.cs</code> לפי סדר הטעינה.</div></div>
           <div class="arw">←</div>
-          <div class="st chk fragment"><div class="n">5.4</div><div class="h">בדיקת הישות</div>
+          <div class="st chk fragment"><div class="n">5.4</div><div class="h">בדיקת הישויות</div>
             <ul>
               <li>כל <span class="en">create / update / delete</span> קורא ל-<span class="en">SP</span> הנכון</li>
               <li>שמות הפרמטרים זהים לאלה שב-<span class="en">SP</span></li>
@@ -1770,7 +1770,7 @@
         <div class="row">
           <div class="callout good fragment">
             <span class="label">🔨 הבנייה מצליחה כבר מ-5.1</span>
-            פשוט אין עדיין מה להריץ: המסך הראשון מגיע ב-5.5. שאר מחלקות הישויות נוצרות בשלב 6, יחד עם המסכים שלהן.
+            פשוט אין עדיין מה להריץ: המסך הראשון מגיע ב-5.5. שאר המסכים נוצרים בשלב 6, כולם בבת אחת.
           </div>
           <div class="callout ai fragment">
             <span class="label">🤖 5.1, תחילת ה-<span class="en">Prompt</span></span>
@@ -1787,8 +1787,8 @@
         הפניות) לצד התיקייה cloned/, בשם הפרויקט שלכם, ולא מעתיק אף קובץ .cs של הדוגמה.
         חיבור בסיס הנתונים יושב ב-SQL_CON.cs וקורא את מחרוזת החיבור מ-app.config. ב-Azure SQL זו מחרוזת עם שם
         משתמש וסיסמה, ולכן app.config חייב להיות ב-.gitignore, בדיוק כמו .mcp.json.
-        למה רק ישות אחת? כדי לאמת את התבנית כולה (ישות ← Stored Procedures ← מסך) על מקרה פשוט, לפני שמשכפלים
-        אותה. ישות בסיס בלי מפתחות זרים היא הבחירה הבטוחה: אין סדר טעינה לדאוג לו.
+        כל מחלקות הישויות נוצרות ב-Prompt אחד: התבנית מכנית, והעמודות ושמות ה-Stored Procedures כבר כתובים
+        ב-scripts/. סדר הטעינה ב-Program.cs הולך לפי CLAUDE.md: ישויות בסיס קודם, מחלקות קישור אחרונות.
         הבדיקה ב-5.4 מתמקדת בחיבור בין הקוד לבסיס הנתונים: שם SP או שם פרמטר שלא תואם יתגלה רק בזמן ריצה.
       </aside>
     </section>
@@ -1971,7 +1971,7 @@
         section[data-slug="phase6-remaining"] .mk { display:inline-block; font-size:16px; font-weight:700; padding:4px 12px; border-radius:999px; line-height:1.35; }
         section[data-slug="phase6-remaining"] .mk.clr { background:#E0F2FE; color:#075985; border:1.5px solid #7dd3fc; }
         section[data-slug="phase6-remaining"] .mk.cmt { background:#DCFCE7; color:#166534; border:1.5px solid #86efac; }
-        section[data-slug="phase6-remaining"] .opts { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+        section[data-slug="phase6-remaining"] .opts { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:1.25fr 1fr; gap:16px; align-items:start; }
         section[data-slug="phase6-remaining"] .opt { border:2px solid; border-radius:16px; padding:12px 18px; display:flex; flex-direction:column; gap:9px; }
         section[data-slug="phase6-remaining"] .opt.a { border-color:var(--blue); background:#F3F8FC; }
         section[data-slug="phase6-remaining"] .opt.b { border-color:var(--orange); background:#FFF8EF; }
@@ -1980,11 +1980,11 @@
           font-size:15.5px; line-height:1.5; background:#0f172a; color:#e2e8f0; border-radius:8px; padding:8px 12px; }
         section[data-slug="phase6-remaining"] .opt.a h3 { color:var(--dark-blue); }
         section[data-slug="phase6-remaining"] .opt.b h3 { color:var(--orange); }
-        section[data-slug="phase6-remaining"] .opt .how { font-size:20.5px; line-height:1.45; color:var(--body); }
+        section[data-slug="phase6-remaining"] .opt .how { font-size:22px; line-height:1.45; color:var(--body); }
         section[data-slug="phase6-remaining"] .opt .loop { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
         section[data-slug="phase6-remaining"] .opt .loop span.s { background:#fff; border:1.5px solid var(--blue); border-radius:8px; padding:3px 10px; font-size:16.5px; font-weight:700; color:var(--dark-blue); }
         section[data-slug="phase6-remaining"] .opt .loop span.a { color:#64748b; font-size:18px; }
-        section[data-slug="phase6-remaining"] .pc { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:auto; }
+        section[data-slug="phase6-remaining"] .pc { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px; }
         section[data-slug="phase6-remaining"] .pc div { border-radius:10px; padding:8px 12px; font-size:18px; line-height:1.42; }
         section[data-slug="phase6-remaining"] .pc .pro { background:#EAF6EC; border-inline-start:4px solid var(--green); }
         section[data-slug="phase6-remaining"] .pc .con { background:#FBEAEA; border-inline-start:4px solid var(--red); }
@@ -1992,11 +1992,13 @@
         section[data-slug="phase6-remaining"] .pc .pro b { color:var(--green); }
         section[data-slug="phase6-remaining"] .pc .con b { color:var(--red); }
         section[data-slug="phase6-remaining"] .big { font-size:40px; font-weight:800; color:var(--orange); line-height:1; direction:ltr; unicode-bidi:isolate; }
-        section[data-slug="phase6-remaining"] .either { flex:0 0 auto; font-size:18px; line-height:1.45; padding:9px 16px; margin-left:190px; }
+        section[data-slug="phase6-remaining"] .chk { border:2px solid var(--green); background:#F2FAF3; border-radius:16px; padding:12px 18px; display:flex; flex-direction:column; gap:8px; }
+        section[data-slug="phase6-remaining"] .chk h3 { font-size:23px; font-weight:800; margin:0; color:var(--green); }
+        section[data-slug="phase6-remaining"] .chk ul { margin:0; padding-inline-start:22px; font-size:21px; line-height:1.5; color:var(--body); }
         section[data-slug="phase6-remaining"] .either .label { font-size:16.5px; }
       </style>
-      <h1>שלב 6: שאר מסכי ה-<span class="en">CRUD</span></h1>
-      <div class="subtitle">משכפלים את התבנית שאומתה בשלב 5 לכל שאר הישויות</div>
+      <h1>שלב 6: שאר מסכי ה-<span class="en">CRUD</span>, בבת אחת</h1>
+      <div class="subtitle">משכפלים את התבנית שאומתה בשלב 5 לכל שאר הישויות, ב-<span class="en">Prompt</span> אחד</div>
       <div class="body">
 
         <div class="marks">
@@ -2005,40 +2007,33 @@
         </div>
 
         <div class="opts">
-          <div class="opt a fragment">
-            <h3>אפשרות א׳: אחד-אחד</h3>
-            <div class="how">זהירה. מסך אחד, בודקים, מחברים תחת מסך הבית הנכון, בונים, והבא בתור.</div>
-            <div class="loop"><span class="s">יצירה</span><span class="a">←</span><span class="s">בדיקה</span><span class="a">←</span><span class="s">בנייה</span><span class="a">↺</span></div>
-            <div class="pr">Generate `&lt;EntityName&gt;Panel.cs` (+ Designer + resx) for `&lt;EntityName&gt;`, following the same pattern as `&lt;AlreadyDonePanel&gt;.cs`. Wire it under `&lt;RoleHomePanel&gt;` ...</div>
-            <div class="pc">
-              <div class="pro"><b>יתרון</b>סטייה מהתבנית נתפסת מוקדם; קל לבדוק כל מסך מול המקור.</div>
-              <div class="con"><b>חיסרון</b>איטי יותר, יותר <span class="en">Prompts</span>, יותר מעברי הקשר.</div>
-            </div>
-          </div>
           <div class="opt b fragment">
-            <h3>אפשרות ב׳: הכול בבת אחת</h3>
-            <div class="how">דרמטית. <span class="en">Prompt</span> אחד מייצר את כל המסכים שנותרו, מחבר כל אחד תחת מסך הבית שלו, ומדווח מה נבנה.</div>
+            <h3>Prompt אחד, כל המסכים</h3>
+            <div class="how"><span class="en">Claude</span> מייצר את כל המסכים שנותרו, מחבר כל אחד תחת מסך הבית של התפקיד שלו, ומדווח מה נבנה.</div>
             <div class="big">8–10 <span style="font-size:20px;color:var(--body);font-weight:700;">מסכים במכה</span></div>
-            <div class="pr">Generate CRUD panels for every entity in `CLAUDE.md` that doesn't already have one. ...</div>
+            <div class="pr">For every entity in `CLAUDE.md` that doesn't have a CRUD panel yet, generate its panel `&lt;EntityName&gt;Panel.cs` ... following the same pattern as `&lt;AlreadyDonePanel&gt;.cs` exactly ...</div>
             <div class="pc">
-              <div class="pro"><b>יתרון</b>מהיר, וחסכוני בטוקנים: ההקשר נקרא פעם אחת.</div>
-              <div class="con"><b>חיסרון</b>טעות בתבנית של שלב 5 מתפשטת לכל המסכים.</div>
+              <div class="pro"><b>למה זה עובד</b>התבנית כבר אומתה בשלב 5 על מסך אחד; ההקשר נקרא פעם אחת.</div>
+              <div class="con"><b>שימו לב</b>טעות בתבנית של שלב 5 מתפשטת לכל המסכים. לכן הבדיקה.</div>
             </div>
           </div>
-        </div>
-
-        <div class="callout ai either fragment">
-          <span class="label">🤖 בכל מקרה: בונים, <span class="en">F5</span>, ועוברים על כל המסכים</span>
-          בודקים יצירה, עדכון ומחיקה על <b>שניים-שלושה</b> מסכים: ישות בסיס ומחלקת קישור. עובד בשניהם? סביר מאוד שהשאר תקינים.
+          <div class="chk fragment">
+            <h3>🔍 אחר כך: בונים, <span class="en">F5</span>, ועוברים על כל המסכים</h3>
+            <ul>
+              <li>יצירה, עדכון ומחיקה על <b>שניים-שלושה</b> מסכים: ישות בסיס ומחלקת קישור. עובד בשניהם? סביר מאוד שהשאר תקינים.</li>
+              <li>תוויות בעברית בלי ״?????״, והרשימות מציגות את נתוני הדמה.</li>
+              <li>במסכי הבית לא נשארו כפתורי ״עוד לא מומש״ ל-<span class="en">Use Cases</span> שבהיקף.</li>
+              <li>בעיה שחוזרת בכל המסכים? <span class="en">Prompt</span> אחד שמתקן את כולם.</li>
+            </ul>
+          </div>
         </div>
 
       </div>
       <aside class="notes">
-        כאן רואים מה סוכן AI נותן: מה שלקח ארבעים דקות לישות אחת בשלב 5 לוקח דקות לשמונה ישויות. זה עובד רק
+        כאן רואים מה סוכן AI נותן: מה שלקח ארבעים דקות למסך אחד בשלב 5 לוקח דקות לשמונה מסכים. זה עובד רק
         כי התבנית כבר אומתה על מסך אחד.
-        איזו אפשרות לבחור? לפי מידת האמון בתבנית. אפשרות א׳ תופסת סטייה מוקדם. אפשרות ב׳ מהירה וחוסכת טוקנים,
-        אבל אם Claude הבין את התבנית לא נכון בשלב 5, אותה טעות תופיע בכל המסכים, ולכן הבדיקה אחריה חשובה
-        עוד יותר.
+        Prompt אחד לכל המסכים: מהיר וחוסך טוקנים. אם Claude הבין את התבנית לא נכון בשלב 5, אותה טעות תופיע בכל
+        המסכים, ולכן הבדיקה אחריו חשובה.
         מה בודקים: שלכל ישות שקיבלה מסך יש גם קובץ ישות ורשימה ב-Program.cs, וסדר הטעינה עדיין תואם ל-CLAUDE.md;
         קומפילציה נקייה; תוויות בעברית בלי ״?????״; רשימות שמציגות את נתוני הדמה; ושבמסכי הבית לא נשארו כפתורים
         ריקים (״עוד לא מומש״) ל-Use Cases שבהיקף.

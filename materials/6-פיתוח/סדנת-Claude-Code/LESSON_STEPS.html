@@ -280,10 +280,10 @@ unicode-bidi: isolate;
 הפרויקט</a></li>
 <li><a href="#שלב-4-סכמת-בסיס-הנתונים-ו-stored-procedures-בסיסיים" id="toc-שלב-4-סכמת-בסיס-הנתונים-ו-stored-procedures-בסיסיים">שלב 4 —
 סכמת בסיס הנתונים ו-Stored Procedures בסיסיים</a></li>
-<li><a href="#שלב-5-שלד-פרויקט-ה-c-והישות-הראשונה-מקצה-לקצה" id="toc-שלב-5-שלד-פרויקט-ה-c-והישות-הראשונה-מקצה-לקצה">שלב 5 — שלד
-פרויקט ה-C# והישות הראשונה מקצה לקצה</a></li>
-<li><a href="#שלב-6-יצירת-שאר-מסכי-ה-crud" id="toc-שלב-6-יצירת-שאר-מסכי-ה-crud">שלב 6 — יצירת שאר מסכי
-ה-CRUD</a></li>
+<li><a href="#שלב-5-שלד-פרויקט-ה-c-כל-מחלקות-הישויות-ומסך-ראשון" id="toc-שלב-5-שלד-פרויקט-ה-c-כל-מחלקות-הישויות-ומסך-ראשון">שלב 5: שלד
+פרויקט ה-C#, כל מחלקות הישויות ומסך ראשון</a></li>
+<li><a href="#שלב-6-יצירת-כל-שאר-מסכי-ה-crud-בבת-אחת" id="toc-שלב-6-יצירת-כל-שאר-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל שאר מסכי
+ה-CRUD בבת אחת</a></li>
 <li><a href="#שלב-7-מכונות-מצבים-הפיחו-חיים-בדיאגרמות-המצבים-שלכם" id="toc-שלב-7-מכונות-מצבים-הפיחו-חיים-בדיאגרמות-המצבים-שלכם">שלב 7 —
 מכונות מצבים: הפיחו חיים בדיאגרמות המצבים שלכם</a></li>
 <li><a href="#שלב-8-דוחות-שיעורי-בית" id="toc-שלב-8-דוחות-שיעורי-בית">שלב 8 — דוחות (שיעורי בית)</a></li>
@@ -1597,15 +1597,14 @@ help me resolve any conflict, and push again.</p>
 שאין צורך להסביר מחדש כלום.</p>
 </blockquote>
 <hr />
-<h2 id="שלב-5-שלד-פרויקט-ה-c-והישות-הראשונה-מקצה-לקצה">שלב 5 — שלד
-פרויקט ה-C# והישות הראשונה מקצה לקצה</h2>
+<h2 id="שלב-5-שלד-פרויקט-ה-c-כל-מחלקות-הישויות-ומסך-ראשון">שלב 5: שלד
+פרויקט ה-C#, כל מחלקות הישויות ומסך ראשון</h2>
 <p>בסיום השלב הזה יהיה לכם פרויקט WinForms ב-C# שרץ, ובו: - מבנה התיקיות
-והקבצים של פרויקט הדוגמה - חיבור עובד לבסיס הנתונים - מחלקת ישות בסיסית
-אחת (למשל <code>UserProfile</code>) שעוקבת אחר תבנית הישות
-ב-<code>PATTERNS.md</code> - מסך אחד שמבצע Create / Read / Update /
-Delete עבור אותה ישות - ‏<code>MainForm</code> שפותח את המסך באמצעות
-<code>showPanel()</code></p>
-<p>אחר כך תחזרו על מחזור הישות ← המסך עבור שתי ישויות נוספות בשלב 6.</p>
+והקבצים של פרויקט הדוגמה - חיבור עובד לבסיס הנתונים - מחלקת ישות לכל
+ישות בדיאגרמת המחלקות, לפי תבנית הישות ב-<code>PATTERNS.md</code> - מסך
+אחד שמבצע Create / Read / Update / Delete עבור ישות אחת -
+‏<code>MainForm</code> שפותח את המסך באמצעות <code>showPanel()</code></p>
+<p>בשלב 6 תיצרו את כל שאר המסכים בבת אחת.</p>
 <h3 id="שלב-5.1-יצירת-שלד-הפרויקט">שלב 5.1 — יצירת שלד הפרויקט</h3>
 <p>ב-Claude Code:</p>
 <blockquote class="prompt">
@@ -1669,33 +1668,36 @@ port — unlike the MCP’s Python driver, which needs
 בשני מקומות נפרדים.</p>
 </blockquote>
 <p>בנו שוב. עדיין אין מה להריץ, אבל אין שגיאות.</p>
-<h3 id="שלב-5.3-יצירת-הישות-הראשונה">שלב 5.3 — יצירת הישות הראשונה</h3>
-<p>בחרו ישות בסיס (בלי מפתחות זרים — <code>UserProfile</code>,‏
-<code>Customer</code>,‏ <code>Worker</code> וכו׳, תלוי בתחום שלכם).
-ב-Claude Code:</p>
+<h3 id="שלב-5.3-יצירת-כל-מחלקות-הישויות">שלב 5.3: יצירת כל מחלקות
+הישויות</h3>
+<p>‏Prompt אחד שיוצר את כל מחלקות הישויות יחד. ב-Claude Code:</p>
 <blockquote class="prompt">
-<p>Look at <code>cloned/example_project/Worker.cs</code> (or another
-base entity in the sample) and follow its pattern exactly. Generate
-<code>&lt;EntityName&gt;.cs</code> at the root of our project for the
-<code>&lt;EntityName&gt;</code> entity. Use the column names and types
-from <code>scripts/create_database.sql</code> and the stored procedure
-names from <code>scripts/stored_procedures.sql</code>. Follow the entity
-pattern in <code>CLAUDE.md</code> (sections inlined from
+<p>For every entity in the class diagram, generate
+<code>&lt;EntityName&gt;.cs</code> at the root of our project. Look at
+<code>cloned/example_project/Worker.cs</code> (or another base entity in
+the sample) and follow its pattern exactly. Use the column names and
+types from <code>scripts/create_database.sql</code> and the stored
+procedure names from <code>scripts/stored_procedures.sql</code>. Follow
+the entity pattern in <code>CLAUDE.md</code> (sections inlined from
 <code>PATTERNS.md</code>): is_new constructor,
-createXyz/updateXyz/deleteXyz, static initXyzs, static seekXyz. Add to
-<code>Program.&lt;EntityName&gt;s</code> static list.</p>
+createXyz/updateXyz/deleteXyz, static initXyzs, static seekXyz. Add each
+entity’s static list to <code>Program.cs</code> and call its
+<code>initXyzs()</code> in <code>Program.initLists()</code> in the load
+order documented in <code>CLAUDE.md</code> (base entities first,
+association classes last).</p>
 <p>Do not invent fields. Do not invent SP names. If anything is unclear,
 ask before writing.</p>
 </blockquote>
-<h3 id="שלב-5.4-בדיקת-הישות">שלב 5.4 — בדיקת הישות</h3>
-<p>אותה משמעת בדיקה. התמקדו ב: - חתימת הבנאי תואמת לתבנית
+<h3 id="שלב-5.4-בדיקת-הישויות">שלב 5.4: בדיקת הישויות</h3>
+<p>אותה משמעת בדיקה, על כל המחלקות. התמקדו ב: - חתימת הבנאי תואמת לתבנית
 ה-<code>is_new</code> של פרויקט הדוגמה - כל
 <code>createXyz/updateXyz/deleteXyz</code> משתמש ב-Stored Procedure
 המתאים מתוך <code>stored_procedures.sql</code> - שמות הפרמטרים תואמים
 בדיוק לשמות הפרמטרים ב-Stored Procedure - ‏<code>initXyzs</code> קורא
 ל-Stored Procedure מסוג <code>_get_all</code> וטוען מחדש עם
-<code>is_new = false</code> - הרשימה הסטטית
-<code>Program.&lt;entity&gt;s</code> נוספה ב-<code>Program.cs</code></p>
+<code>is_new = false</code> - לכל ישות יש רשימה סטטית
+<code>Program.&lt;entity&gt;s</code> ב-<code>Program.cs</code>, וסדר
+הטעינה ב-<code>initLists()</code> תואם ל-<code>CLAUDE.md</code></p>
 <p>בנו ופתרו שגיאות קומפילציה דרך Claude.</p>
 <h3 id="שלב-5.5-עיצוב-ויצירת-מסך-הכניסה">שלב 5.5 — עיצוב ויצירת מסך
 הכניסה</h3>
@@ -1822,14 +1824,14 @@ DB right now.</p>
 </ul>
 <p><strong>נקודת Commit:</strong> בצעו commit לכל קובצי ה-C# החדשים:</p>
 <blockquote class="prompt">
-<p>Commit all the C# project files — scaffold, DB connection, first
-entity, entry flow, first CRUD panel — with the commit message “Phase 5:
-C# scaffold and first entity end-to-end”, then push to our group repo
-with <code>git push origin main</code>. Make sure <code>bin/</code>,
-<code>obj/</code> and <code>app.config</code> with a real password are
-not being committed; add them to <code>.gitignore</code> if they are. If
-the push is rejected, pull first, help me resolve any conflict, and push
-again.</p>
+<p>Commit all the C# project files (scaffold, DB connection, entity
+classes, entry flow, first CRUD panel) with the commit message “Phase 5:
+C# scaffold, entity classes and first screen”, then push to our group
+repo with <code>git push origin main</code>. Make sure
+<code>bin/</code>, <code>obj/</code> and <code>app.config</code> with a
+real password are not being committed; add them to
+<code>.gitignore</code> if they are. If the push is rejected, pull
+first, help me resolve any conflict, and push again.</p>
 </blockquote>
 <p>עכשיו כל חברי הצוות יכולים לבצע <code>git pull</code> ולבנות את אותו
 פרויקט אצלם.</p>
@@ -1841,75 +1843,39 @@ again.</p>
 שאין צורך להסביר מחדש כלום.</p>
 </blockquote>
 <hr />
-<h2 id="שלב-6-יצירת-שאר-מסכי-ה-crud">שלב 6 — יצירת שאר מסכי ה-CRUD</h2>
+<h2 id="שלב-6-יצירת-כל-שאר-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל שאר מסכי
+ה-CRUD בבת אחת</h2>
 <p><strong>מה השלב הזה עושה:</strong> משכפל את התבנית שאומתה בשלב 5 לכל
-שאר הישויות. זה השלב שבו רואים בבירור מה סוכן AI נותן — מה שלקח לכם 40
-דקות לישות אחת לוקח דקות ל-8 ישויות.</p>
+שאר הישויות, ב-Prompt אחד. זה השלב שבו רואים בבירור מה סוכן AI נותן: מה
+שלקח לכם 40 דקות למסך אחד לוקח דקות ל-8 מסכים.</p>
 <p><strong>בסיום השלב יהיה לכם:</strong> אפליקציה עם מסך CRUD לכל ישות,
 מחוברים למסכי הבית הנכונים.</p>
-<p><strong>זמן צפוי:</strong> 20–40 דקות, תלוי במסלול שתבחרו ובמספר
-הישויות.</p>
-<p>שלב 5 ייצר מסך CRUD אחד מקצה לקצה ואימת את התבנית. עכשיו מרחיבים לשאר
-הישויות — כל ישות בסיס, כל מחלקת קישור, וכל ישות שיש לה UC מסוג CRUD
-בהיקף שלכם.</p>
-<blockquote class="note">
-<p><strong>שימו לב: לכל ישות צריך גם מחלקה וגם מסך.</strong> בשלב 5.3
-יצרתם מחלקת ישות <strong>אחת</strong> בלבד. לשאר הישויות עדיין אין קובץ
-<code>.cs</code> ואין רשימה סטטית ב-<code>Program.cs</code> — ולכן כל
-מסך כאן נוצר יחד עם מחלקת הישות שמאחוריו. מסך שנוצר בלי המחלקה שלו פשוט
-לא יתקמפל.</p>
-</blockquote>
-<p>יש שתי דרכים. בחרו לפי מידת האמון שלכם בתבנית משלב 5 וכמה אתם נהנים
-מהדגמה טובה.</p>
-<h3 id="אפשרות-א-אחד-אחד-זהירה">אפשרות א׳ — אחד-אחד (זהירה)</h3>
-<p>צרו מסך אחד, בדקו, חברו אותו תחת מסך הבית של התפקיד הנכון, ובנו. אחר
-כך הבא בתור. חזרו עד שסיימתם.</p>
+<p><strong>זמן צפוי:</strong> 20–40 דקות, תלוי במספר הישויות.</p>
+<p>שלב 5 יצר את כל מחלקות הישויות ומסך CRUD אחד מקצה לקצה, ואימת את
+התבנית. עכשיו יוצרים את המסכים של כל שאר הישויות: כל ישות בסיס, כל מחלקת
+קישור, וכל ישות שיש לה UC מסוג CRUD בהיקף שלכם.</p>
+<p>‏Prompt אחד מייצר את כל המסכים הנותרים, מחבר כל אחד תחת מסך הבית
+המתאים, ומדווח מה נבנה:</p>
 <blockquote class="prompt">
-<p>For <code>&lt;EntityName&gt;</code>: first generate the entity class
-<code>&lt;EntityName&gt;.cs</code> if it doesn’t exist yet — same
-pattern as <code>&lt;AlreadyDoneEntity&gt;.cs</code>, using the columns
-from <code>scripts/create_database.sql</code> and the stored procedure
-names from <code>scripts/stored_procedures.sql</code>, and add its
-static list to <code>Program.cs</code> in the load order from
-<code>CLAUDE.md</code>.</p>
-<p>Then generate <code>&lt;EntityName&gt;Panel.cs</code> (+ Designer +
-resx), following the same pattern as
-<code>&lt;AlreadyDonePanel&gt;.cs</code>. Wire it under
-<code>&lt;RoleHomePanel&gt;</code> (replacing the TODO placeholder).
-Match the entity pattern, RTL settings, and Hebrew labels from existing
-panels.</p>
-</blockquote>
-<p>יתרונות: תופסים סטייה מהתבנית מוקדם. קל לבדוק כל מסך מול המקור.
-חסרונות: איטי יותר, יותר Prompts, יותר מעברי הקשר.</p>
-<h3 id="אפשרות-ב-הכול-בבת-אחת-מסלול-ה-וואו">אפשרות ב׳ — הכול בבת אחת
-(מסלול ה-“וואו”)</h3>
-<p>‏Prompt אחד שמייצר את כל מסכי ה-CRUD הנותרים, מחבר כל אחד תחת מסך הבית
-המתאים, ומדווח מה נבנה. צפו ב-Claude מייצר 8–10 מסכים במכה אחת.</p>
-<blockquote class="prompt">
-<p>For every entity in <code>CLAUDE.md</code> that doesn’t already have
-one, generate <strong>both</strong> its entity class and its CRUD panel.
-For each: - <strong>The entity class first</strong> —
-<code>&lt;EntityName&gt;.cs</code> following the same pattern as
-<code>&lt;AlreadyDoneEntity&gt;.cs</code>, using the columns from
-<code>scripts/create_database.sql</code> and the stored procedure names
-from <code>scripts/stored_procedures.sql</code>. Add each entity’s
-static list to <code>Program.cs</code> in the load order documented in
-<code>CLAUDE.md</code>. - Then the panel, following the same pattern as
-<code>&lt;AlreadyDonePanel&gt;.cs</code> exactly — entity-method wiring,
-RTL settings, Hebrew labels, Back-button mechanism. - Wire each panel
-under the role home panel whose actor owns that UC (read the UC diagram
-and <code>CLAUDE.md</code> to decide). - Replace each role home’s TODO
-placeholder buttons with real handlers as you go.</p>
-<p>Report at the end which entity classes and which panels you
+<p>For every entity in <code>CLAUDE.md</code> that doesn’t have a CRUD
+panel yet, generate its panel <code>&lt;EntityName&gt;Panel.cs</code> (+
+Designer + resx). For each: - Follow the same pattern as
+<code>&lt;AlreadyDonePanel&gt;.cs</code> exactly: entity-method wiring,
+RTL settings, Hebrew labels, Back-button mechanism. - If an entity class
+is missing, generate <code>&lt;EntityName&gt;.cs</code> first, following
+the same pattern as <code>&lt;AlreadyDoneEntity&gt;.cs</code>, and add
+its static list to <code>Program.cs</code> in the load order documented
+in <code>CLAUDE.md</code>. - Wire each panel under the role home panel
+whose actor owns that UC (read the UC diagram and <code>CLAUDE.md</code>
+to decide). - Replace each role home’s TODO placeholder buttons with
+real handlers as you go.</p>
+<p>Report at the end which panels (and any entity classes) you
 generated, and which role home each panel was wired under.</p>
 </blockquote>
-<p>יתרונות: דרמטי, מהיר, ומשיג את “מטרת השיעור” של שלב 5 בבת אחת. גם
-חסכוני יותר בטוקנים — ההקשר נקרא פעם אחת ולא עשר פעמים. חסרונות: אם
-Claude הבין את התבנית לא נכון בשלב 5, השגיאה מתפשטת לכל המסכים. שלב
-הבדיקה (הבא) חשוב יותר.</p>
-<h3 id="שלב-6.1-בדיקה-בכל-אחד-מהמסלולים">שלב 6.1 — בדיקה (בכל אחד
-מהמסלולים)</h3>
-<p>אחרי אפשרות א׳ או ב׳, בנו ועברו על כל מסך:</p>
+<p>אם Claude הבין את התבנית לא נכון בשלב 5, השגיאה מתפשטת לכל המסכים.
+לכן שלב הבדיקה הבא חשוב.</p>
+<h3 id="שלב-6.1-בדיקה">שלב 6.1: בדיקה</h3>
+<p>בנו ועברו על כל מסך:</p>
 <ul>
 <li><strong>מחלקות הישויות:</strong> לכל ישות שקיבלה מסך יש גם קובץ
 <code>&lt;Entity&gt;.cs</code> ורשימה סטטית ב-<code>Program.cs</code>,

@@ -321,12 +321,8 @@ Procedures</a></li>
 <li><a href="#יצירת-מסך-ה-crud-הראשון" id="toc-יצירת-מסך-ה-crud-הראשון">5.6 — יצירת מסך ה-CRUD הראשון</a></li>
 <li><a href="#הרצה" id="toc-הרצה">5.7 — הרצה</a></li>
 </ul></li>
-<li><a href="#שלב-6-יצירת-שאר-מסכי-ה-crud" id="toc-שלב-6-יצירת-שאר-מסכי-ה-crud">שלב 6 — יצירת שאר מסכי ה-CRUD</a>
-<ul>
-<li><a href="#אפשרות-א-אחד-אחד-זהירה" id="toc-אפשרות-א-אחד-אחד-זהירה">אפשרות א׳ — אחד-אחד (זהירה)</a></li>
-<li><a href="#אפשרות-ב-הכול-בבת-אחת-מסלול-ה-וואו" id="toc-אפשרות-ב-הכול-בבת-אחת-מסלול-ה-וואו">אפשרות ב׳ — הכול בבת אחת
-(מסלול ה-“וואו”)</a></li>
-</ul></li>
+<li><a href="#שלב-6-יצירת-כל-שאר-מסכי-ה-crud-בבת-אחת" id="toc-שלב-6-יצירת-כל-שאר-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל שאר מסכי
+ה-CRUD בבת אחת</a></li>
 <li><a href="#שלב-7-מכונות-מצבים-שיעורי-בית-לא-נלמד-בשיעור" id="toc-שלב-7-מכונות-מצבים-שיעורי-בית-לא-נלמד-בשיעור">שלב 7 — מכונות
 מצבים (שיעורי בית — לא נלמד בשיעור)</a>
 <ul>
@@ -561,8 +557,8 @@ push again. Tell me what you did at each step.</p>
 </tr>
 <tr>
 <td>5</td>
-<td>שלד ה-C#, ישות ראשונה, מסך כניסה</td>
-<td><code>Phase 5: C# scaffold and first entity end-to-end</code></td>
+<td>שלד ה-C#, כל מחלקות הישויות, מסך כניסה, מסך ראשון</td>
+<td><code>Phase 5: C# scaffold, entity classes and first screen</code></td>
 </tr>
 <tr>
 <td>6</td>
@@ -1415,31 +1411,26 @@ DB right now.</p>
 <p>🔄 <strong>התחילו Session חדש לפני השלב הזה.</strong>
 <code>/clear</code> לפני יצירת המסכים — שלב 5 השאיר הרבה הקשר.</p>
 </blockquote>
-<h1 id="שלב-6-יצירת-שאר-מסכי-ה-crud">שלב 6 — יצירת שאר מסכי ה-CRUD</h1>
-<p>בחרו מסלול אחד.</p>
-<h2 id="אפשרות-א-אחד-אחד-זהירה">אפשרות א׳ — אחד-אחד (זהירה)</h2>
+<h1 id="שלב-6-יצירת-כל-שאר-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל שאר מסכי
+ה-CRUD בבת אחת</h1>
+<p>‏Prompt אחד לכל המסכים הנותרים:</p>
 <blockquote class="prompt">
-<p>Generate <code>&lt;EntityName&gt;Panel.cs</code> (+ Designer + resx)
-for <code>&lt;EntityName&gt;</code>, following the same pattern as
-<code>&lt;AlreadyDonePanel&gt;.cs</code>. Wire it under
-<code>&lt;RoleHomePanel&gt;</code> (replacing the TODO placeholder).
-Match the entity pattern, RTL settings, and Hebrew labels from existing
-panels.</p>
+<p>For every entity in <code>CLAUDE.md</code> that doesn’t have a CRUD
+panel yet, generate its panel <code>&lt;EntityName&gt;Panel.cs</code> (+
+Designer + resx). For each: - Follow the same pattern as
+<code>&lt;AlreadyDonePanel&gt;.cs</code> exactly: entity-method wiring,
+RTL settings, Hebrew labels, Back-button mechanism. - If an entity class
+is missing, generate <code>&lt;EntityName&gt;.cs</code> first, following
+the same pattern as <code>&lt;AlreadyDoneEntity&gt;.cs</code>, and add
+its static list to <code>Program.cs</code> in the load order documented
+in <code>CLAUDE.md</code>. - Wire each panel under the role home panel
+whose actor owns that UC (read the UC diagram and <code>CLAUDE.md</code>
+to decide). - Replace each role home’s TODO placeholder buttons with
+real handlers as you go.</p>
+<p>Report at the end which panels (and any entity classes) you
+generated, and which role home each panel was wired under.</p>
 </blockquote>
-<h2 id="אפשרות-ב-הכול-בבת-אחת-מסלול-ה-וואו">אפשרות ב׳ — הכול בבת אחת
-(מסלול ה-“וואו”)</h2>
-<blockquote class="prompt">
-<p>Generate CRUD panels for every entity in <code>CLAUDE.md</code> that
-doesn’t already have one. For each: - Follow the same pattern as
-<code>&lt;AlreadyDonePanel&gt;.cs</code> exactly — entity-method wiring,
-RTL settings, Hebrew labels, Back-button mechanism. - Wire each panel
-under the role home panel whose actor owns that UC (read the UC diagram
-and <code>CLAUDE.md</code> to decide). - Replace each role home’s TODO
-placeholder buttons with real handlers as you go.</p>
-<p>Report at the end which panels you generated and which role home each
-was wired under.</p>
-</blockquote>
-<p>בשני המסלולים: בנו, לחצו F5, ועברו על כל המסכים.</p>
+<p>אחר כך: בנו, לחצו F5, ועברו על כל המסכים.</p>
 <hr />
 <h1 id="שלב-7-מכונות-מצבים-שיעורי-בית-לא-נלמד-בשיעור">שלב 7 — מכונות
 מצבים (שיעורי בית — לא נלמד בשיעור)</h1>
