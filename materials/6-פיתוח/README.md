@@ -1,6 +1,6 @@
 # שלב 6: פיתוח (Development)
 
-כותבים את הקוד, היום הרבה עם AI. · **בקורס:** הרצאה 13.
+כותבים את הקוד, היום הרבה עם AI. · **בקורס:** הרצאה 9 (סדנת Claude Code).
 
 **הדוגמה הרצה (קמפוס):** הפיכת המפרט למערכת CRUD עובדת בעזרת Claude Code.
 
@@ -21,7 +21,7 @@ Claude Code.
 ### לפני הסדנה: חובה
 
 - **[📖 מדריך ההכנה: פתחו כאן](https://dcodish.github.io/SAD-course-materials/materials/6-%D7%A4%D7%99%D7%AA%D7%95%D7%97/%D7%A1%D7%93%D7%A0%D7%AA-Claude-Code/PREREQS.html)**: התקנות, הקמת בסיס הנתונים
-  (Azure SQL או מקומי), חשבון GitHub, ואימות שהכול עובד.
+  ב-Azure SQL (ברירת המחדל בקורס), חשבון GitHub, ואימות שהכול עובד.
   **יש להשלים לפני המפגש**: ביצוע ההתקנות בכיתה מבזבז את זמן הקבוצה כולה.
 
   <sub>(הקובץ עצמו: [`סדנת-Claude-Code/PREREQS.html`](סדנת-Claude-Code/PREREQS.html).
