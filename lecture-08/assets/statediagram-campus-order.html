@@ -122,11 +122,11 @@
     { id: 'awaiting', name: 'ממתינה לתשלום', constant: 'AWAITING_PAYMENT',
       lines: ["entry / setStatus('AWAITING_PAYMENT')"],
       x: 185, y: 58, w: 250,
-      desc: "ההזמנה נוצרה אך טרם שולמה, מצב <b>טרום-התחייבות</b>: אף אחד לא חויב, אף מטבח לא התחיל לעבוד. לכן דווקא כאן יש שתי יציאות מיוחדות: לולאה-עצמית על <b>תשלום נכשל</b> (הנתונים מתעדכנים, המצב לא), ו<b>מעקף ישיר</b> אל ◎ עם <span class='en ac'>delete()</span>. הזמנה שלא שולמה מעולם לא הפכה לעובדה עסקית, אין מה לשמור בארכיון." },
+      desc: "ההזמנה נוצרה אך טרם שולמה, מצב <b>טרום-התחייבות</b>: אף אחד לא חויב, אף מטבח לא התחיל לעבוד. לכן דווקא כאן יש שתי יציאות מיוחדות: לולאה-עצמית על <b>תשלום נכשל</b> (ניסיון שקרה ונכשל, ומתעדים אותו; המצב לא משתנה), ו<b>מעקף ישיר</b> אל ◎ עם <span class='en ac'>delete()</span>. הזמנה שלא שולמה מעולם לא הפכה לעובדה עסקית, אין מה לשמור בארכיון." },
     { id: 'active', name: 'פעילה', constant: 'ACTIVE', composite: true,
       lines: ["entry / setStatus('ACTIVE')"],
       x: 170, y: 175, w: 900, h: 200,
-      desc: "<b>מצב-על</b> (קו מקווקו): ההזמנה שולמה והיא בטיפול. שלושת המצבים הפנימיים חולקים חץ אחד שיוצא <b>מהגבול</b> (<b>ביטול ע״י הצוות [פריט אזל]</b>), והוא יורה מכל אחד מהם. בלי מצב-העל היינו מציירים אותו שלוש פעמים. הכניסה אל מצב-העל היא דרך ה-● הפנימי אל ממתינה; <span class='en'>entry / setStatus('ACTIVE')</span> רץ לפני ה-<span class='en'>entry</span> של המצב הפנימי." },
+      desc: "<b>מצב-על</b>: ההזמנה שולמה והיא בטיפול. שלושת המצבים הפנימיים חולקים חץ אחד שיוצא <b>מהגבול</b> (<b>ביטול ע״י הצוות [פריט אזל]</b>), והוא יורה מכל אחד מהם. בלי מצב-העל היינו מציירים אותו שלוש פעמים. הכניסה אל מצב-העל היא דרך ה-● הפנימי אל ממתינה; <span class='en'>entry / setStatus('ACTIVE')</span> רץ לפני ה-<span class='en'>entry</span> של המצב הפנימי." },
     { id: 'pending', name: 'ממתינה', constant: 'PENDING',
       lines: ["entry / queueForKitchen()"],
       x: 190, y: 235, w: 230,
@@ -138,7 +138,7 @@
     { id: 'ready', name: 'מוכנה', constant: 'READY',
       lines: ["entry / announceReady()"],
       x: 825, y: 235, w: 230,
-      desc: "המנות מוכנות והסטודנט קיבל התראה: <span class='en'>announceReady() = setStatus('READY'); notifyStudent()</span>. שלוש יציאות (זה לא תרשים זרימה): <b>אימות איסוף</b> <span class='en g'>[BR-2: קוד תואם]</span> ← נאספה · <b>תיקון</b> <span class='en g'>[מנה חסרה]</span> ← <b>חזרה</b> לבהכנה (חץ אחורה!) · <span class='en'>after(60 דקות מזמן האיסוף)</span> ← לא נאספה (אירוע זמן). קוד לא תואם? התנאי נכשל, <b>לא קורה כלום</b>, ולכן אין חץ." },
+      desc: "המנות מוכנות והסטודנט קיבל התראה: <span class='en'>announceReady() = setStatus('READY'); notifyStudent()</span>. שלוש יציאות (זה לא תרשים זרימה): <b>אימות איסוף</b> <span class='en g'>[BR-2: קוד תואם]</span> ← נאספה · <b>תיקון</b> <span class='en g'>[מנה חסרה]</span> ← <b>חזרה</b> לבהכנה (חץ אחורה!) · <span class='en'>after(60 דקות מזמן האיסוף)</span> ← לא נאספה (אירוע זמן). קוד לא תואם? ההזמנה <b>נשארת מוכנה</b>. בקמפוס לא עוקבים אחרי ניסיונות כושלים, ולכן אין חץ; אם היו רוצים (למשל לחסום אחרי שלושה), זו הייתה לולאה-עצמית." },
     { id: 'cancelled', name: 'בוטלה', constant: 'CANCELLED',
       lines: ["entry / closeAsCancelled()"],
       x: 185, y: 460, w: 250,
@@ -173,7 +173,7 @@
     { id: 'T1', from: 'awaiting', to: 'awaiting', self: true, d: 'M435,72 C500,50 500,122 435,100',
       label: { lines: [[ev('תשלום נכשל'), ac('/ showError()')]], x: 492, y: 91, align: 'left' },
       title: 'T1 (לולאה-עצמית): תשלום נכשל',
-      desc: "<b>לולאה-עצמית</b>: אירוע שמעדכן נתונים (הודעת שגיאה, ניסיון נוסף) אבל <b>לא משנה מצב</b>: ההזמנה עדיין ממתינה לתשלום. שימו לב: ה-<span class='en'>entry</span> רץ מחדש בכל כניסה, גם בלולאה. <span class='en ac'>showError()</span> היא שיטה של <b>מסך התשלום</b>, לא של <span class='en'>Order</span>: פעולה על חץ שייכת תמיד לאובייקט אחר במערכת." },
+      desc: "<b>לולאה-עצמית</b>: ניסיון תשלום <b>קרה ונכשל</b>, והעסק רוצה לתעד אותו ולהודיע (הודעת שגיאה, ניסיון נוסף), אבל <b>המצב לא משתנה</b>: ההזמנה עדיין ממתינה לתשלום. תיעוד הכישלון הוא החלטה של האנליסט, בגלל צורך עסקי (למשל דוח תשלומים שנכשלו). שימו לב: ה-<span class='en'>entry</span> רץ מחדש בכל כניסה, גם בלולאה. <span class='en ac'>showError()</span> היא שיטה של <b>מסך התשלום</b>, לא של <span class='en'>Order</span>: פעולה על חץ שייכת תמיד לאובייקט אחר במערכת." },
     { id: 'T2', from: 'awaiting', to: 'active', pts: [[310, 113], [310, 175]],
       label: { lines: [[ev('תשלום אושר')]], x: 320, y: 148, align: 'left' },
       title: 'T2: תשלום אושר ← פעילה',
@@ -204,7 +204,7 @@
     { id: 'T8', from: 'ready', to: 'collected', pts: [[860, 305], [860, 430], [700, 430], [700, 460]],
       label: { lines: [[ev('אימות איסוף'), g('[BR-2: קוד תואם]')]], x: 848, y: 345, align: 'right' },
       title: 'T8: אימות איסוף [BR-2: קוד תואם]',
-      desc: "<b>אירוע</b> <span class='en g'>[תנאי]</span>, <b>בלי פעולה</b>: מה שההזמנה עצמה עושה כשהיא נאספת כבר כתוב ב-<span class='en'>entry / closeAsCollected()</span> של נאספה. פעולה על חץ היא תמיד שיטה של <b>אובייקט אחר</b> במערכת. עובד הדלפק מאמת את קוד האיסוף; רק אם הקוד תואם (<span class='en g'>BR-2</span>: מוסרים רק למי שהזמין ושילם) ההזמנה נאספת. <b>קוד לא תואם = התנאי נכשל = לא קורה כלום</b>, ולכן אין חץ ״חזרה למוכנה״ עבור זה." },
+      desc: "<b>אירוע</b> <span class='en g'>[תנאי]</span>, <b>בלי פעולה</b>: מה שההזמנה עצמה עושה כשהיא נאספת כבר כתוב ב-<span class='en'>entry / closeAsCollected()</span> של נאספה. פעולה על חץ היא תמיד שיטה של <b>אובייקט אחר</b> במערכת. עובד הדלפק מאמת את קוד האיסוף; רק אם הקוד תואם (<span class='en g'>BR-2</span>: מוסרים רק למי שהזמין ושילם) ההזמנה נאספת. <b>קוד לא תואם: ההזמנה נשארת מוכנה.</b> בקמפוס לא עוקבים אחרי ניסיונות כושלים, ולכן אין חץ ״חזרה למוכנה״; אם היו רוצים, זו הייתה לולאה-עצמית <span class='en'>אימות איסוף [קוד לא תואם] / logFailedAttempt()</span>." },
     { id: 'T9', from: 'ready', to: 'prep', pts: [[870, 235], [870, 212], [690, 212], [690, 235]],
       label: { lines: [[ev('תיקון'), g('[מנה חסרה]')]], x: 780, y: 199, align: 'center' },
       title: 'T9: תיקון [מנה חסרה] (חץ אחורה)',
@@ -274,7 +274,7 @@
     const gr = el('g', { class: 'sd-state', 'data-id': s.id }, parent);
     if (s.composite) {
       el('rect', { x: s.x, y: s.y, width: s.w, height: s.h, rx: 20, ry: 20, fill: '#f0f7ff',
-                   stroke: '#2563eb', 'stroke-width': 2, 'stroke-dasharray': '8 4', class: 'sd-box' }, gr);
+                   stroke: '#2563eb', 'stroke-width': 2, class: 'sd-box' }, gr);
       // name top-right (Hebrew → rtl, start anchor = right edge) + entry line under it
       txt(gr, { x: s.x + s.w - 16, y: s.y + 24, direction: 'rtl', 'text-anchor': 'start', 'font-family': HEB,
                 'font-size': 17, 'font-weight': 700, fill: '#1e293b' }, s.name);
@@ -396,7 +396,7 @@
   function drawLegend(parent) {
     const y = 34;
     txt(parent, { x: VB.w - 18, y, direction: 'rtl', 'text-anchor': 'start', 'font-family': HEB, 'font-size': 12, fill: '#64748b' },
-        '● התחלה · ◎ סוף (הרשומה נמחקת) · ▭ מצב · ⬚ מצב-על · חץ: אירוע [תנאי] / פעולה');
+        '● התחלה · ◎ סוף (הרשומה נמחקת) · ▭ מצב · ▢ מצב-על · חץ: אירוע [תנאי] / פעולה');
   }
 
   function validate() {
