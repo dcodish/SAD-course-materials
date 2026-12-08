@@ -269,6 +269,15 @@ unicode-bidi: isolate;
 <li><a href="#הגישה-קודם-מקימים-את-claude-ואז-נותנים-לו-לעשות-את-השאר" id="toc-הגישה-קודם-מקימים-את-claude-ואז-נותנים-לו-לעשות-את-השאר">הגישה:
 קודם מקימים את Claude, ואז נותנים לו לעשות את השאר</a></li>
 </ul></li>
+<li><a href="#משתמשי-mac-קודם-windows-בתוך-מכונה-וירטואלית" id="toc-משתמשי-mac-קודם-windows-בתוך-מכונה-וירטואלית">🍎 משתמשי Mac:
+קודם Windows בתוך מכונה וירטואלית</a>
+<ul>
+<li><a href="#m1.-תוכנת-vm" id="toc-m1.-תוכנת-vm">M1. תוכנת VM</a></li>
+<li><a href="#m2.-הגדרות-ה-vm" id="toc-m2.-הגדרות-ה-vm">M2. הגדרות
+ה-VM</a></li>
+<li><a href="#m3.-מכאן-ההוראות-ל-windows-בתוך-ה-vm" id="toc-m3.-מכאן-ההוראות-ל-windows-בתוך-ה-vm">M3. מכאן: ההוראות
+ל-Windows, בתוך ה-VM</a></li>
+</ul></li>
 <li><a href="#חלק-א-הקמה-בסיסית-בצעו-ידנית" id="toc-חלק-א-הקמה-בסיסית-בצעו-ידנית">חלק א׳: הקמה בסיסית (בצעו
 ידנית)</a>
 <ul>
@@ -441,6 +450,140 @@ Claude מתקין ומאמת את כל השאר (uv, ‎.NET, Visual Studio, SSM
 </ol>
 <p>אם אתם מעדיפים להתקין הכול ידנית, <strong>נספח ההתקנה הידנית</strong>
 בסוף המסמך מכיל את כל השלבים לכל כלי.</p>
+<p><strong>🍎 עובדים על Mac?</strong> התחילו בסעיף <strong>“משתמשי
+Mac”</strong> שמיד אחרי זה: קודם מקימים Windows במכונה וירטואלית, ואז
+הכול נעשה בתוכה.</p>
+<hr />
+<h1 id="משתמשי-mac-קודם-windows-בתוך-מכונה-וירטואלית">🍎 משתמשי Mac:
+קודם Windows בתוך מכונה וירטואלית</h1>
+<p>האפליקציה שנבנה בשיעור היא אפליקציית Windows Forms, ו-Visual Studio
+ו-SSMS קיימים רק ל-Windows. על Mac היא לא תיבנה ולא תרוץ. לכן על Mac
+מתקינים <strong>Windows בתוך מכונה וירטואלית (VM)</strong>, ועושים בתוכה
+את <strong>כל</strong> ההכנה ואת <strong>כל</strong> השיעור, לפי ההוראות
+ל-Windows שבהמשך המסמך. גם VSCode ו-Claude Code מותקנים בתוך ה-VM, לא על
+ה-Mac.</p>
+<p><strong>לפני שמתחילים, בדקו את ה-Mac שלכם:</strong> תפריט Apple ←
+<strong>About This Mac</strong>.</p>
+<ul>
+<li><strong>זיכרון (Memory):</strong> צריך <strong>16GB לפחות</strong>.
+עם 8GB ה-VM איטי מדי לשיעור: עבדו על המחשב של חבר קבוצה עם Windows.</li>
+<li><strong>דיסק:</strong> כ-<strong>80GB פנויים</strong>.</li>
+<li><strong>מעבד:</strong> כתוב <strong>Chip: Apple M…</strong> (רוב
+המחשבים מ-2020 ואילך) או <strong>Processor: Intel</strong>. זה קובע איזו
+גרסת Windows מתקינים.</li>
+</ul>
+<h2 id="m1.-תוכנת-vm">M1. תוכנת VM</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>התוכנה</th>
+<th>מחיר</th>
+<th>הערות</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VMware Fusion</strong></td>
+<td>חינם</td>
+<td>מוריד את Windows 11 בעצמו מתוך התוכנה. <strong>ההמלצה
+שלנו.</strong></td>
+</tr>
+<tr>
+<td><strong>UTM</strong></td>
+<td>חינם</td>
+<td>הקמה ידנית יותר: מורידים את Windows ומגדירים את החומרה לבד.</td>
+</tr>
+<tr>
+<td><strong>Parallels Desktop</strong></td>
+<td>בתשלום (ניסיון חינם ל-14 יום)</td>
+<td>הפשוט ביותר להקמה, והפתרון היחיד ש-Microsoft מאשרת רשמית.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>‏Mac עם Apple M:</strong> מתקינים <strong>Windows 11 בגרסת
+ARM</strong>. זו הגרסה היחידה שרצה על המעבדים האלה. Visual Studio,‏ ‎.NET
+ו-SSMS 22 עובדים עליה.</li>
+<li><strong>‏Mac עם Intel:</strong> מתקינים Windows 11 רגיל (x64).</li>
+</ul>
+<h2 id="m2.-הגדרות-ה-vm">M2. הגדרות ה-VM</h2>
+<ul>
+<li><strong>זיכרון:</strong> 8GB לפחות. <strong>מעבדים:</strong> 4.
+<strong>דיסק:</strong> 80GB.</li>
+<li><strong>רשת:</strong> משאירים את ברירת המחדל (NAT / Shared). ה-VM
+יוצא לאינטרנט דרך ה-Mac, ולכן בדיקת פורט 1433 (ג2.5) רצה
+<strong>בתוך</strong> ה-VM, ואם צריך hotspot מחברים אליו את
+<strong>ה-Mac</strong>.</li>
+<li><strong>מפתח מוצר:</strong> אפשר לדלג עליו בהתקנת Windows. ‏Windows
+יעבוד, עם תזכורת להפעלה.</li>
+</ul>
+<h2 id="m3.-מכאן-ההוראות-ל-windows-בתוך-ה-vm">M3. מכאן: ההוראות
+ל-Windows, בתוך ה-VM</h2>
+<p>פתחו את Windows ב-VM ועשו בו את חלקים א׳ עד ד׳ בדיוק כמו שכתוב.
+ב-Prompt של חלק ב׳, Claude יזהה שזה Windows על ARM ויתקין את הגרסאות
+המתאימות.</p>
+<p><strong>קובצי ה-PDF והקבצים של הקבוצה:</strong> גוררים אותם מה-Mac
+לתוך חלון ה-VM, או מגדירים תיקייה משותפת בהגדרות ה-VM.</p>
+<p><strong>המקלדת:</strong> בתוך ה-VM המקש <strong>Control</strong> של
+ה-Mac הוא Ctrl של Windows (לא Command), ומקשי F צריכים
+<strong>fn</strong>:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>פעולה</th>
+<th>‏🪟 Windows</th>
+<th>‏🍎 Mac, בתוך ה-VM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>הרצת האפליקציה ב-Visual Studio</td>
+<td>‏<code>F5</code></td>
+<td>‏<code>fn+F5</code></td>
+</tr>
+<tr>
+<td>עצירת ההרצה</td>
+<td>‏<code>Shift+F5</code></td>
+<td>‏<code>fn+Shift+F5</code></td>
+</tr>
+<tr>
+<td>בנייה</td>
+<td>‏<code>Ctrl+Shift+B</code></td>
+<td>‏<code>Control+Shift+B</code></td>
+</tr>
+<tr>
+<td>חיפוש בטקסט</td>
+<td>‏<code>Ctrl+F</code></td>
+<td>‏<code>Control+F</code></td>
+</tr>
+<tr>
+<td>חלון הפקודות של VSCode</td>
+<td>‏<code>Ctrl+Shift+P</code></td>
+<td>‏<code>Control+Shift+P</code></td>
+</tr>
+<tr>
+<td>התוספים של VSCode</td>
+<td>‏<code>Ctrl+Shift+X</code></td>
+<td>‏<code>Control+Shift+X</code></td>
+</tr>
+<tr>
+<td>פתיחת PowerShell</td>
+<td>מקש <strong>Windows</strong> ← <code>powershell</code></td>
+<td>מקש <strong>Command</strong> ← <code>powershell</code> (ב-VM הוא מקש
+ה-Windows)</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h1 id="חלק-א-הקמה-בסיסית-בצעו-ידנית">חלק א׳: הקמה בסיסית (בצעו
 ידנית)</h1>
@@ -493,12 +636,13 @@ file/directory context menu</strong></li>
 ה-Prompt הבא:</p>
 <blockquote class="prompt">
 <p>Help me install and verify the development tools for a course. I’m on
-Windows. For each tool, first check whether it’s already installed (and
-the right version); if not, install it (prefer <code>winget</code> and
-run the command for me), then verify. If a tool needs a GUI installer
-you can’t drive, give me the exact steps and wait while I do it, then
-help me verify and troubleshoot. Work through them one at a time and
-tell me the status of each.</p>
+Windows. If this is Windows on ARM (for example a virtual machine on a
+Mac), install the ARM64 build of every tool. For each tool, first check
+whether it’s already installed (and the right version); if not, install
+it (prefer <code>winget</code> and run the command for me), then verify.
+If a tool needs a GUI installer you can’t drive, give me the exact steps
+and wait while I do it, then help me verify and troubleshoot. Work
+through them one at a time and tell me the status of each.</p>
 <p>The tools:</p>
 <ol type="1">
 <li><strong>uv</strong> (Astral’s Python runner, package id
@@ -1140,6 +1284,8 @@ anything that needs a large download or an admin prompt.</p>
 <h1 id="צקליסט-להביא-לשיעור">צ׳קליסט להביא לשיעור</h1>
 <p>ביום השיעור:</p>
 <ul class="task-list">
+<li><label><input type="checkbox"></input>🍎 על Mac: ה-VM עם Windows עולה, וכל
+הסעיפים שלמטה בוצעו <strong>בתוכו</strong></label></li>
 <li><label><input type="checkbox"></input>‏Claude Code מחובר (הודעת בדיקה מקבלת
 תשובה)</label></li>
 <li><label><input type="checkbox"></input>‏Visual Studio נפתח (2022 או
