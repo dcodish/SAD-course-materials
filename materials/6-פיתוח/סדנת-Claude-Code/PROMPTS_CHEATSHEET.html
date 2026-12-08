@@ -318,11 +318,16 @@ Procedures</a></li>
 <li><a href="#בדיקת-הישויות-ידנית" id="toc-בדיקת-הישויות-ידנית">5.4 —
 בדיקת הישויות (ידנית)</a></li>
 <li><a href="#עיצוב-ויצירת-מסך-הכניסה" id="toc-עיצוב-ויצירת-מסך-הכניסה">5.5 — עיצוב ויצירת מסך הכניסה</a></li>
-<li><a href="#יצירת-מסך-ה-crud-הראשון" id="toc-יצירת-מסך-ה-crud-הראשון">5.6 — יצירת מסך ה-CRUD הראשון</a></li>
-<li><a href="#הרצה" id="toc-הרצה">5.7 — הרצה</a></li>
 </ul></li>
-<li><a href="#שלב-6-יצירת-כל-שאר-מסכי-ה-crud-בבת-אחת" id="toc-שלב-6-יצירת-כל-שאר-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל שאר מסכי
-ה-CRUD בבת אחת</a></li>
+<li><a href="#שלב-6-יצירת-כל-מסכי-ה-crud-בבת-אחת" id="toc-שלב-6-יצירת-כל-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל מסכי ה-CRUD
+בבת אחת</a>
+<ul>
+<li><a href="#יצירת-כל-המסכים" id="toc-יצירת-כל-המסכים">6.1: יצירת כל
+המסכים</a></li>
+<li><a href="#הרצה-ב-visual-studio" id="toc-הרצה-ב-visual-studio">6.2:
+הרצה ב-Visual Studio</a></li>
+<li><a href="#בדיקה" id="toc-בדיקה">6.3: בדיקה</a></li>
+</ul></li>
 <li><a href="#שלב-7-מכונות-מצבים-שיעורי-בית-לא-נלמד-בשיעור" id="toc-שלב-7-מכונות-מצבים-שיעורי-בית-לא-נלמד-בשיעור">שלב 7 — מכונות
 מצבים (שיעורי בית — לא נלמד בשיעור)</a>
 <ul>
@@ -557,8 +562,8 @@ push again. Tell me what you did at each step.</p>
 </tr>
 <tr>
 <td>5</td>
-<td>שלד ה-C#, כל מחלקות הישויות, מסך כניסה, מסך ראשון</td>
-<td><code>Phase 5: C# scaffold, entity classes and first screen</code></td>
+<td>שלד ה-C#, כל מחלקות הישויות, מסך כניסה</td>
+<td><code>Phase 5: C# scaffold, entity classes and entry flow</code></td>
 </tr>
 <tr>
 <td>6</td>
@@ -1382,55 +1387,48 @@ buttons.</p>
 <p>Add an “Entry Flow” section to <code>CLAUDE.md</code> documenting the
 design.</p>
 </blockquote>
-<h2 id="יצירת-מסך-ה-crud-הראשון">5.6 — יצירת מסך ה-CRUD הראשון</h2>
-<blockquote class="prompt">
-<p>Pick <code>&lt;EntityName&gt;</code> (a Tier 1 base entity) for the
-first CRUD panel. Generate <code>&lt;EntityName&gt;Panel.cs</code>
-(UserControl + Designer + resx) — full CRUD: list view, view/edit
-fields, Save / Update / Delete / Back buttons. Hebrew UI text. Wire each
-button to the entity’s <code>createXyz / updateXyz / deleteXyz</code>
-methods.</p>
-<p>Then replace the TODO placeholder button in the appropriate role’s
-home panel (per the “Entry Flow” section in <code>CLAUDE.md</code>) so
-it now calls
-<code>mainForm.showPanel(new &lt;EntityName&gt;Panel())</code>. Back
-button returns to that role’s home.</p>
-<p>Match the sample’s panel patterns: event-handler shape,
-return-to-home mechanism, Designer.cs structure.</p>
+<hr />
+<blockquote class="note">
+<p>🔄 <strong>התחילו Session חדש לפני השלב הזה.</strong>
+<code>/clear</code> לפני יצירת המסכים: שלב 5 השאיר הרבה הקשר.</p>
 </blockquote>
-<h2 id="הרצה">5.7 — הרצה</h2>
-<p>בנו את הפרויקט (Ctrl+Shift+B). לחצו F5. עברו את המסלול: התחברות ← מסך
-בית לפי תפקיד ← מסך CRUD ← בצעו פעולות CRUD. ואז:</p>
+<h1 id="שלב-6-יצירת-כל-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל מסכי ה-CRUD
+בבת אחת</h1>
+<h2 id="יצירת-כל-המסכים">6.1: יצירת כל המסכים</h2>
+<blockquote class="prompt">
+<p>For every entity in <code>CLAUDE.md</code> that has a CRUD use case
+in our scope, generate its panel <code>&lt;EntityName&gt;Panel.cs</code>
+(UserControl + Designer + resx): a list view of all rows, fields to
+view/edit one row, Save / Update / Delete / Back buttons, Hebrew UI
+text. For each: - Follow the CRUD panels in
+<code>cloned/example_project/</code> exactly: event-handler shape,
+Designer.cs structure, RTL settings, return-to-home mechanism. - Wire
+each button to the entity’s
+<code>createXyz / updateXyz / deleteXyz</code> methods. If an entity
+class is missing, generate <code>&lt;EntityName&gt;.cs</code> first,
+following the same pattern as the existing entity classes, and add its
+static list to <code>Program.cs</code> in the load order documented in
+<code>CLAUDE.md</code>. - Wire each panel under the role home panel
+whose actor owns that UC (read the UC diagram and the “Entry Flow”
+section in <code>CLAUDE.md</code>), replacing that home’s TODO
+placeholder button with
+<code>mainForm.showPanel(new &lt;EntityName&gt;Panel())</code>. The Back
+button returns to that role’s home.</p>
+<p>Report at the end which panels (and any entity classes) you
+generated, and which role home each panel was wired under.</p>
+</blockquote>
+<h2 id="הרצה-ב-visual-studio">6.2: הרצה ב-Visual Studio</h2>
+<p>פתחו את קובץ ה-<code>.sln</code> ב-Visual Studio ולחצו F5. עברו את
+המסלול: התחברות ← מסך בית לפי תפקיד ← מסך CRUD ← בצעו פעולות CRUD.
+ואז:</p>
 <blockquote class="prompt">
 <p>Use the mssql MCP to run
 <code>SELECT * FROM &lt;entity_table&gt;</code>. Show me what’s in the
 DB right now.</p>
 </blockquote>
-<hr />
-<blockquote class="note">
-<p>🔄 <strong>התחילו Session חדש לפני השלב הזה.</strong>
-<code>/clear</code> לפני יצירת המסכים — שלב 5 השאיר הרבה הקשר.</p>
-</blockquote>
-<h1 id="שלב-6-יצירת-כל-שאר-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל שאר מסכי
-ה-CRUD בבת אחת</h1>
-<p>‏Prompt אחד לכל המסכים הנותרים:</p>
-<blockquote class="prompt">
-<p>For every entity in <code>CLAUDE.md</code> that doesn’t have a CRUD
-panel yet, generate its panel <code>&lt;EntityName&gt;Panel.cs</code> (+
-Designer + resx). For each: - Follow the same pattern as
-<code>&lt;AlreadyDonePanel&gt;.cs</code> exactly: entity-method wiring,
-RTL settings, Hebrew labels, Back-button mechanism. - If an entity class
-is missing, generate <code>&lt;EntityName&gt;.cs</code> first, following
-the same pattern as <code>&lt;AlreadyDoneEntity&gt;.cs</code>, and add
-its static list to <code>Program.cs</code> in the load order documented
-in <code>CLAUDE.md</code>. - Wire each panel under the role home panel
-whose actor owns that UC (read the UC diagram and <code>CLAUDE.md</code>
-to decide). - Replace each role home’s TODO placeholder buttons with
-real handlers as you go.</p>
-<p>Report at the end which panels (and any entity classes) you
-generated, and which role home each panel was wired under.</p>
-</blockquote>
-<p>אחר כך: בנו, לחצו F5, ועברו על כל המסכים.</p>
+<p>עצרו את ההרצה (Shift+F5) לפני שמבקשים מ-Claude לבנות שוב.</p>
+<h2 id="בדיקה">6.3: בדיקה</h2>
+<p>עברו על כל המסכים. בעיה שחוזרת בכולם? Prompt אחד שמתקן את כולם.</p>
 <hr />
 <h1 id="שלב-7-מכונות-מצבים-שיעורי-בית-לא-נלמד-בשיעור">שלב 7 — מכונות
 מצבים (שיעורי בית — לא נלמד בשיעור)</h1>
