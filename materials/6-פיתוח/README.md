@@ -20,7 +20,7 @@ Claude Code.
 
 ### לפני הסדנה: חובה
 
-- **[📖 מדריך ההכנה: פתחו כאן](https://dcodish.github.io/SAD-course-materials/materials/6-%D7%A4%D7%99%D7%AA%D7%95%D7%97/%D7%A1%D7%93%D7%A0%D7%AA-Claude-Code/PREREQS.html)**: התקנות, הקמת בסיס הנתונים
+- **[📖 מדריך ההכנה: פתחו כאן](https://dcodish.github.io/SAD-course-materials/materials/6-%D7%A4%D7%99%D7%AA%D7%95%D7%97/%D7%A1%D7%93%D7%A0%D7%AA-Claude-Code/PREREQS.html)**: התקנות (כולל Git, שנדרש מכולם: בעזרתו משכפלים את פרויקט הדוגמה), הקמת בסיס הנתונים
   ב-Azure SQL (ברירת המחדל בקורס), חשבון GitHub (לקבוצות שעובדות עם git), ואימות שהכול עובד.
   **יש להשלים לפני המפגש**: ביצוע ההתקנות בכיתה מבזבז את זמן הקבוצה כולה.
 
