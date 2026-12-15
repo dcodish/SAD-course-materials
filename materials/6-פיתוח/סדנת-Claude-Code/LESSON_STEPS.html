@@ -1225,7 +1225,8 @@ details.</li>
 open or describe the screens now; we will need them when we build the
 UI.</li>
 <li>The matrix (6) as a list: each <code>FR-n</code> and the use cases
-that cover it.</li>
+that cover it. Text extraction usually loses the check marks of a
+matrix, so read these pages as images in the PDF.</li>
 </ol>
 <p><strong>How to read the source.</strong> Step 2.0 extracted the text
 into <code>docs/_extracted/*.txt</code> (every page starts with
@@ -1435,8 +1436,10 @@ system in <code>00-requirements.md</code>), and its actors. Keep it to a
 few lines: this is what you use to choose between two readings of a
 requirement.</li>
 <li>The entities, with the name from the data dictionary next to the
-English class name from the class diagram, and the load order. The
-English names are the ones used in the code and the database.</li>
+English class name from the class diagram, and the load order: an entity
+comes after every entity it refers to, including references that appear
+only in the data dictionary. The English names are the ones used in the
+code and the database.</li>
 <li>The use cases in scope, each with its actor and the
 <code>FR-n</code> it covers. <strong>The scope is the whole
 system</strong>: everything except requirements marked
@@ -1460,13 +1463,20 @@ became due since the last start. No timer, background service or
 scheduled task. This is a decision of the course: write it in
 <code>CLAUDE.md</code> and do not ask me about it. The use cases and the
 diagrams stay as they are.</li>
+<li>Systems outside ours, as the course decided: another system of the
+organization is represented by importing from a file or exporting to a
+file, and where the document does not give the format, use a CSV file
+(UTF-8, with a header row) with the fields it mentions. Sending email or
+SMS is, for now, one method that stands for the sending; the course
+allows connecting a real service later, but does not require it.</li>
+<li>A many-to-many relationship that has no class in the diagram: a link
+table in the database, and a list of objects in the C# class.</li>
 <li>State diagrams: we do not have them yet. They will be added later as
 <code>docs/design/state-diagram-&lt;EntityName&gt;.md</code>. Until then
 do not ask about them and do not invent states or transitions.</li>
 </ul>
 <p>Ask me clarifying questions before writing if anything in the domain
-is ambiguous. Do not ask about scope, language, state diagrams or use
-cases started by time; they are settled above.</p>
+is ambiguous. Do not ask about what is settled above.</p>
 </blockquote>
 <h3 id="שלב-3.3-ענו-על-שאלות-claude-ואז-תנו-לו-לכתוב">שלב 3.3: ענו על
 שאלות Claude, ואז תנו לו לכתוב</h3>
@@ -1649,9 +1659,11 @@ keys.</li>
 exists before its referencing table (same load order documented in
 <code>CLAUDE.md</code>).</li>
 </ul>
-<p>Do not invent columns that aren’t in the class diagram. If a column’s
-type or nullability is genuinely ambiguous, leave a
-<code>-- TODO: &lt;question&gt;</code> comment instead of guessing.</p>
+<p>Do not invent columns that aren’t in the class diagram, except
+columns that <code>CLAUDE.md</code> records as our decision (a password
+for login, for example). If a column’s type or nullability is genuinely
+ambiguous, leave a <code>-- TODO: &lt;question&gt;</code> comment
+instead of guessing.</p>
 <p>Do not run the SQL yet; just write the file. I’ll review it
 first.</p>
 </blockquote>
@@ -1686,9 +1698,11 @@ addresses can be longer than 50 chars.</p>
 <p>כשהקובץ נראה תקין, אמרו ל-Claude:</p>
 <blockquote class="prompt">
 <p>Run the contents of <code>scripts/create_database.sql</code> against
-the database via the mssql MCP tool. Execute it as one batch. If it
-fails, tell me which statement failed and the error. do not silently
-retry or modify the script without asking.</p>
+the database via the mssql MCP tool. The file is divided into batches by
+<code>GO</code> lines, and <code>GO</code> is not SQL: run the batches
+one after the other, without the <code>GO</code>. If one fails, tell me
+which statement failed and the error. Do not silently retry or modify
+the script without asking.</p>
 </blockquote>
 <p>צפו לכשלים בהרצה הראשונה: שגיאות הקלדה, סדר מפתחות זרים, נקודה-פסיק
 חסרה. כל שגיאה מתוקנת בקובץ ה-<code>.sql</code> ואז מריצים שוב. חזרו על
@@ -1725,7 +1739,8 @@ PK.</li>
 mechanical CRUD.</p>
 <p>For association class tables: the create/update SPs take both FK
 values as parameters; the get_by_id uses the composite or surrogate key
-as defined in the schema.</p>
+as defined in the schema. A link table that holds only its two foreign
+keys gets no update procedure.</p>
 <p>Do not generate report SPs, state-transition SPs, or any procedure
 that involves more than one table. Calculations, reports and business
 rules are written in C# in phase 5, never in SQL.</p>
@@ -1735,7 +1750,7 @@ rules are written in C# in phase 5, never in SQL.</p>
 את הזמן). ואז:</p>
 <blockquote class="prompt">
 <p>Run <code>scripts/stored_procedures.sql</code> via the mssql MCP
-tool.</p>
+tool, one batch (<code>GO</code>) at a time.</p>
 </blockquote>
 <h3 id="שלב-4.5-נתוני-דמה">שלב 4.5: נתוני דמה</h3>
 <p><strong>מה השלב הזה עושה:</strong> ממלא את הטבלאות בנתונים
@@ -1790,7 +1805,8 @@ credentials.</li>
 <p>ואז הריצו דרך ה-MCP:</p>
 <blockquote class="prompt">
 <p>Execute <code>scripts/seed_data.sql</code> against the project DB via
-the mssql MCP. Report any errors per statement.</p>
+the mssql MCP, one batch (<code>GO</code>) at a time. Report any errors
+per statement.</p>
 </blockquote>
 <p>כשזה מצליח, אמתו עם כמה שאילתות SELECT:</p>
 <blockquote class="prompt">
@@ -2027,7 +2043,9 @@ Put the source in a comment above the code (<code>// BR-7</code>).</li>
 <li><strong>Field checks:</strong> a static method
 <code>validateXyz(...)</code> per entity, called before creating or
 updating. It returns a Hebrew message describing the problem, or
-<code>null</code> if everything is valid.</li>
+<code>null</code> if everything is valid. It also refuses a text that is
+longer than its column, and an empty required field, because the
+database cuts a text that is too long without telling anyone.</li>
 <li><strong>Actions</strong> (approve, cancel, assign, close and so on):
 one method per action, named after the verb. It checks
 <strong>all</strong> the conditions before it changes anything, and
@@ -2035,6 +2053,16 @@ returns a Hebrew message if one fails, or <code>null</code> on success.
 A status changes only inside these methods. We have no state diagram
 yet: code the status changes our documents describe, and do not invent
 statuses or transitions.</li>
+<li><strong>One message only.</strong> When the database refuses,
+<code>SQL_CON</code> has already shown the error. The method then
+restores the previous values and returns
+<code>SQL_CON.AlreadyShown</code> (an empty text that
+<code>Theme.Error</code> does not show), never a second message. A
+change the user did not ask for, such as marking a notification as read,
+is saved without a success message:
+<code>execute_non_query(cmd, false)</code>. If our
+<code>SQL_CON.cs</code> and <code>Theme.cs</code> do not have these yet,
+take them from <code>cloned/example_project</code>.</li>
 <li><strong>Calculations and reports:</strong> computed in C# over the
 <code>Program</code> lists. A report is a static method that takes the
 filters as parameters and returns the list of result rows.</li>
@@ -2053,9 +2081,12 @@ end, rolls back on any error, shows one message only, and returns
 <code>deleteXyzCommand()</code>; if a class does not have them yet,
 separate building the command from running it. A new object that is part
 of such an action is constructed with <code>is_new = false</code> and an
-ID from <code>getNextXyzId()</code>. Add it to its <code>Program</code>
-list only after the commit; if the transaction fails, restore the
-previous values of the objects you changed.</li>
+ID from <code>getNextXyzId()</code>. If the action creates several new
+objects of the same class, give them consecutive IDs: until the commit,
+<code>getNextXyzId()</code> returns the same number every time. Add each
+one to its <code>Program</code> list only after the commit; if the
+transaction fails, restore the previous values of the objects you
+changed.</li>
 <li><strong>Actions started by time</strong> (reminders, expiry, daily
 checks, automatic closing): how they run is settled, do not ask me about
 it. We do not build a timer, a background service or a scheduled task:
@@ -2216,9 +2247,10 @@ error handling with <code>error.log</code>, and the
 login button, the brand area with the system name. On click, go through
 every credential-holding entity’s in-memory list
 (<code>Program.Employees</code>, <code>Program.UserProfiles</code>,
-etc.) staff before customers, match email + password, and open the
-role’s home on the first match. Pass the matching object to the
-constructor of the home panel. Show a Hebrew message with
+etc.) staff before customers, match email + password (if step 5.4
+already created a login method in the entity class, call it instead),
+and open the role’s home on the first match. Pass the matching object to
+the constructor of the home panel. Show a Hebrew message with
 <code>Theme.Error</code> if there is no match. Per
 <code>PATTERNS.md</code>, login is a technical artifact, not a UC.</li>
 <li><strong>Optional dev shortcut</strong>: a small secondary button
@@ -2227,14 +2259,17 @@ one tile per screen, labelled with the screen’s Hebrew title. Useful for
 development; remove it before submission.</li>
 <li>One <code>&lt;Role&gt;HomePanel.cs</code> (+ Designer) per role,
 built like the sample’s <code>CRUDPanel</code>: one list of
-<code>MenuEntry</code> with that role’s UCs (read them from
-<code>docs/00e-use-cases.md</code>), which creates both the tiles and
-the menu. A screen that does not exist yet is
+<code>MenuEntry</code>, which creates both the tiles and the menu. An
+entry is a screen, not a use case: go over that role’s UCs in
+<code>docs/00e-use-cases.md</code> and give one entry to all the UCs
+that work on the same subject (managing clients, importing clients and a
+client’s budget, for example). Aim for no more than about 10 entries in
+a home, the most used first. A screen that does not exist yet is
 <code>new MenuEntry(&quot;...&quot;, null)</code>.</li>
 </ul></li>
-<li>If you chose (b): one <code>HomePanel</code> with a
-<code>MenuEntry</code> for every UC. <code>mainForm</code> opens it
-directly.</li>
+<li>If you chose (b): one <code>HomePanel</code> with a list of
+<code>MenuEntry</code>, grouped in the same way. <code>mainForm</code>
+opens it directly.</li>
 </ul>
 <p>Add a short “Entry Flow” section to <code>CLAUDE.md</code>
 documenting the design you chose, including the list of
@@ -2342,22 +2377,37 @@ is settled, so do not ask me about them and do not build a timer or a
 button for them. What they create or change (reminders, expired rows)
 must be visible on the screens of the actors who need it.</li>
 </ul>
-<p>Several use cases can share one panel. Every <code>MenuEntry</code>
-of every home panel must appear in the table, and a use case that has no
-<code>MenuEntry</code> yet gets one. Continue to step 2 without waiting
-for me.</p>
-<p><strong>Step 2: build the screens.</strong> First compare our
-<code>SQL_CON.cs</code> and entity classes with the sample’s
+<p>Use cases of the same actor that work on the same subject share one
+panel: the additional actions are buttons on it. A home panel should
+have no more than about 10 entries, because nobody finds anything among
+30 tiles. If it has more, merge entries now, before building: tabs
+(<code>TabControl</code>) are fine for a panel with several parts, and
+several reports can share one panel with a list to choose the report
+from. If an actor also does everything another actor does (a manager who
+also works as an employee), give that home one entry that opens the
+other actor’s screens, instead of listing them all again. Every
+<code>MenuEntry</code> of every home panel must appear in the table, and
+every use case that has a screen must be reachable from the home of its
+actor. Continue to step 2 without waiting for me.</p>
+<p><strong>Step 2: build the screens.</strong> Run
+<code>git -C cloned pull</code>. If the sample’s <code>Theme.cs</code>,
+<code>ScreenShots.cs</code> or <code>mainForm.cs</code> can do something
+that ours cannot (tabs, or freeing a screen when it closes, for
+example), add it to ours without changing our design choices. Then
+compare our <code>SQL_CON.cs</code> and entity classes with the sample’s
 (<code>cloned/example_project/SQL_CON.cs</code> and
 <code>Worker.cs</code>): <code>createXyz</code>, <code>updateXyz</code>
 and <code>deleteXyz</code> must return <code>true</code> or
-<code>false</code>, and the lists in <code>Program</code> change only
-when the database did. Fix what is different, because the panels depend
-on it. Then build one panel at a time
+<code>false</code>, the lists in <code>Program</code> change only when
+the database did, every <code>initXyzs()</code> closes its reader, and a
+method whose save was refused returns <code>SQL_CON.AlreadyShown</code>
+and not a second message. Fix what is different, because the panels
+depend on it. Then build one panel at a time
 (<code>&lt;Name&gt;Panel.cs</code>, a UserControl with Designer and
-resx), and update the status column after each one. If we have to
-continue in a new session, continue from the first row that is not done.
-For every panel:</p>
+resx), and update the status column in <code>screen-map.md</code> after
+each one, before you start the next. If we have to continue in a new
+session, continue from the first row that is not done. For every
+panel:</p>
 <ul>
 <li>Read “RTL Layout for Hebrew UI” and “Visual Design” in
 <code>cloned/PATTERNS.md</code> first: they apply even if our
@@ -2372,13 +2422,19 @@ other kinds use the same cards, tags and layout panels.</li>
 <code>Theme</code> does. Labels and column headers are in Hebrew. A text
 box for phone, email or a link gets <code>Tag = &quot;ltr&quot;</code>. Messages
 only with <code>Theme.Info</code> and <code>Theme.Error</code>, and
-every delete asks <code>Theme.Confirm</code> first.</li>
+every delete asks <code>Theme.Confirm</code> first. <code>SQL_CON</code>
+already shows the message that a save succeeded, so the panel does not
+show another one: one click, one message. If one Save button changes
+several rows, save them together with
+<code>execute_transaction</code>.</li>
 <li>Before saving, call the entity’s <code>validateXyz(...)</code>
 method and show the Hebrew message it returns. Do not write rules or
 calculations in the panel: they are already in the entity classes
 (<code>docs/design/logic-map.md</code> lists every method). If a method
 that a screen needs is missing, add it to the entity class and to
-<code>logic-map.md</code>, not to the panel.</li>
+<code>logic-map.md</code>, not to the panel. This includes a whole step
+of the use case that no method performs yet: build it, do not leave it
+out.</li>
 <li><strong>Who sees what:</strong> for every screen decide which actor
 uses it, from the use cases. An actor who handles only their own data (a
 customer, for example) sees, edits and cancels only their own rows,
@@ -2386,9 +2442,14 @@ never other people’s details. Such a panel has one constructor, and it
 takes the user: <code>new &lt;Name&gt;Panel(user)</code>. The list is
 filtered by that user, the combo box that chooses the customer is
 hidden, and a new row is saved for that user. If staff use the same
-panel, they pass <code>null</code> and see all the rows.
-<code>WatchOrdersPanel</code> in the sample receives the logged-in user
-this way.</li>
+panel, they pass <code>null</code> and see all the rows. If the entity
+methods need to know who performs the action (permissions, or who
+approved), every panel gets the user, staff included, and the method
+decides what that user may see and do. <code>WatchOrdersPanel</code> in
+the sample receives the logged-in user this way.</li>
+<li>The table shows only the columns that help to find a row (about 5),
+so that it does not need to scroll sideways. The other values are in the
+details card.</li>
 <li>The status field is read-only. A new row gets its first status from
 the entity class, not from the panel; if no method sets it, add one
 there. For every action method of the entity that this actor performs
@@ -2531,21 +2592,38 @@ it, and fix what does not work.</p>
 <li><strong>Set up the tool.</strong> If our app is running, ask me to
 close it. Run <code>git -C cloned pull</code>. Copy
 <code>cloned/example_project/ScreenTests.cs</code> to our project and
-change its namespace to ours. Compare our <code>Program.cs</code>,
-<code>SQL_CON.cs</code>, <code>Theme.cs</code>,
+change its namespace to ours (if our project already has one, replace
+only its second part, the tool, and keep our tests). Compare our
+<code>Program.cs</code>, <code>SQL_CON.cs</code>, <code>Theme.cs</code>,
 <code>MenuEntry.cs</code> and <code>mainForm.cs</code> with the
 sample’s, and add what the tool needs: the <code>--test</code> mode,
 <code>beginTest</code> and <code>endTest</code>,
 <code>execute_transaction</code> that works inside a test, and
 <code>Theme.TestAnswer</code>. Do not change our design choices, our
-connection string or our logic. Every command to the database must go
-through <code>SQL_CON</code>: the tool runs each test in a transaction
-and cancels it at the end, so our data does not change.</li>
+connection string or our logic. If a screen opens a window of Windows
+itself (choosing or saving a file), make it use a prepared file in the
+<code>--test</code> mode, because nobody is there to close the window.
+Every command to the database must go through <code>SQL_CON</code>: the
+tool runs each test in a transaction and cancels it at the end, so our
+data does not change.</li>
+<li><strong>Prepare the list, before writing any test.</strong> Add a
+“test” column to the tables in <code>docs/design/logic-map.md</code> and
+<code>docs/design/screen-map.md</code>, fill in the tests we already
+have, and commit. This is how a new session knows where to continue:
+from the first empty row.</li>
 <li><strong>Write the tests</strong> in the first part of the file,
-instead of the sample’s tests. Leave the second part as it is. What is
-expected comes from our documents and from the seed data, never from
-what the code does. In the source column write the <code>BR-n</code>,
-the <code>FR-n.m</code> or the use case. Cover:
+instead of the sample’s tests (if our own tests are already there, keep
+them and add to them). Leave the second part as it is. Work screen by
+screen: write the tests of one screen, run them, fix what fails, write
+the name of the test in the “test” column of every row it covers, and
+commit the tests and the tables together. Only then go on to the next
+screen. A row that no screen can reach gets the reason instead of a
+test. Do not stop after some of the screens: the step is done when no
+row is empty. What is expected comes from our documents and from the
+seed data, never from what the code does. The tests must pass on any
+day, not only today: pass a fixed date to the methods that accept one,
+and calculate other dates from today. In the source column write the
+<code>BR-n</code>, the <code>FR-n.m</code> or the use case. Cover:
 <ul>
 <li><strong>Every role:</strong> login, login with a wrong password, and
 <code>OpenAllScreens</code>.</li>
@@ -2580,16 +2658,23 @@ and read <code>report.md</code> and the pictures of the failed tests
 there. For each failure, check our documents to decide what is wrong. If
 it is the code, fix the code. If the test contradicts the documents, fix
 the test and tell me. Never delete a test or make it easier just so that
-it passes. Run again after every fix, up to five rounds.</li>
+it passes. If the screen does not let the user make the mistake at all
+(a disabled button, a list without the forbidden value), check that
+instead of the message. Run again after every fix, up to five rounds for
+the same failure.</li>
 <li><strong>Check that the data did not change:</strong> count the rows
 of every table before the first run and after the last one.</li>
 </ol>
-<p>At the end tell me in Hebrew, briefly: how many tests passed, which
-errors you found and fixed, what still fails, which screens are not
-built yet, which rules no screen can reach yet, and questions where our
-documents are not clear. Then list up to five things we should try by
-hand.</p>
+<p>At the end tell me in Hebrew, briefly: how many tests passed, how
+many rows of <code>logic-map.md</code> have a test and how many do not,
+which errors you found and fixed, what still fails, which screens are
+not built yet, which rules no screen can reach yet, and questions where
+our documents are not clear. Then list up to five things we should try
+by hand.</p>
 </blockquote>
+<p><strong>זה השלב הארוך ביותר בשלב 6.</strong> אם Claude נעצר לפני שכל
+השורות בעמודה “test” מלאות, או שהמכסה נגמרה, פתחו Session חדש והדביקו את
+אותו Prompt: הוא ימשיך מהשורה הריקה הראשונה.</p>
 <p>פתחו את <code>docs/design/tests/report.md</code> וקראו את הטבלה: לכל
 בדיקה כתוב מה נבדק, לפי איזה חוק, מה היה צפוי ומה קרה בפועל.
 <strong>השוו את העמודה “צפוי” למסמכים שלכם.</strong> אם Claude הבין חוק
