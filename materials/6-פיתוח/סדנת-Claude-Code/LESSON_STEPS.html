@@ -281,14 +281,14 @@ unicode-bidi: isolate;
 בסיס הנתונים ו-Stored Procedures בסיסיים</a></li>
 <li><a href="#שלב-5-שלד-פרויקט-ה-c-כל-מחלקות-הישויות-ומסך-הכניסה" id="toc-שלב-5-שלד-פרויקט-ה-c-כל-מחלקות-הישויות-ומסך-הכניסה">שלב 5: שלד
 פרויקט ה-C#, כל מחלקות הישויות ומסך הכניסה</a></li>
-<li><a href="#שלב-6-יצירת-כל-מסכי-ה-crud-בבת-אחת" id="toc-שלב-6-יצירת-כל-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל מסכי ה-CRUD
-בבת אחת</a></li>
+<li><a href="#שלב-6-יצירת-כל-המסכים-בבת-אחת" id="toc-שלב-6-יצירת-כל-המסכים-בבת-אחת">שלב 6: יצירת כל המסכים בבת
+אחת</a></li>
 <li><a href="#שלב-7-מכונות-מצבים-הפיחו-חיים-בדיאגרמות-המצבים-שלכם" id="toc-שלב-7-מכונות-מצבים-הפיחו-חיים-בדיאגרמות-המצבים-שלכם">שלב 7:
 מכונות מצבים (הפיחו חיים בדיאגרמות המצבים שלכם)</a></li>
-<li><a href="#שלב-8-מסכי-הדוחות-שיעורי-בית" id="toc-שלב-8-מסכי-הדוחות-שיעורי-בית">שלב 8: מסכי הדוחות (שיעורי
-בית)</a></li>
-<li><a href="#שלב-9-מסכים-לתרחישים-מורכבים-שיעורי-בית" id="toc-שלב-9-מסכים-לתרחישים-מורכבים-שיעורי-בית">שלב 9: מסכים לתרחישים
-מורכבים (שיעורי בית)</a></li>
+<li><a href="#שלב-8-בדיקת-הדוחות-ושיפורם-שיעורי-בית" id="toc-שלב-8-בדיקת-הדוחות-ושיפורם-שיעורי-בית">שלב 8: בדיקת הדוחות
+ושיפורם (שיעורי בית)</a></li>
+<li><a href="#שלב-9-בדיקת-התרחישים-המורכבים-שיעורי-בית" id="toc-שלב-9-בדיקת-התרחישים-המורכבים-שיעורי-בית">שלב 9: בדיקת התרחישים
+המורכבים (שיעורי בית)</a></li>
 <li><a href="#שלב-10-ליטוש-הממשק-עם-claude-שיעורי-בית" id="toc-שלב-10-ליטוש-הממשק-עם-claude-שיעורי-בית">שלב 10: ליטוש הממשק עם
 Claude (שיעורי בית)</a></li>
 <li><a href="#מה-באמת-מחוץ-להיקף" id="toc-מה-באמת-מחוץ-להיקף">מה באמת
@@ -311,8 +311,7 @@ Claude (שיעורי בית)</a></li>
 <h2 id="מה-אנחנו-עושים-היום">מה אנחנו עושים היום</h2>
 <p><strong>המטרה:</strong> לקחת את הניתוח והעיצוב שהקבוצה שלכם כבר עשתה,
 ולהפוך אותם למערכת שרצה. בסוף השיעור יהיו לכם בסיס נתונים עם הטבלאות
-שלכם, אפליקציית WinForms שנפתחת, מסך התחברות אמיתי, ומסכי CRUD
-עובדים.</p>
+שלכם, אפליקציית WinForms שנפתחת, מסך התחברות אמיתי, ומסכים עובדים.</p>
 <h3 id="הרעיון-שמאחורי-השיעור">הרעיון שמאחורי השיעור</h3>
 <p>השיעור הזה הוא לא “איך לתכנת מהר יותר”. הוא על <strong>חלוקת העבודה
 הנכונה בין אדם לסוכן AI</strong>:</p>
@@ -1455,13 +1454,19 @@ with them.</li>
 <li>Language: our documents are in Hebrew with some English names, and
 stay that way; never translate them. Code and database names are in
 English, UI text is in Hebrew.</li>
+<li>Use cases started by time (reminders, expiry, daily checks): their
+actions run when the application starts, and handle everything that
+became due since the last start. No timer, background service or
+scheduled task. This is a decision of the course: write it in
+<code>CLAUDE.md</code> and do not ask me about it. The use cases and the
+diagrams stay as they are.</li>
 <li>State diagrams: we do not have them yet. They will be added later as
 <code>docs/design/state-diagram-&lt;EntityName&gt;.md</code>. Until then
 do not ask about them and do not invent states or transitions.</li>
 </ul>
 <p>Ask me clarifying questions before writing if anything in the domain
-is ambiguous. Do not ask about scope, language or state diagrams; they
-are settled above.</p>
+is ambiguous. Do not ask about scope, language, state diagrams or use
+cases started by time; they are settled above.</p>
 </blockquote>
 <h3 id="שלב-3.3-ענו-על-שאלות-claude-ואז-תנו-לו-לכתוב">שלב 3.3: ענו על
 שאלות Claude, ואז תנו לו לכתוב</h3>
@@ -1616,9 +1621,11 @@ statements for every entity, with these defaults:</p>
 <code>IDENTITY(1,1)</code></strong>; primary keys are assigned in C# per
 the Primary Key Strategy in
 <code>CLAUDE.md</code>/<code>PATTERNS.md</code>.</li>
-<li><code>NVARCHAR(50)</code> for short strings (names, statuses,
-enum-like values). <code>NVARCHAR(MAX)</code> only for long free text
-(notes, descriptions).</li>
+<li><code>NVARCHAR(50)</code> for short strings such as names,
+<code>NVARCHAR(100)</code> for emails and <code>NVARCHAR(200)</code> for
+addresses, unless the dictionary gives a length.
+<code>NVARCHAR(MAX)</code> only for long free text (notes,
+descriptions).</li>
 <li><code>INT</code> for counts, <code>DECIMAL(10,2)</code> for money,
 <code>DATETIME2</code> for timestamps.</li>
 <li><code>NOT NULL</code> for every field the data dictionary marks as
@@ -1627,14 +1634,17 @@ required, nullable for the others. If the dictionary does not say, use
 <li>Foreign keys with
 <code>ON DELETE NO ACTION ON UPDATE NO ACTION</code> by default.</li>
 <li>For enum-like attributes (<code>RegistrationStatus</code>,
-<code>PaymentMethod</code>, etc.), use <code>NVARCHAR(20)</code> with a
-<code>CHECK</code> constraint listing the allowed values. Do not create
-lookup tables.</li>
+<code>PaymentMethod</code>, etc.), use <code>NVARCHAR(20)</code>, or
+longer if one of the values needs it, with a <code>CHECK</code>
+constraint listing the allowed values. Do not create lookup tables.</li>
 <li>Where the class diagram and the data dictionary disagree, follow the
 class diagram and add a <code>-- TODO: &lt;question&gt;</code>
 comment.</li>
 <li><code>UNIQUE</code> only where the data dictionary marks the field
 as unique.</li>
+<li>A many-to-many relationship without an association class in the
+diagram gets a link table whose primary key is its two foreign
+keys.</li>
 <li>Order the <code>CREATE TABLE</code> statements so every FK target
 exists before its referencing table (same load order documented in
 <code>CLAUDE.md</code>).</li>
@@ -1844,16 +1854,16 @@ help me resolve any conflict, and push again.</p>
 <li>‏<code>MainForm</code> עם מסך כניסה ומסך בית לכל תפקיד, שפותח מסכים
 באמצעות <code>showPanel()</code></li>
 </ul>
-<p>בשלב 6 תיצרו את כל מסכי ה-CRUD בבת אחת.</p>
+<p>בשלב 6 תיצרו את כל המסכים בבת אחת.</p>
 <h3 id="שלב-5.1-יצירת-שלד-הפרויקט">שלב 5.1: יצירת שלד הפרויקט</h3>
 <p>ב-Claude Code:</p>
 <blockquote class="prompt">
 <p>Look at the C# project structure under
 <code>cloned/example_project/</code>. Create a matching scaffold for my
 project at the root of this folder: a Visual Studio solution + project,
-same .NET version and references as the sample, same folder layout
-(entities at the root, panels in a Panels folder, etc.). Use my project
-name (read <code>CLAUDE.md</code> if you need it) instead of the
+same .NET version and references as the sample, same folder layout (all
+the <code>.cs</code> files at the root of the project folder). Use my
+project name (read <code>CLAUDE.md</code> if you need it) instead of the
 sample’s. Do not copy any of the sample’s *.cs files; just match the
 structure.</p>
 <p>Copy <code>&lt;NoWarn&gt;CA1416&lt;/NoWarn&gt;</code> from the
@@ -1872,9 +1882,14 @@ students seeing those.)</p>
 <blockquote class="prompt">
 <p>Look at how the sample project handles the SQL connection
 (<code>cloned/example_project/SQL_CON.cs</code>). Create the equivalent
-in our project, reading the connection string from
-<code>app.config</code>. Our database is <strong>Azure SQL</strong>, so
-use this shape and ask me for the four values:</p>
+in our project with all its methods, including the test mode, but
+reading the connection string from <code>app.config</code>. It shows its
+messages through <code>Theme</code>, so if we have no
+<code>Theme.cs</code> yet, create a small one with only the sample’s
+message members (<code>Info</code>, <code>Error</code>,
+<code>Confirm</code>, <code>Messages</code>, <code>TestAnswer</code>).
+Step 5.5 replaces it with the full file. Our database is <strong>Azure
+SQL</strong>, so use this shape and ask me for the four values:</p>
 <p><code>Server=tcp:&lt;server&gt;.database.windows.net,1433;Initial Catalog=&lt;database&gt;;User ID=&lt;user&gt;;Password=&lt;password&gt;;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;</code></p>
 <p>Do NOT use <code>Trusted_Connection</code> or
 <code>Integrated Security</code>; Azure SQL does not support Windows
@@ -1885,12 +1900,18 @@ Authentication. Then add <code>app.config</code> to
 <blockquote class="prompt">
 <p>Look at how the sample project handles the SQL connection
 (<code>cloned/example_project/SQL_CON.cs</code>). Create the equivalent
-in our project, reading the connection string from
-<code>app.config</code>. Our database is a <strong>local SQL Server
-instance</strong>, so use this shape:</p>
+in our project with all its methods, including the test mode, but
+reading the connection string from <code>app.config</code>. It shows its
+messages through <code>Theme</code>, so if we have no
+<code>Theme.cs</code> yet, create a small one with only the sample’s
+message members (<code>Info</code>, <code>Error</code>,
+<code>Confirm</code>, <code>Messages</code>, <code>TestAnswer</code>).
+Step 5.5 replaces it with the full file. Our database is a <strong>local
+SQL Server instance</strong>, so use this shape:</p>
 <p><code>Data Source=localhost\&lt;instance name&gt;;Initial Catalog=&lt;database&gt;;Integrated Security=True;TrustServerCertificate=True</code></p>
-<p>Use the instance name we found earlier
-(e.g. <code>SQLEXPRESS</code>). Note this is deliberately different from
+<p>Use the name of our SQL Server instance (usually
+<code>SQLEXPRESS</code>; if you are not sure, check which SQL Server
+services run on this computer). Note this is deliberately different from
 <code>.mcp.json</code>: the C# SqlClient driver resolves named instances
 and supports Windows Authentication, so it uses the instance name and no
 port, unlike the MCP’s Python driver, which needs <code>localhost</code>
@@ -1926,6 +1947,12 @@ entity’s static list to <code>Program.cs</code> and call its
 <code>initXyzs()</code> in <code>Program.initLists()</code> in the load
 order documented in <code>CLAUDE.md</code> (base entities first,
 association classes last).</p>
+<p>In <code>createXyz</code>, <code>updateXyz</code> and
+<code>deleteXyz</code>, build the <code>SqlCommand</code> in a method of
+its own (<code>createXyzCommand()</code>,
+<code>updateXyzCommand()</code>, <code>deleteXyzCommand()</code>) and
+only run it in the method itself: the next step saves several objects in
+one transaction, and needs the commands.</p>
 <p>This step creates the fields, loading and saving only. The business
 logic is added to these classes in the next step.</p>
 <p>Do not invent fields. Do not invent SP names. If anything is unclear,
@@ -1951,6 +1978,14 @@ Procedure המתאים מתוך <code>stored_procedures.sql</code>, ושמות �
 על הנתונים, כולל החישובים של דוח מורכב, מתבצעת בקוד בלבד. ה-Stored
 Procedures רק קוראים ושומרים.</p>
 <p>הריצו <code>/clear</code>, ואז:</p>
+<p><strong>ומה עם תרחישים שהזמן מפעיל?</strong> תזכורת יום לפני תור,
+מנוי שפג תוקפו, בדיקה יומית של מלאי: בפרויקט הזה לא מפתחים שירות שרץ
+ברקע לאורך זמן. <strong>כל מה ש״זמן״ מפעיל רץ כשהאפליקציה
+נפתחת</strong>, ומטפל בכל מה שהגיע זמנו מאז הפעם הקודמת, גם אם האפליקציה
+הייתה סגורה כמה ימים. בסוף מוצגת הודעה אחת שמסכמת מה בוצע. זו החלטה של
+הקורס, ולכן Claude לא אמור לשאול אתכם עליה. אם הוא שואל, ענו: “run it
+when the application starts”. המסמכים שלכם לא משתנים: בתרשים ה-Use Case
+השחקן נשאר «system» זמן, והתרחיש נשאר כמו שכתבתם אותו.</p>
 <blockquote class="prompt">
 <p>Write the business logic of our system into the entity classes.
 <strong>All the logic our documents describe is coded now, in
@@ -1984,10 +2019,11 @@ this step. If there are none, continue to step 2 without waiting.</p>
 updating the status column after each class. If we have to continue in a
 new session, continue from the first row that is not done.</p>
 <ul>
-<li>Every piece of logic is a method of the entity class it belongs to.
-No service classes. An action that changes several entities goes in the
-class of the entity the use case is about. Put the source in a comment
-above the code (<code>// BR-7</code>).</li>
+<li>Every piece of logic is a method of the entity class it belongs to,
+in that class’s own <code>&lt;EntityName&gt;.cs</code> file. No service
+classes, and no separate files for the logic. An action that changes
+several entities goes in the class of the entity the use case is about.
+Put the source in a comment above the code (<code>// BR-7</code>).</li>
 <li><strong>Field checks:</strong> a static method
 <code>validateXyz(...)</code> per entity, called before creating or
 updating. It returns a Hebrew message describing the problem, or
@@ -2012,17 +2048,29 @@ together.</strong> Add a method
 <code>cloned/example_project/SQL_CON.cs</code>: it runs all the commands
 on one connection inside one <code>SqlTransaction</code>, commits at the
 end, rolls back on any error, shows one message only, and returns
-<code>true</code> or <code>false</code>. To use it, separate building
-the command from running it in <code>createXyz</code>,
-<code>updateXyz</code> and <code>deleteXyz</code>. A new object that is
-part of such an action is constructed with <code>is_new = false</code>
-and an ID from <code>getNextXyzId()</code>. Add it to its
-<code>Program</code> list only after the commit; if the transaction
-fails, restore the previous values of the objects you changed.</li>
-<li><strong>Actions started by time</strong> (reminders, expiry,
-automatic closing): write the method and call it from
-<code>Program</code> after <code>initLists()</code>, so it runs every
-time the application starts.</li>
+<code>true</code> or <code>false</code>. It gets the commands from
+<code>createXyzCommand()</code>, <code>updateXyzCommand()</code> and
+<code>deleteXyzCommand()</code>; if a class does not have them yet,
+separate building the command from running it. A new object that is part
+of such an action is constructed with <code>is_new = false</code> and an
+ID from <code>getNextXyzId()</code>. Add it to its <code>Program</code>
+list only after the commit; if the transaction fails, restore the
+previous values of the objects you changed.</li>
+<li><strong>Actions started by time</strong> (reminders, expiry, daily
+checks, automatic closing): how they run is settled, do not ask me about
+it. We do not build a timer, a background service or a scheduled task:
+they run when the application starts. Write one <code>static int</code>
+method per use case. It finds everything that is due by now, including
+what became due while the application was closed, handles it, and
+returns how many rows it handled. Running it again must not handle the
+same thing twice: a reminder that was sent is not sent again. Call all
+of them from <code>Program.runTimeActions()</code>, as in the sample’s
+<code>Program.cs</code>: once, after <code>initLists()</code>, not in
+the <code>--screens</code> and <code>--test</code> modes, with one
+message at the end that sums up what was done. If the document gives an
+hour (“every day at 11:00”), the check runs at the first start instead.
+If it asks to wait and try again, the next attempt is at the next
+start.</li>
 <li><strong>Data from an external system:</strong> one method that
 stands for the call and returns sample data. Mark it in the table.</li>
 </ul>
@@ -2215,7 +2263,7 @@ credential-holding entities and which home each routes to.</p>
 <li><strong>מסכים מרובי ישויות</strong> (למשל מסך שמציג לקוח יחד עם
 ההזמנות שלו): שייכים לשלב 6.</li>
 <li><strong>מסכי הדוחות</strong>: החישוב של כל דוח כבר כתוב כמתודה משלב
-5.4. המסך שמציג אותו נבנה בשלב 8.</li>
+5.4. המסך שמציג אותו נבנה בשלב 6.</li>
 </ul>
 <p><strong>נקודת Commit:</strong> בצעו commit לכל קובצי ה-C# החדשים:</p>
 <blockquote class="prompt">
@@ -2239,34 +2287,87 @@ first, help me resolve any conflict, and push again.</p>
 שאין צורך להסביר מחדש כלום.</p>
 </blockquote>
 <hr />
-<h2 id="שלב-6-יצירת-כל-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל מסכי ה-CRUD
-בבת אחת</h2>
-<p><strong>מה השלב הזה עושה:</strong> יוצר את מסכי ה-CRUD של כל הישויות
-ב-Prompt אחד, לפי תבנית המסכים של פרויקט הדוגמה. זה השלב שבו רואים
-בבירור מה סוכן AI נותן: 8–10 מסכים במכה אחת.</p>
-<p><strong>בסיום השלב יהיה לכם:</strong> אפליקציה עם מסך CRUD לכל ישות,
-מחוברים למסכי הבית הנכונים, בעיצוב שבחרתם, שרצה בלי שגיאות.</p>
-<p><strong>זמן צפוי:</strong> 20–40 דקות, תלוי במספר הישויות.</p>
+<h2 id="שלב-6-יצירת-כל-המסכים-בבת-אחת">שלב 6: יצירת כל המסכים בבת
+אחת</h2>
+<p><strong>מה השלב הזה עושה:</strong> יוצר את כל המסכים של המערכת
+ב-Prompt אחד, לפי תבנית המסכים של פרויקט הדוגמה: מסכי ניהול, מסכי צפייה,
+מסכים שמבצעים פעולה, ודוחות. זה השלב שבו רואים בבירור מה סוכן AI
+נותן.</p>
+<p><strong>בסיום השלב יהיה לכם:</strong> אפליקציה עם מסך לכל Use Case
+בהיקף שלכם, מחובר למסך הבית הנכון, בעיצוב שבחרתם, שרצה בלי שגיאות, וטבלה
+(<code>docs/design/screen-map.md</code>) שמראה איזה מסך מממש כל Use
+Case.</p>
+<p><strong>זמן צפוי:</strong> 30–60 דקות, תלוי במספר ה-Use Cases. נגמרה
+המכסה באמצע? בשיחה חדשה הדביקו שוב את אותו Prompt: Claude ממשיך מהשורה
+הראשונה בטבלה שעוד לא בוצעה.</p>
 <p>שלב 5 יצר את כל מחלקות הישויות ואת מסך הכניסה עם מסך בית לכל תפקיד.
-עכשיו יוצרים את המסכים של כל הישויות: כל ישות בסיס, כל מחלקת קישור, וכל
-ישות שיש לה UC מסוג CRUD בהיקף שלכם.</p>
+עכשיו יוצרים את המסכים, לפי ה-Use Cases ולא לפי הישויות: כך גם לקוח שרק
+צופה בלוח השיעורים מקבל מסך, וגם פעולה שנוגעת בכמה ישויות.</p>
 <h3 id="שלב-6.1-יצירת-כל-המסכים">שלב 6.1: יצירת כל המסכים</h3>
-<p>‏Prompt אחד מייצר את כל המסכים, מחבר כל אחד תחת מסך הבית המתאים,
-ומדווח מה נבנה:</p>
+<p>‏Prompt אחד עורך רשימה של כל המסכים, בונה אותם, מחבר כל אחד תחת מסך
+הבית המתאים, ומדווח מה נבנה:</p>
 <blockquote class="prompt">
-<p>For every entity in <code>CLAUDE.md</code> that has a CRUD use case
-in our scope, generate its panel <code>&lt;EntityName&gt;Panel.cs</code>
-(UserControl + Designer + resx): a list view of all rows, fields to add
-or edit one row, Save / Delete / New / Back buttons, Hebrew UI text. For
-each:</p>
+<p>Build <strong>all the screens of our system</strong>: a screen for
+every use case in our scope, not only the screens that manage data.</p>
+<p><strong>Step 1: list the screens.</strong> Go through all the use
+cases in <code>docs/00e-use-cases.md</code> and write
+<code>docs/design/screen-map.md</code>: a table with one row per use
+case and actor, and the columns use case, actor, kind, panel, what it
+calls (entity methods), and status. Leave out only use cases that cover
+nothing but requirements marked <code>Won&#39;t</code>. The kind is one of
+these:</p>
+<ul>
+<li><strong>manage:</strong> a list of rows and a details card, with
+add, update and delete.</li>
+<li><strong>view:</strong> the actor only looks (a customer who views
+the weekly schedule, for example). The same list and details card, with
+the filters the use case mentions and read-only details. No Save, New or
+Delete buttons.</li>
+<li><strong>action:</strong> the actor performs one action, which may
+change several entities (register, pay, approve a return). The screen
+follows the main flow of the use case: it collects the input, calls the
+one method that performs the action, shows its message, and refreshes
+what is displayed.</li>
+<li><strong>report:</strong> filters at the top that match the
+parameters of the report method, a button that shows the report, and a
+read-only table of the results below. A report that the document says is
+produced by time (a monthly report, for example) is also a screen, in
+the home of the actor who reads it.</li>
+<li><strong>button:</strong> not a screen of its own, only a button on
+another screen (cancel, approve, export). Write on which panel.</li>
+<li><strong>no screen:</strong> it is started by time or by an external
+system. Write which method runs it. Actions started by time run from
+<code>Program.runTimeActions()</code> when the application starts: this
+is settled, so do not ask me about them and do not build a timer or a
+button for them. What they create or change (reminders, expired rows)
+must be visible on the screens of the actors who need it.</li>
+</ul>
+<p>Several use cases can share one panel. Every <code>MenuEntry</code>
+of every home panel must appear in the table, and a use case that has no
+<code>MenuEntry</code> yet gets one. Continue to step 2 without waiting
+for me.</p>
+<p><strong>Step 2: build the screens.</strong> First compare our
+<code>SQL_CON.cs</code> and entity classes with the sample’s
+(<code>cloned/example_project/SQL_CON.cs</code> and
+<code>Worker.cs</code>): <code>createXyz</code>, <code>updateXyz</code>
+and <code>deleteXyz</code> must return <code>true</code> or
+<code>false</code>, and the lists in <code>Program</code> change only
+when the database did. Fix what is different, because the panels depend
+on it. Then build one panel at a time
+(<code>&lt;Name&gt;Panel.cs</code>, a UserControl with Designer and
+resx), and update the status column after each one. If we have to
+continue in a new session, continue from the first row that is not done.
+For every panel:</p>
 <ul>
 <li>Read “RTL Layout for Hebrew UI” and “Visual Design” in
 <code>cloned/PATTERNS.md</code> first: they apply even if our
 <code>CLAUDE.md</code> has an older version of them.</li>
-<li>Follow <code>cloned/example_project/WorkerPanel</code> exactly: its
-event handlers, its Designer.cs structure (a list in a card, a details
-card beside it, layout panels and no fixed positions), roles marked with
-<code>Tag</code>, and <code>mainForm.showHome()</code> for Back.</li>
+<li>For <strong>manage</strong> and <strong>view</strong>, follow
+<code>cloned/example_project/WorkerPanel</code> exactly: its event
+handlers, its Designer.cs structure (a list in a card, a details card
+beside it, layout panels and no fixed positions), roles marked with
+<code>Tag</code>, and <code>mainForm.showHome()</code> for Back. The
+other kinds use the same cards, tags and layout panels.</li>
 <li>The panel never sets colors, fonts or <code>RightToLeft</code>:
 <code>Theme</code> does. Labels and column headers are in Hebrew. A text
 box for phone, email or a link gets <code>Tag = &quot;ltr&quot;</code>. Messages
@@ -2275,13 +2376,15 @@ every delete asks <code>Theme.Confirm</code> first.</li>
 <li>Before saving, call the entity’s <code>validateXyz(...)</code>
 method and show the Hebrew message it returns. Do not write rules or
 calculations in the panel: they are already in the entity classes
-(<code>docs/design/logic-map.md</code> lists every method).</li>
+(<code>docs/design/logic-map.md</code> lists every method). If a method
+that a screen needs is missing, add it to the entity class and to
+<code>logic-map.md</code>, not to the panel.</li>
 <li><strong>Who sees what:</strong> for every screen decide which actor
 uses it, from the use cases. An actor who handles only their own data (a
 customer, for example) sees, edits and cancels only their own rows,
 never other people’s details. Such a panel has one constructor, and it
-takes the user: <code>new &lt;EntityName&gt;Panel(user)</code>. The list
-is filtered by that user, the combo box that chooses the customer is
+takes the user: <code>new &lt;Name&gt;Panel(user)</code>. The list is
+filtered by that user, the combo box that chooses the customer is
 hidden, and a new row is saved for that user. If staff use the same
 panel, they pass <code>null</code> and see all the rows.
 <code>WatchOrdersPanel</code> in the sample receives the logged-in user
@@ -2291,34 +2394,46 @@ the entity class, not from the panel; if no method sets it, add one
 there. For every action method of the entity that this actor performs
 (approve, cancel, assign and so on), add a button with a Hebrew verb. It
 calls the method, shows the message if the action was refused, and
-refreshes the list.</li>
+refreshes the list. A button that needs a selected row is always
+visible, and disabled until a suitable row is selected, so that the user
+can see what the screen can do.</li>
 <li>Calculated values are shown by calling the method that computes
-them.</li>
+them. No new stored procedures.</li>
 <li>Wire each button to the entity’s
 <code>createXyz / updateXyz / deleteXyz</code> methods. If an entity
 class is missing, generate <code>&lt;EntityName&gt;.cs</code> first,
 following the same pattern as the existing entity classes, and add its
 static list to <code>Program.cs</code> in the load order documented in
 <code>CLAUDE.md</code>.</li>
-<li>Wire each panel under the role home panel whose actor owns that UC
-(read <code>docs/00e-use-cases.md</code> and the “Entry Flow” section in
-<code>CLAUDE.md</code>), replacing the <code>null</code> in that home’s
-<code>MenuEntry</code> with a call that creates the panel:
-<code>() =&gt; new &lt;EntityName&gt;Panel(user)</code> in the home of
-an actor who sees only their own data,
-<code>() =&gt; new &lt;EntityName&gt;Panel(null)</code> in a staff home
-that uses the same panel, and
-<code>() =&gt; new &lt;EntityName&gt;Panel()</code> when only staff use
-it. The Back button returns to that role’s home.</li>
+<li>Wire each panel under the home panel of every actor who performs the
+use case (the “Entry Flow” section in <code>CLAUDE.md</code>), replacing
+the <code>null</code> in that home’s <code>MenuEntry</code> with a call
+that creates the panel:
+<code>() =&gt; new &lt;Name&gt;Panel(user)</code> in the home of an
+actor who sees only their own data,
+<code>() =&gt; new &lt;Name&gt;Panel(null)</code> in a staff home that
+uses the same panel, and <code>() =&gt; new &lt;Name&gt;Panel()</code>
+when only staff use it. The Back button returns to that role’s
+home.</li>
 </ul>
-<p>Before you finish, open the home panel of every actor who sees only
-their own data, and check that each of its entries passes the user and
-that the panel filters its list by it. Fix what does not.</p>
-<p>Report at the end which panels (and any entity classes) you
-generated, which role home each panel was wired under, and which methods
-in <code>docs/design/logic-map.md</code> no screen calls yet (reports
-and multi-entity use cases get their screens later).</p>
+<p><strong>Step 3: check.</strong> Build and fix the errors. Then check
+that:</p>
+<ul>
+<li>No <code>MenuEntry</code> in any home panel is still
+<code>null</code>.</li>
+<li>In the home panel of every actor who sees only their own data, each
+entry passes the user, and the panel filters its list by it.</li>
+<li>Every row in <code>screen-map.md</code> is done, and every public
+action, calculation and report method in <code>logic-map.md</code> is
+called from a screen, from another method or when the application
+starts.</li>
+</ul>
+<p>Fix what is not. Report at the end: how many use cases and how many
+panels there are, which home each panel was wired under, what is not
+done and why, and which methods you had to add.</p>
 </blockquote>
+<p>פתחו את <code>docs/design/screen-map.md</code> והשוו אותו לתרשימי
+ה-Use Case שלכם: כל Use Case וכל שחקן צריכים להופיע בו.</p>
 <p>אם Claude הבין את התבנית לא נכון, השגיאה מתפשטת לכל המסכים. לכן ההרצה
 והבדיקה שאחרי חשובות.</p>
 <h3 id="שלב-6.2-ההרצה-הראשונה-דרך-claude">שלב 6.2: ההרצה הראשונה, דרך
@@ -2355,11 +2470,13 @@ Hebrew is <code>NVARCHAR</code>, and Hebrew values in SQL are written as
 <code>N&#39;...&#39;</code>.</li>
 <li><strong>Look at the screens.</strong> Run
 <code>dotnet run --project &lt;our project folder&gt; -- --screens docs/design/screens</code>.
-Read <code>report.txt</code> there and look at every image. Fix errors,
-text that is cut off or overlapping, Hebrew that is not aligned to the
-right, labels or column headers in English, and lists that are empty
-although the table has rows. Repeat until all the screens are clean, up
-to three rounds, and tell me what is left.</li>
+Compare <code>report.txt</code> there with
+<code>docs/design/screen-map.md</code>: every panel must be in it. Look
+at every image. Fix errors, text that is cut off or overlapping, Hebrew
+that is not aligned to the right, labels or column headers in English,
+and lists that are empty although the table has rows. Repeat until all
+the screens are clean, up to three rounds, and tell me what is
+left.</li>
 <li><strong>Run.</strong> Only when all of this passes, start the app in
 the background so that its window opens for me.</li>
 </ol>
@@ -2435,15 +2552,22 @@ the <code>FR-n.m</code> or the use case. Cover:
 <li><strong>Who sees what:</strong> an actor who handles only their own
 data sees only their own rows, in tables and in lists to choose from.
 Compare with the database.</li>
-<li><strong>Every CRUD screen:</strong> add a row with Hebrew text,
-update it and delete it with the real buttons, and check the database
-after each step.</li>
+<li><strong>Every screen that manages data:</strong> add a row with
+Hebrew text, update it and delete it with the real buttons, and check
+the database after each step.</li>
 <li><strong>Every row in <code>docs/design/logic-map.md</code> that a
-screen can reach:</strong> one case that must be refused (a Hebrew
-message appears and the database did not change), and one case right at
-the limit that must be accepted.</li>
-<li><strong>Every action button:</strong> the new status, and every
-other entity the action changes.</li>
+screen can reach:</strong> one case that must be refused (the Hebrew
+message of that rule appears and the database did not change; if the
+action asks for confirmation first, set
+<code>Theme.TestAnswer = true</code>, because the question itself is not
+a refusal), and one case right at the limit that must be accepted.</li>
+<li><strong>Every action screen and action button:</strong> the new
+status, and every other entity the action changes.</li>
+<li><strong>Every report:</strong> run it with filters, and compare one
+row with a value you worked out by hand from the seed data.</li>
+<li><strong>Every action started by time:</strong> one row that is due
+and one that is not. Call the method, check that only the first was
+handled, then call it again and check that nothing happens.</li>
 <li><strong>Every calculated value on a screen:</strong> work out the
 expected number by hand from the document, and write the calculation in
 a comment.</li>
@@ -2513,24 +2637,25 @@ if it no longer matches our documents, tell me first.</p>
 <code>&lt;right&gt;</code>. Fix all of them in one pass and rebuild.</p>
 </blockquote>
 <h3 id="מה-עדיין-לא-הושלם-אחרי-שלב-6">מה עדיין לא הושלם אחרי שלב 6</h3>
-<p>הלוגיקה כבר בקוד. מה שנשאר הוא בעיקר מסכים:</p>
+<p>הלוגיקה כבר בקוד, ולכל Use Case יש מסך. מה שנשאר:</p>
 <ul>
 <li><strong>תרשימי המצבים</strong> (שלב 7): כשיהיו מוכנים, משווים אותם
 למתודות הקיימות ומשלימים מה שחסר.</li>
-<li><strong>מסכי הדוחות</strong> (שלב 8): החישוב כבר כתוב, וחסר המסך
-שמציג אותו.</li>
-<li><strong>מסכים לתרחישים שנוגעים בכמה ישויות</strong> (שלב 9): הפעולה
-כבר כתובה, וחסר המסך שמפעיל אותה.</li>
+<li><strong>הדוחות</strong> (שלב 8): בודקים את החישובים מול הנתונים
+ומשפרים את המסכים.</li>
+<li><strong>תרחישים שנוגעים בכמה ישויות</strong> (שלב 9): בודקים לעומק
+כל מקרה של הצלחה וכישלון.</li>
 <li><strong>ליטוש הממשק</strong> (שלב 10).</li>
 </ul>
 <p>את אלה עושים אחרי השיעור, עם אותם Prompts. השיעור עצמו מסתיים
 כאן.</p>
 <p><strong>נקודת Commit:</strong> בצעו commit לכל המסכים החדשים:</p>
 <blockquote class="prompt">
-<p>Commit all the new panel files and the wired home panels with the
-commit message “Phase 6: all CRUD panels”, then push to our group repo
-with <code>git push origin main</code>. If the push is rejected, pull
-first, help me resolve any conflict, and push again.</p>
+<p>Commit all the new panel files, the wired home panels,
+<code>ScreenTests.cs</code> and <code>docs/design/</code> with the
+commit message “Phase 6: all screens”, then push to our group repo with
+<code>git push origin main</code>. If the push is rejected, pull first,
+help me resolve any conflict, and push again.</p>
 </blockquote>
 <p>זה הרגע שבו כל שאר חברי הקבוצה מבצעים <code>git pull</code> ובונים
 אצלם: הדביקו אצלם את Prompt ה-<code>pull</code> מהסעיף “שלוש פעולות
@@ -2736,18 +2861,18 @@ effect happened.</li>
 שוב.</p>
 <h3 id="מה-בכוונה-לא-נכלל-בשלב-7">מה בכוונה לא נכלל בשלב 7</h3>
 <ul>
-<li><strong>מסכי הדוחות</strong>: שלב 8.</li>
-<li><strong>מסכים לתרחישים שנוגעים בכמה ישויות</strong>: שלב 9.</li>
+<li><strong>בדיקת הדוחות</strong>: שלב 8.</li>
+<li><strong>בדיקת התרחישים שנוגעים בכמה ישויות</strong>: שלב 9.</li>
 </ul>
 <hr />
-<h2 id="שלב-8-מסכי-הדוחות-שיעורי-בית">שלב 8: מסכי הדוחות (שיעורי
-בית)</h2>
+<h2 id="שלב-8-בדיקת-הדוחות-ושיפורם-שיעורי-בית">שלב 8: בדיקת הדוחות
+ושיפורם (שיעורי בית)</h2>
 <p><strong>לא נלמד בשיעור.</strong> מתועד כאן כדי שתוכלו לבצע אותו
 בעצמכם.</p>
-<p><strong>מה השלב הזה עושה:</strong> בונה מסכים לקריאה בלבד מעל
-החישובים שכבר נכתבו ב-C# בשלב 5.4.</p>
-<p><strong>בסיום השלב יהיה לכם:</strong> דוח עובד עם מסננים, שהחישוב שלו
-כולו בקוד.</p>
+<p><strong>מה השלב הזה עושה:</strong> בודק לעומק את הדוחות: החישובים
+נכתבו ב-C# בשלב 5.4, והמסכים נבנו בשלב 6.</p>
+<p><strong>בסיום השלב יהיה לכם:</strong> דוחות עם מסננים, שבדקתם את
+המספרים שלהם מול נתוני המקור.</p>
 <p>לדוחות יש צורת ממשק שונה מ-CRUD: קריאה בלבד, עם פרמטרים (טווחי
 תאריכים, מסננים, רשימות נפתחות), והנתונים שהם מציגים
 <strong>מצטברים</strong> (ספירות, סכומים, אחוזים, קיבוצים), ולא שורות
@@ -2767,20 +2892,21 @@ filter values), the columns shown, the grouping and the calculations,
 and the C# method that computes it. If a report has no method yet, or
 the method does not compute everything the requirement asks for,
 complete it in C# over the <code>Program</code> lists, following the
-rules of the other methods.</p>
+rules of the other methods. Also name the panel that shows each report,
+and what is missing in it compared with the requirement.</p>
 </blockquote>
-<p>בדקו את הרשימה מול כוונת הקבוצה שלכם. בחרו את הדוח הפשוט ביותר למסך
-הראשון.</p>
-<h3 id="שלב-8.2-יצירת-מסך-הדוח">שלב 8.2: יצירת מסך הדוח</h3>
+<p>בדקו את הרשימה מול כוונת הקבוצה שלכם. התחילו מהדוח הפשוט ביותר.</p>
+<h3 id="שלב-8.2-השלמת-מסך-הדוח">שלב 8.2: השלמת מסך הדוח</h3>
+<p>אם מסך של דוח חסר, או שחסרים בו מסננים או עמודות:</p>
 <blockquote class="prompt">
-<p>Generate <code>&lt;ReportName&gt;Panel.cs</code> (+ Designer + resx),
-a read-only panel with: filter controls at the top matching the report
-method’s parameters (DateTimePickers, ComboBoxes, etc.), a “Show report”
-button (label in Hebrew), and a DataGridView below. On click, the panel
-calls the report method in the entity class and binds the result to the
-grid. No calculations in the panel and no new stored procedures. RTL
-layout. Hebrew labels. No Save/Update/Delete buttons; this is
-read-only.</p>
+<p>Complete <code>&lt;ReportName&gt;Panel.cs</code> (or generate it,
+with Designer and resx, if it does not exist): a read-only panel with:
+filter controls at the top matching the report method’s parameters
+(DateTimePickers, ComboBoxes, etc.), a “Show report” button (label in
+Hebrew), and a DataGridView below. On click, the panel calls the report
+method in the entity class and binds the result to the grid. No
+calculations in the panel and no new stored procedures. RTL layout.
+Hebrew labels. No Save/Update/Delete buttons; this is read-only.</p>
 <p>Wire the panel into the home panel of the actor who uses this report
 (replacing a TODO button if one exists for it).</p>
 </blockquote>
@@ -2795,16 +2921,16 @@ read-only.</p>
 <p>אם המספרים שגויים, הבאג נמצא במתודת החישוב. הפנו את Claude לדרישה
 ולשורה שבדקתם, ובקשו ממנו לתקן את המתודה.</p>
 <hr />
-<h2 id="שלב-9-מסכים-לתרחישים-מורכבים-שיעורי-בית">שלב 9: מסכים לתרחישים
-מורכבים (שיעורי בית)</h2>
+<h2 id="שלב-9-בדיקת-התרחישים-המורכבים-שיעורי-בית">שלב 9: בדיקת התרחישים
+המורכבים (שיעורי בית)</h2>
 <p><strong>לא נלמד בשיעור.</strong> מתועד כאן כדי שתוכלו לבצע אותו
 בעצמכם.</p>
 <p>חלק מה-UC נוגעים בכמה ישויות בפעולת משתמש אחת. “הרשמה לשיעור” היא
 הדוגמה הקלאסית: היא מפחיתה קרדיטים ב-<code>CustomerSubscription</code>,
 מגדילה את <code>registrationCount</code> ב-<code>ScheduleSlot</code>
 ויוצרת שורת <code>Registration</code>. כל אלה קורים, או שאף אחד לא.</p>
-<p>הפעולות עצמן כבר כתובות ב-C# משלב 5.4. בשלב הזה בודקים אותן ובונים
-להן מסך.</p>
+<p>הפעולות כבר כתובות ב-C# משלב 5.4, והמסכים שלהן נבנו בשלב 6. בשלב הזה
+בודקים אותן לעומק, ומשלימים מסך שחסר או לא מתאים לתרחיש.</p>
 <h3 id="שלב-9.1-איתור-התרחישים-והמתודות-שלהם">שלב 9.1: איתור התרחישים
 והמתודות שלהם</h3>
 <blockquote class="prompt">
@@ -2825,15 +2951,17 @@ and fix it in C#.</p>
 <p>“התרחיש הראשון שרץ מקצה לקצה” צריך להיות זה שמפעיל את החלק הגדול
 ביותר של התחום שלכם: בדרך כלל הפעולה הנפוצה ביותר של השחקן הראשי. ברגע
 שהוא עובד, השאר עוקבים אחר אותה תבנית.</p>
-<h3 id="שלב-9.3-חיבור-הממשק-לתרחיש">שלב 9.3: חיבור הממשק לתרחיש</h3>
+<h3 id="שלב-9.3-השלמת-המסך-של-התרחיש">שלב 9.3: השלמת המסך של התרחיש</h3>
+<p>אם המסך חסר, או שהוא לא הולך לפי שלבי התרחיש:</p>
 <blockquote class="prompt">
-<p>Build the screen for the use case <code>&lt;UC name&gt;</code>:
-follow its main flow in <code>docs/00e-use-cases.md</code>, and look at
-the PDF pages of its screens listed there. Gather the user’s input, call
-the existing method, show a Hebrew success message or the message the
-method returned, and refresh any visible lists so the change is
-immediately visible. No rules or calculations in the panel. Wire it
-under the home panel of the actor who performs this use case.</p>
+<p>Build the screen for the use case <code>&lt;UC name&gt;</code>, or
+correct the existing one: follow its main flow in
+<code>docs/00e-use-cases.md</code>, and look at the PDF pages of its
+screens listed there. Gather the user’s input, call the existing method,
+show a Hebrew success message or the message the method returned, and
+refresh any visible lists so the change is immediately visible. No rules
+or calculations in the panel. Wire it under the home panel of the actor
+who performs this use case.</p>
 </blockquote>
 <h3 id="שלב-9.4-הריצו-את-התרחיש-מקצה-לקצה">שלב 9.4: הריצו את התרחיש מקצה
 לקצה</h3>
