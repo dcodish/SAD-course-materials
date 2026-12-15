@@ -314,8 +314,8 @@ Procedures</a></li>
 <li><a href="#חיבור-בסיס-הנתונים" id="toc-חיבור-בסיס-הנתונים">5.2: חיבור
 בסיס הנתונים</a></li>
 <li><a href="#יצירת-כל-מחלקות-הישויות" id="toc-יצירת-כל-מחלקות-הישויות">5.3: יצירת כל מחלקות הישויות</a></li>
-<li><a href="#בדיקת-הישויות-ידנית" id="toc-בדיקת-הישויות-ידנית">5.4:
-בדיקת הישויות (ידנית)</a></li>
+<li><a href="#כל-הלוגיקה-העסקית-בתוך-המחלקות" id="toc-כל-הלוגיקה-העסקית-בתוך-המחלקות">5.4: כל הלוגיקה העסקית, בתוך
+המחלקות</a></li>
 <li><a href="#עיצוב-ויצירת-מסך-הכניסה" id="toc-עיצוב-ויצירת-מסך-הכניסה">5.5: עיצוב ויצירת מסך הכניסה</a></li>
 </ul></li>
 <li><a href="#שלב-6-יצירת-כל-מסכי-ה-crud-בבת-אחת" id="toc-שלב-6-יצירת-כל-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל מסכי ה-CRUD
@@ -325,7 +325,7 @@ Procedures</a></li>
 המסכים</a></li>
 <li><a href="#הרצה-ב-visual-studio" id="toc-הרצה-ב-visual-studio">6.2:
 הרצה ב-Visual Studio</a></li>
-<li><a href="#בדיקה" id="toc-בדיקה">6.3: בדיקה</a></li>
+<li><a href="#בדיקה-1" id="toc-בדיקה-1">6.3: בדיקה</a></li>
 </ul></li>
 <li><a href="#שלב-7-מכונות-מצבים-שיעורי-בית-לא-נלמד-בשיעור" id="toc-שלב-7-מכונות-מצבים-שיעורי-בית-לא-נלמד-בשיעור">שלב 7: מכונות
 מצבים (שיעורי בית, לא נלמד בשיעור)</a>
@@ -334,10 +334,9 @@ Procedures</a></li>
 הוספת תרשימי המצבים</a></li>
 <li><a href="#איתור-ישויות-עם-מצבים" id="toc-איתור-ישויות-עם-מצבים">7.1:
 איתור ישויות עם מצבים</a></li>
-<li><a href="#יצירת-מתודות-המעבר-וה-stored-procedures" id="toc-יצירת-מתודות-המעבר-וה-stored-procedures">7.3: יצירת מתודות המעבר
-וה-Stored Procedures</a></li>
-<li><a href="#כפתורי-פעולה" id="toc-כפתורי-פעולה">7.5: כפתורי
-פעולה</a></li>
+<li><a href="#יישור-המתודות-לפי-התרשים" id="toc-יישור-המתודות-לפי-התרשים">7.3: יישור המתודות לפי התרשים</a></li>
+<li><a href="#כפתור-לכל-מעבר" id="toc-כפתור-לכל-מעבר">7.5: כפתור לכל
+מעבר</a></li>
 </ul></li>
 <li><a href="#שלבים-8-10-שיעורי-בית" id="toc-שלבים-8-10-שיעורי-בית">שלבים 8-10: שיעורי בית</a></li>
 </ul>
@@ -1046,11 +1045,16 @@ Prompts. <strong>הריצו <code>/clear</code> בין אחד לשני</strong>:
 </tr>
 <tr>
 <td><strong>ג׳</strong></td>
-<td>רקע: ארגון, ראיונות, בעיות, תהליכים, סיפורי משתמש</td>
-<td>אפשר בבית, הקוד לא תלוי בו</td>
+<td>מטרות ורקע: ארגון, ראיונות, בעיות, תהליכים, סיפורי משתמש ותנאי הקבלה
+שלהם</td>
+<td>בכיתה, לפני שלב 3</td>
 </tr>
 </tbody>
 </table>
+<p><strong>למה גם הרקע?</strong> הבעיות, המטרות והתהליכים אומרים
+ל-Claude מה המערכת צריכה להשיג, ותנאי הקבלה של סיפורי המשתמש אומרים מתי
+פעולה נחשבת תקינה. שלב 3 ושלב 5.4 קוראים אותם. <strong>ממשיכים לשלב 3 רק
+אחרי שלושת ה-Prompts.</strong></p>
 <h3 id="prompt-א-מה-שממנו-בונים">Prompt א׳: מה שממנו בונים</h3>
 <blockquote class="prompt">
 <p>Extract the parts of our project document that the system will be
@@ -1093,7 +1097,9 @@ you need from the <code>.txt</code>. Do not read the whole document and
 do not page through the PDF. If a <code>.docx</code> of the same
 document is in <code>docs/</code>, prefer it for tables. Where an
 extracted table or line is scrambled, open that one page in the PDF; the
-PDF is the source of truth.</p>
+PDF is the source of truth. Punctuation that the text extraction moved
+or split (<code>FR-</code> and <code>10</code> on separate lines) should
+be put back in place; that is not a change of wording.</p>
 <p><strong>Finding the class diagram:</strong> open the PDF pages of
 section 7 and look at them, even if step 2.0 did not flag them; some
 diagrams contain selectable text and are not flagged. If the names are
@@ -1178,7 +1184,9 @@ you need from the <code>.txt</code>. Do not read the whole document and
 do not page through the PDF. If a <code>.docx</code> of the same
 document is in <code>docs/</code>, prefer it for tables. Where an
 extracted table or line is scrambled, open that one page in the PDF; the
-PDF is the source of truth.</p>
+PDF is the source of truth. Punctuation that the text extraction moved
+or split (<code>FR-</code> and <code>10</code> on separate lines) should
+be put back in place; that is not a change of wording.</p>
 <p>Rules:</p>
 <ul>
 <li>There are many use cases, so work in batches of about five and write
@@ -1198,7 +1206,7 @@ how many have a full specification, and list any use case that appears
 in only one of the two, and any <code>FR-n</code> that no use case
 covers.</p>
 </blockquote>
-<h3 id="prompt-ג-הרקע-אפשר-בבית">Prompt ג׳: הרקע (אפשר בבית)</h3>
+<h3 id="prompt-ג-המטרות-והרקע">Prompt ג׳: המטרות והרקע</h3>
 <p>הריצו <code>/clear</code>, ואז:</p>
 <blockquote class="prompt">
 <p>Extract the background sections of our Part B document in
@@ -1227,7 +1235,9 @@ you need from the <code>.txt</code>. Do not read the whole document and
 do not page through the PDF. If a <code>.docx</code> of the same
 document is in <code>docs/</code>, prefer it for tables. Where an
 extracted table or line is scrambled, open that one page in the PDF; the
-PDF is the source of truth.</p>
+PDF is the source of truth. Punctuation that the text extraction moved
+or split (<code>FR-</code> and <code>10</code> on separate lines) should
+be put back in place; that is not a change of wording.</p>
 <p>Rules:</p>
 <ul>
 <li>Keep our wording and our IDs. Do not paraphrase, summarize or
@@ -1272,10 +1282,11 @@ Paradigm</strong>.</p>
 to markdown: requirements (<code>00-requirements.md</code>), data
 dictionary (<code>00a-data-dictionary.md</code>), business rules
 (<code>00b-business-rules.md</code>), use cases
-(<code>00e-use-cases.md</code>) and the class diagram
-(<code>design/class-diagram.md</code>). User stories
-(<code>00c-user-stories.md</code>) and <code>org-analysis/</code> may
-not be there yet; that is fine. The original Part B PDF is there as
+(<code>00e-use-cases.md</code>), user stories with their acceptance
+criteria (<code>00c-user-stories.md</code>), the class diagram
+(<code>design/class-diagram.md</code>), and the organization, its
+problems and its processes (<code>org-analysis/</code>). If one of these
+is missing, stop and tell me. The original Part B PDF is there as
 backup: consult it only when the markdown is unclear.</p>
 <p>The folder <code>cloned/</code> is the SAD course’s sample project.
 Read <code>cloned/PATTERNS.md</code> (shared architecture conventions
@@ -1285,7 +1296,11 @@ project, for context only; do not copy its domain content).</p>
 of this folder for my project. Inline the architecture conventions from
 PATTERNS.md verbatim, then add my project’s domain:</p>
 <ul>
-<li>What the system is, and its actors.</li>
+<li>What the system is, the problems it has to solve and the objectives
+it has to achieve (from <code>org-analysis/</code> and the proposed
+system in <code>00-requirements.md</code>), and its actors. Keep it to a
+few lines: this is what you use to choose between two readings of a
+requirement.</li>
 <li>The entities, with the name from the data dictionary next to the
 English class name from the class diagram, and the load order. The
 English names are the ones used in the code and the database.</li>
@@ -1298,9 +1313,11 @@ system</strong>: everything except requirements marked
 <li>A document map: which file in <code>docs/</code> to read for what.
 In particular: field formats, required and unique come from the data
 dictionary; every rule the code enforces comes from the business rules
-and is referred to by its <code>BR-n</code>. Do not copy the dictionary,
-the rules or the use case specs into <code>CLAUDE.md</code>: it is
-loaded in every session and must not grow with them.</li>
+and is referred to by its <code>BR-n</code>; what counts as correct
+behavior comes from the use cases and the acceptance criteria. Do not
+copy the dictionary, the rules or the use case specs into
+<code>CLAUDE.md</code>: it is loaded in every session and must not grow
+with them.</li>
 <li>Language: our documents are in Hebrew with some English names, and
 stay that way; never translate them. Code and database names are in
 English, UI text is in Hebrew.</li>
@@ -1556,10 +1573,123 @@ SP names from <code>scripts/stored_procedures.sql</code>. Add each
 entity’s static list to <code>Program.cs</code> and call its
 <code>initXyzs()</code> in <code>Program.initLists()</code> in correct
 load order.</p>
+<p>This step creates the fields, loading and saving only. The business
+logic is added to these classes in the next step.</p>
 <p>Do not invent fields. Do not invent SP names. If anything is unclear,
-ask before writing.</p>
+ask before writing. When you finish, build and fix any errors.</p>
 </blockquote>
-<h2 id="בדיקת-הישויות-ידנית">5.4: בדיקת הישויות (ידנית)</h2>
+<h2 id="כל-הלוגיקה-העסקית-בתוך-המחלקות">5.4: כל הלוגיקה העסקית, בתוך
+המחלקות</h2>
+<p>כל החוקים, החישובים, הדוחות והפעולות שבמסמכים שלכם נכנסים לקוד עכשיו,
+ב-C#. הריצו <code>/clear</code>, ואז:</p>
+<blockquote class="prompt">
+<p>Write the business logic of our system into the entity classes.
+<strong>All the logic our documents describe is coded now, in
+C#.</strong> Do not leave any of it for a later phase, and do not leave
+empty or TODO methods.</p>
+<p><strong>Step 1: list the logic.</strong> Go through our documents one
+file at a time and write <code>docs/design/logic-map.md</code>: a table
+with one row per piece of logic, and the columns source
+(<code>BR-n</code>, <code>FR-n.m</code>, or use case and step), what it
+does, class, method, status. Take it from:</p>
+<ul>
+<li><code>docs/00b-business-rules.md</code>: every rule.</li>
+<li><code>docs/00-requirements.md</code>: every calculation, limit,
+automatic action and report.</li>
+<li><code>docs/00e-use-cases.md</code>: pre-conditions, alternates and
+exceptions, and every action that changes more than one entity.</li>
+<li><code>docs/00c-user-stories.md</code>: the acceptance criteria that
+add a condition not listed yet.</li>
+<li><code>docs/00a-data-dictionary.md</code>: one row per entity for its
+field checks (required, format, allowed values, unique).</li>
+</ul>
+<p>Read <code>docs/org-analysis/03-problems.md</code> and
+<code>docs/org-analysis/04-business-processes.md</code> first, to
+understand what the system has to achieve. Leave out plain CRUD and
+requirements marked <code>Won&#39;t</code>. If one of these files is
+missing, stop and tell me: it comes from step 2.1.</p>
+<p>If a rule cannot be coded because a number or a decision is missing,
+collect these questions and ask me all of them together at the end of
+this step. If there are none, continue to step 2 without waiting.</p>
+<p><strong>Step 2: write the code</strong>, one class at a time,
+updating the status column after each class. If we have to continue in a
+new session, continue from the first row that is not done.</p>
+<ul>
+<li>Every piece of logic is a method of the entity class it belongs to.
+No service classes. An action that changes several entities goes in the
+class of the entity the use case is about. Put the source in a comment
+above the code (<code>// BR-7</code>).</li>
+<li><strong>Field checks:</strong> a static method
+<code>validateXyz(...)</code> per entity, called before creating or
+updating. It returns a Hebrew message describing the problem, or
+<code>null</code> if everything is valid.</li>
+<li><strong>Actions</strong> (approve, cancel, assign, close and so on):
+one method per action, named after the verb. It checks
+<strong>all</strong> the conditions before it changes anything, and
+returns a Hebrew message if one fails, or <code>null</code> on success.
+A status changes only inside these methods. We have no state diagram
+yet: code the status changes our documents describe, and do not invent
+statuses or transitions.</li>
+<li><strong>Calculations and reports:</strong> computed in C# over the
+<code>Program</code> lists. A report is a static method that takes the
+filters as parameters and returns the list of result rows.</li>
+<li><strong>Stored procedures only save and load.</strong> Use the CRUD
+procedures we already have. Do not write calculations, conditions,
+<code>GROUP BY</code> or multi-table updates in SQL.</li>
+<li><strong>Actions that save more than one row must succeed or fail
+together.</strong> Add a method
+<code>execute_transaction(List&lt;SqlCommand&gt;)</code> to
+<code>SQL_CON</code>: it runs all the commands on one connection inside
+one <code>SqlTransaction</code>, commits at the end, rolls back on any
+error, shows one message only, and returns <code>true</code> or
+<code>false</code>. To use it, separate building the command from
+running it in <code>createXyz</code>, <code>updateXyz</code> and
+<code>deleteXyz</code>. A new object that is part of such an action is
+constructed with <code>is_new = false</code> and an ID from
+<code>getNextXyzId()</code>. Add it to its <code>Program</code> list
+only after the commit; if the transaction fails, restore the previous
+values of the objects you changed.</li>
+<li><strong>Actions started by time</strong> (reminders, expiry,
+automatic closing): write the method and call it from
+<code>Program</code> after <code>initLists()</code>, so it runs every
+time the application starts.</li>
+<li><strong>Data from an external system:</strong> one method that
+stands for the call and returns sample data. Mark it in the table.</li>
+</ul>
+<p><strong>Step 3: check.</strong> Build and fix the errors. If panels
+already exist, update them to call the new methods instead of checking
+rules themselves. Add one line to the document map in
+<code>CLAUDE.md</code>: <code>docs/design/logic-map.md</code> says which
+method implements each rule. Then report: how many rows are in the
+table, how many are done, and every <code>BR-n</code> that has no
+method, with the reason.</p>
+</blockquote>
+<p>נעצר באמצע? Session חדש, אותו Prompt: הוא ממשיך מהשורה הראשונה שלא
+סומנה. <strong>כבר עברתם את שלב 5?</strong> הריצו אותו עכשיו, הוא מעדכן
+גם מסכים קיימים.</p>
+<h3 id="בדיקה">בדיקה</h3>
+<p>פתחו את <code>docs/design/logic-map.md</code>. זו רשימת הלוגיקה של
+המערכת שלכם, והמקום שבו רואים אם משהו נשמט:</p>
+<ul>
+<li><strong>כיסוי:</strong> לכל <code>BR-n</code> במסמך שלכם יש שורה,
+ולכל שורה יש מתודה. חוק בלי מתודה צריך סיבה שאתם מסכימים איתה.</li>
+<li><strong>נכונות:</strong> בחרו שלושה חוקים חשובים, פתחו את המתודה
+והשוו למסמך: המספרים, הכיוון של ההשוואה (״לפחות״ מול ״יותר מ״), ומה קורה
+כשהתנאי לא מתקיים.</li>
+<li><strong>חישוב אחד ביד:</strong> בחרו חישוב או דוח, חשבו את התוצאה
+מנתוני הדמה ובקשו מ-Claude להראות מה המתודה מחזירה.</li>
+<li><strong>קודם בודקים, אחר כך משנים:</strong> בפעולה שנוגעת בכמה
+ישויות, כל התנאים נבדקים לפני השינוי הראשון, והשמירה עוברת דרך
+<code>execute_transaction</code>.</li>
+<li><strong>אין לוגיקה ב-SQL:</strong> הקובץ
+<code>stored_procedures.sql</code> נשאר עם פעולות CRUD בלבד.</li>
+</ul>
+<p>מצאתם חוק שמומש לא נכון? הפנו את Claude למקור:</p>
+<blockquote class="prompt">
+<p><code>BR-n</code> says [the rule, in our words]. The method
+<code>&lt;Class&gt;.&lt;method&gt;</code> does [what it does]. Fix the
+method and check that no other method repeats the mistake.</p>
+</blockquote>
 <h2 id="עיצוב-ויצירת-מסך-הכניסה">5.5: עיצוב ויצירת מסך הכניסה</h2>
 <blockquote class="prompt">
 <p>Read <code>docs/design/class-diagram.md</code>,
@@ -1619,9 +1749,16 @@ text. For each:</p>
 <li>Follow the CRUD panels in <code>cloned/example_project/</code>
 exactly: event-handler shape, Designer.cs structure, RTL settings,
 return-to-home mechanism.</li>
-<li>Before saving, validate the input against
-<code>docs/00a-data-dictionary.md</code>: required fields, formats,
-allowed values and unique fields, each with a clear Hebrew message.</li>
+<li>Before saving, call the entity’s <code>validateXyz(...)</code>
+method and show the Hebrew message it returns. Do not write rules or
+calculations in the panel: they are already in the entity classes
+(<code>docs/design/logic-map.md</code> lists every method).</li>
+<li>The status field is read-only. For every action method of the entity
+that this actor performs (approve, cancel, assign and so on), add a
+button with a Hebrew verb. It calls the method, shows the message if the
+action was refused, and refreshes the list.</li>
+<li>Calculated values are shown by calling the method that computes
+them.</li>
 <li>Wire each button to the entity’s
 <code>createXyz / updateXyz / deleteXyz</code> methods. If an entity
 class is missing, generate <code>&lt;EntityName&gt;.cs</code> first,
@@ -1635,10 +1772,9 @@ with <code>mainForm.showPanel(new &lt;EntityName&gt;Panel())</code>. The
 Back button returns to that role’s home.</li>
 </ul>
 <p>Report at the end which panels (and any entity classes) you
-generated, which role home each panel was wired under, and which
-business rules (<code>BR-n</code>) from
-<code>docs/00b-business-rules.md</code> concern these entities and are
-not enforced yet.</p>
+generated, which role home each panel was wired under, and which methods
+in <code>docs/design/logic-map.md</code> no screen calls yet (reports
+and multi-entity use cases get their screens later).</p>
 </blockquote>
 <h2 id="הרצה-ב-visual-studio">6.2: הרצה ב-Visual Studio</h2>
 <p>פתחו את קובץ ה-<code>.sln</code> ב-Visual Studio ולחצו F5. עברו את
@@ -1650,7 +1786,7 @@ not enforced yet.</p>
 DB right now.</p>
 </blockquote>
 <p>עצרו את ההרצה (Shift+F5) לפני שמבקשים מ-Claude לבנות שוב.</p>
-<h2 id="בדיקה">6.3: בדיקה</h2>
+<h2 id="בדיקה-1">6.3: בדיקה</h2>
 <p>עברו על כל המסכים. בעיה שחוזרת בכולם? Prompt אחד שמתקן את כולם.</p>
 <hr />
 <h1 id="שלב-7-מכונות-מצבים-שיעורי-בית-לא-נלמד-בשיעור">שלב 7: מכונות
@@ -1700,41 +1836,49 @@ entity, list: the entity, every state, every transition (source, target,
 trigger, guard, side effects in other entities). Do not implement
 anything yet; produce the inventory and ask for confirmation.</p>
 </blockquote>
-<h2 id="יצירת-מתודות-המעבר-וה-stored-procedures">7.3: יצירת מתודות המעבר
-וה-Stored Procedures</h2>
+<h2 id="יישור-המתודות-לפי-התרשים">7.3: יישור המתודות לפי התרשים</h2>
 <blockquote class="prompt">
-<p>For <code>&lt;EntityName&gt;</code>, read
-<code>docs/design/state-diagram-&lt;EntityName&gt;.md</code> and
-enumerate the state transitions for this entity. Then generate the
-transition methods on the entity class and the matching stored
-procedures.</p>
-<p>For each transition:</p>
+<p>For <code>&lt;EntityName&gt;</code>, compare
+<code>docs/design/state-diagram-&lt;EntityName&gt;.md</code> with the
+methods that already exist in <code>&lt;EntityName&gt;.cs</code> (they
+were written in step 5.4 and are listed in
+<code>docs/design/logic-map.md</code>). The diagram is the
+reference.</p>
+<p>First show me a table: every transition in the diagram, the method
+that implements it, and whether the source state, the guard and the
+actions match, differ or are missing. Also list every status change in
+the code that the diagram does not show, and ask me what to do with it.
+Wait for my answer.</p>
+<p>Then fix the code so that every transition has one method:</p>
 <ul>
-<li>Method on the entity class named after the domain verb
-(<code>cancel()</code>, <code>lateCancel()</code>,
-<code>promote()</code>), NOT <code>update(...)</code>. Encode the guard
-inline, with a comment naming the business rule it enforces
-(<code>BR-n</code>, from <code>docs/00b-business-rules.md</code>); if
-the guard fails, throw or return false with a Hebrew message.</li>
-<li>Matching stored procedure
-(<code>sp_&lt;entity&gt;_&lt;verb&gt;</code>) that updates the state
-column and applies any side effects in other tables, all inside
-<code>BEGIN TRAN ... COMMIT TRAN</code> with <code>ROLLBACK</code> on
-error.</li>
-<li>In-memory list updates that mirror the DB changes.</li>
+<li>The method is named after the domain verb (<code>cancel()</code>,
+<code>lateCancel()</code>, <code>promoteFromWaitlist()</code>), NOT
+<code>update(...)</code>.</li>
+<li>It first checks that the object is in the transition’s source state
+and that the guard holds, with the <code>BR-n</code> in a comment. If
+not, it changes nothing and returns a Hebrew message.</li>
+<li>It then changes the status and performs the transition’s action and
+the exit and entry actions of the states.</li>
+<li>Everything is written in C#. Save through the existing CRUD stored
+procedures, and when more than one row changes use
+<code>execute_transaction</code> in <code>SQL_CON</code>, so that
+everything is saved or nothing is. Do not add stored procedures with
+logic. Update the <code>Program</code> lists only after the save
+succeeded.</li>
 </ul>
-<p>Append SPs to <code>scripts/stored_procedures.sql</code> and run them
-via the mssql MCP. Then add the methods to the entity class.</p>
-<p>Do not change any existing CRUD methods.</p>
+<p>Update <code>docs/design/logic-map.md</code>, build, and fix any
+errors.</p>
 </blockquote>
-<h2 id="כפתורי-פעולה">7.5: כפתורי פעולה</h2>
+<h2 id="כפתור-לכל-מעבר">7.5: כפתור לכל מעבר</h2>
 <blockquote class="prompt">
-<p>On <code>&lt;EntityName&gt;Panel.cs</code>, replace the generic
-Update button with verb buttons matching the user-triggered state
-transitions for this entity: one button per transition, Hebrew label
-describing the verb. Each button calls the corresponding transition
-method, handles guard failures with a Hebrew MessageBox, and refreshes
-the list view on success.</p>
+<p>On <code>&lt;EntityName&gt;Panel.cs</code>, make the action buttons
+match <code>docs/design/state-diagram-&lt;EntityName&gt;.md</code>: one
+button per transition that a user triggers, with a Hebrew verb, and no
+control that edits the status directly. Enable a button only when the
+selected row is in the transition’s source state. Each button calls the
+transition method, shows the Hebrew message if the transition was
+refused, and refreshes the list on success. Remove buttons that no
+longer match a transition.</p>
 </blockquote>
 <hr />
 <h1 id="שלבים-8-10-שיעורי-בית">שלבים 8-10: שיעורי בית</h1>
