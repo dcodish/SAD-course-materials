@@ -316,15 +316,17 @@ Procedures</a></li>
 <li><a href="#יצירת-כל-מחלקות-הישויות" id="toc-יצירת-כל-מחלקות-הישויות">5.3: יצירת כל מחלקות הישויות</a></li>
 <li><a href="#כל-הלוגיקה-העסקית-בתוך-המחלקות" id="toc-כל-הלוגיקה-העסקית-בתוך-המחלקות">5.4: כל הלוגיקה העסקית, בתוך
 המחלקות</a></li>
-<li><a href="#עיצוב-ויצירת-מסך-הכניסה" id="toc-עיצוב-ויצירת-מסך-הכניסה">5.5: עיצוב ויצירת מסך הכניסה</a></li>
+<li><a href="#א-בוחרים-עיצוב" id="toc-א-בוחרים-עיצוב">5.5 א׳: בוחרים
+עיצוב</a></li>
+<li><a href="#ב-מסך-הכניסה-ומסכי-הבית" id="toc-ב-מסך-הכניסה-ומסכי-הבית">5.5 ב׳: מסך הכניסה ומסכי הבית</a></li>
 </ul></li>
 <li><a href="#שלב-6-יצירת-כל-מסכי-ה-crud-בבת-אחת" id="toc-שלב-6-יצירת-כל-מסכי-ה-crud-בבת-אחת">שלב 6: יצירת כל מסכי ה-CRUD
 בבת אחת</a>
 <ul>
 <li><a href="#יצירת-כל-המסכים" id="toc-יצירת-כל-המסכים">6.1: יצירת כל
 המסכים</a></li>
-<li><a href="#הרצה-ב-visual-studio" id="toc-הרצה-ב-visual-studio">6.2:
-הרצה ב-Visual Studio</a></li>
+<li><a href="#ההרצה-הראשונה-דרך-claude" id="toc-ההרצה-הראשונה-דרך-claude">6.2: ההרצה הראשונה, דרך
+Claude</a></li>
 <li><a href="#בדיקה-1" id="toc-בדיקה-1">6.3: בדיקה</a></li>
 </ul></li>
 <li><a href="#שלב-7-מכונות-מצבים-שיעורי-בית-לא-נלמד-בשיעור" id="toc-שלב-7-מכונות-מצבים-שיעורי-בית-לא-נלמד-בשיעור">שלב 7: מכונות
@@ -1690,7 +1692,34 @@ method, with the reason.</p>
 <code>&lt;Class&gt;.&lt;method&gt;</code> does [what it does]. Fix the
 method and check that no other method repeats the mistake.</p>
 </blockquote>
-<h2 id="עיצוב-ויצירת-מסך-הכניסה">5.5: עיצוב ויצירת מסך הכניסה</h2>
+<h2 id="א-בוחרים-עיצוב">5.5 א׳: בוחרים עיצוב</h2>
+<p>לפני שנבנה מסך אחד. גם מי שכבר בנה מסכים מריץ את זה (אחרי commit),
+וממשיך ישר ל-6.2.</p>
+<blockquote class="prompt">
+<p>Prepare a design picker for our project, so that we can choose how
+our system will look before any screen is built.</p>
+<ol type="1">
+<li>Update the sample project: <code>git -C cloned pull</code>. Then
+read <code>cloned/design/DESIGN_DATA.md</code>.</li>
+<li>Copy <code>cloned/design/design-picker.html</code> to
+<code>docs/design/design-picker.html</code>, unchanged.</li>
+<li>Read <code>CLAUDE.md</code>,
+<code>docs/org-analysis/01-organization.md</code>,
+<code>docs/org-analysis/03-problems.md</code>, the actors in
+<code>docs/00e-use-cases.md</code> and
+<code>docs/00a-data-dictionary.md</code>. Understand who uses the
+system, in what situation, and what the organization is like. Then write
+<code>docs/design/design-data.js</code> as described in
+<code>DESIGN_DATA.md</code>: our real entities, fields and menu items,
+two color palettes that come from our domain, and four different
+designs, each with a reason that fits only our project.</li>
+<li>Open the page in the browser for us and stop. Do not write any C#
+yet: we will choose, and paste our choice here.</li>
+</ol>
+</blockquote>
+<p>בדף שנפתח בוחרים עיצוב, מחליפים מה שרוצים, לוחצים <strong>העתקה
+ל-Claude</strong> ומדביקים באותה שיחה.</p>
+<h2 id="ב-מסך-הכניסה-ומסכי-הבית">5.5 ב׳: מסך הכניסה ומסכי הבית</h2>
 <blockquote class="prompt">
 <p>Read <code>docs/design/class-diagram.md</code>,
 <code>docs/00e-use-cases.md</code>, and the UC and actor information in
@@ -1701,32 +1730,52 @@ the <strong>class diagram</strong>: find every entity that has
 credential-like fields (email + password); each one is a login source.
 Map each credential-holding entity to its corresponding role home.</p>
 <p>Decide whether the entry flow should be: (a) Login → per-role home
-panels: when multiple human actors with distinct screens. (b) Flat menu
-on <code>mainForm</code>: only when single actor or no credentials
+panels: when multiple human actors with distinct screens. (b) No login,
+straight to one home panel: only when single actor or no credentials
 anywhere.</p>
 <p>Tell me which design you’ve chosen, name every credential-holding
 entity and the home panel each routes to, and ask for my confirmation
 before generating any files.</p>
-<p>Once I confirm, generate the entry-flow files in one batch:</p>
+<p>Once I confirm, generate the entry-flow files in one batch (so they
+compile together). Work exactly like the sample’s <code>mainForm</code>,
+<code>LoginPanel</code>, <code>CRUDPanel</code> and
+<code>Program.Main</code>: screens are laid out with layout panels,
+roles are marked with <code>Tag</code>, and all colors, fonts and RTL
+come from <code>Theme</code>.</p>
 <ul>
-<li><code>mainForm.cs</code> (+ Designer + resx): matches the sample’s
-pattern, hosts <code>showPanel(UserControl)</code>. Entry point loads
-<code>LoginPanel</code> first.</li>
-<li>If (a):
+<li><code>mainForm.cs</code> (+ Designer):
+<code>showPanel(UserControl)</code>, which calls
+<code>Theme.Apply</code>, and <code>showMenu</code>,
+<code>hideMenu</code> and <code>showHome</code>. <strong>Its entry point
+loads <code>LoginPanel</code> first</strong>, not a home panel
+directly.</li>
+<li><code>Program.Main</code>: <code>Theme.InitHebrew()</code>, the
+error handling with <code>error.log</code>, and the
+<code>--screens</code> mode.</li>
+<li>If you chose (a):
 <ul>
-<li><code>LoginPanel.cs</code> (+ Designer + resx): email + password,
-Hebrew labels, multi-table credential check (iterate every
-credential-holding entity’s <code>Program.Xs</code> list), route to the
-matching role home on success, Hebrew error on failure.</li>
-<li>Optional dev shortcut button (“כניסת מפתח”) to bypass auth and open
-a debug panel.</li>
-<li>One <code>&lt;Role&gt;HomePanel.cs</code> (+ Designer + resx) per
-role. Placeholder buttons for that role’s UCs (read from
-<code>docs/00e-use-cases.md</code>), wired to
-<code>MessageBox.Show(&quot;TODO&quot;)</code>.</li>
+<li><code>LoginPanel.cs</code> (+ Designer): email + password fields,
+login button, the brand area with the system name. On click, go through
+every credential-holding entity’s in-memory list
+(<code>Program.Employees</code>, <code>Program.UserProfiles</code>,
+etc.) in priority order, match email + password, and open the role’s
+home on the first match. Show a Hebrew message with
+<code>Theme.Error</code> if there is no match. Per
+<code>PATTERNS.md</code>, login is a technical artifact, not a UC.</li>
+<li><strong>Optional dev shortcut</strong>: a small secondary button
+labelled “כניסת מפתח” that skips authentication and opens a panel
+listing every panel in the app. Useful for development; remove it before
+submission.</li>
+<li>One <code>&lt;Role&gt;HomePanel.cs</code> (+ Designer) per role,
+built like the sample’s <code>CRUDPanel</code>: one list of
+<code>MenuEntry</code> with that role’s UCs (read them from
+<code>docs/00e-use-cases.md</code>), which creates both the tiles and
+the menu. A screen that does not exist yet is
+<code>new MenuEntry(&quot;...&quot;, null)</code>.</li>
 </ul></li>
-<li>If (b): <code>mainForm</code> opens directly to a flat menu of
-placeholder UC buttons.</li>
+<li>If you chose (b): one <code>HomePanel</code> with a
+<code>MenuEntry</code> for every UC. <code>mainForm</code> opens it
+directly.</li>
 </ul>
 <p>Add an “Entry Flow” section to <code>CLAUDE.md</code> documenting the
 design.</p>
@@ -1742,13 +1791,19 @@ design.</p>
 <blockquote class="prompt">
 <p>For every entity in <code>CLAUDE.md</code> that has a CRUD use case
 in our scope, generate its panel <code>&lt;EntityName&gt;Panel.cs</code>
-(UserControl + Designer + resx): a list view of all rows, fields to
-view/edit one row, Save / Update / Delete / Back buttons, Hebrew UI
-text. For each:</p>
+(UserControl + Designer + resx): a list view of all rows, fields to add
+or edit one row, Save / Delete / New / Back buttons, Hebrew UI text. For
+each:</p>
 <ul>
-<li>Follow the CRUD panels in <code>cloned/example_project/</code>
-exactly: event-handler shape, Designer.cs structure, RTL settings,
-return-to-home mechanism.</li>
+<li>Follow <code>cloned/example_project/WorkerPanel</code> exactly: its
+event handlers, its Designer.cs structure (a list in a card, a details
+card beside it, layout panels and no fixed positions), roles marked with
+<code>Tag</code>, and <code>mainForm.showHome()</code> for Back.</li>
+<li>The panel never sets colors, fonts or <code>RightToLeft</code>:
+<code>Theme</code> does. Labels and column headers are in Hebrew. A text
+box for phone, email or a link gets <code>Tag = &quot;ltr&quot;</code>. Messages
+only with <code>Theme.Info</code> and <code>Theme.Error</code>, and
+every delete asks <code>Theme.Confirm</code> first.</li>
 <li>Before saving, call the entity’s <code>validateXyz(...)</code>
 method and show the Hebrew message it returns. Do not write rules or
 calculations in the panel: they are already in the entity classes
@@ -1767,25 +1822,69 @@ static list to <code>Program.cs</code> in the load order documented in
 <code>CLAUDE.md</code>.</li>
 <li>Wire each panel under the role home panel whose actor owns that UC
 (read <code>docs/00e-use-cases.md</code> and the “Entry Flow” section in
-<code>CLAUDE.md</code>), replacing that home’s TODO placeholder button
-with <code>mainForm.showPanel(new &lt;EntityName&gt;Panel())</code>. The
-Back button returns to that role’s home.</li>
+<code>CLAUDE.md</code>), replacing the <code>null</code> in that home’s
+<code>MenuEntry</code> with
+<code>() =&gt; new &lt;EntityName&gt;Panel()</code>. The Back button
+returns to that role’s home.</li>
 </ul>
 <p>Report at the end which panels (and any entity classes) you
 generated, which role home each panel was wired under, and which methods
 in <code>docs/design/logic-map.md</code> no screen calls yet (reports
 and multi-entity use cases get their screens later).</p>
 </blockquote>
-<h2 id="הרצה-ב-visual-studio">6.2: הרצה ב-Visual Studio</h2>
-<p>פתחו את קובץ ה-<code>.sln</code> ב-Visual Studio ולחצו F5. עברו את
-המסלול: התחברות ← מסך בית לפי תפקיד ← מסך CRUD ← בצעו פעולות CRUD.
-ואז:</p>
+<h2 id="ההרצה-הראשונה-דרך-claude">6.2: ההרצה הראשונה, דרך Claude</h2>
+<blockquote class="prompt">
+<p>Get our system to its first run. Work through these steps in
+order.</p>
+<ol type="1">
+<li><strong>Build.</strong> If our app is running, ask me to close it,
+because a running app locks its file. Build the solution, fix every
+error at its cause, and build again until there are 0 errors. Do not
+delete code, comment it out or bypass a check just to make it
+compile.</li>
+<li><strong>Database.</strong> Check that the app can connect with the
+connection string it uses, and that every stored procedure the code
+calls exists in the database with the same parameters. If the problem is
+a password, the Azure firewall or the network, stop and tell me exactly
+what to do.</li>
+<li><strong>Hebrew.</strong> Check the code against “RTL Layout for
+Hebrew UI” in <code>CLAUDE.md</code> (if that section is missing or
+older, use the one in <code>cloned/PATTERNS.md</code>), and fix what
+does not match: RTL comes from <code>Theme</code>, messages go only
+through <code>Theme</code>, values stored in English (status codes,
+true/false) are shown with Hebrew labels, every column that can hold
+Hebrew is <code>NVARCHAR</code>, and Hebrew values in SQL are written as
+<code>N&#39;...&#39;</code>.</li>
+<li><strong>Look at the screens.</strong> Run
+<code>dotnet run --project &lt;our project folder&gt; -- --screens docs/design/screens</code>.
+Read <code>report.txt</code> there and look at every image. Fix errors,
+text that is cut off or overlapping, Hebrew that is not aligned to the
+right, labels or column headers in English, and lists that are empty
+although the table has rows. Repeat until all the screens are clean, up
+to three rounds, and tell me what is left.</li>
+<li><strong>Run.</strong> Only when all of this passes, start the app in
+the background so that its window opens for me.</li>
+</ol>
+<p>At the end tell me in Hebrew, briefly: what was wrong, what you
+changed, and a user name and password from our seed data for every
+role.</p>
+</blockquote>
+<p>עברו את המסלול בעצמכם: התחברות ← מסך בית לפי תפקיד ← מסך CRUD ←
+פעולות CRUD, כולל הקלדה בעברית. ואז:</p>
 <blockquote class="prompt">
 <p>Use the mssql MCP to run
 <code>SELECT * FROM &lt;entity_table&gt;</code>. Show me what’s in the
 DB right now.</p>
 </blockquote>
-<p>עצרו את ההרצה (Shift+F5) לפני שמבקשים מ-Claude לבנות שוב.</p>
+<p>סגרו את האפליקציה לפני שמבקשים מ-Claude לבנות שוב. קרסה בזמן
+השימוש?</p>
+<blockquote class="prompt">
+<p>The app crashed. Read the last entry in <code>error.log</code> in the
+build output folder, explain in Hebrew what happened, and fix the
+cause.</p>
+</blockquote>
+<p>אפשר להריץ גם מ-Visual Studio: פותחים את קובץ ה-<code>.sln</code>
+ולוחצים F5.</p>
 <h2 id="בדיקה-1">6.3: בדיקה</h2>
 <p>עברו על כל המסכים. בעיה שחוזרת בכולם? Prompt אחד שמתקן את כולם.</p>
 <hr />

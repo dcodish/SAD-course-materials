@@ -471,8 +471,8 @@ VSCode ו-Claude Code) מתבצעות בתוכה. ההקמה, והמקשים ה�
 </tbody>
 </table>
 <p><strong>בקצרה: התחילו ב-Sonnet, רדו ל-Haiku בשלבים המכניים, אל תשתמשו
-ב-Opus.</strong> השלבים שדורשים שיקול דעת אמיתי (2, 3, ומסך הכניסה
-ב-5.5): השאירו ב-Sonnet.</p>
+ב-Opus.</strong> השלבים שדורשים שיקול דעת אמיתי (2, 3, ומסך הכניסה ב-5.5
+ב׳): השאירו ב-Sonnet.</p>
 <h4 id="מה-שורף-מכסה-יותר-מהמודל-שיחה-ארוכה">מה שורף מכסה יותר מהמודל:
 שיחה ארוכה</h4>
 <p>בכל הודעה ש-Claude שולח, <strong>הוא שולח את כל השיחה מחדש</strong>.
@@ -2061,13 +2061,58 @@ method, with the reason.</p>
 <code>&lt;Class&gt;.&lt;method&gt;</code> does [what it does]. Fix the
 method and check that no other method repeats the mistake.</p>
 </blockquote>
-<h3 id="שלב-5.5-עיצוב-ויצירת-מסך-הכניסה">שלב 5.5: עיצוב ויצירת מסך
-הכניסה</h3>
-<p>פרויקט הדוגמה לא מגיע עם חוויית כניסה מלוטשת: הוא מתחיל
-ב-<code>mainForm</code> עם רשימת כפתורים שטוחה, בלי התחברות ובלי הפרדת
-תפקידים. לרוב פרויקטי הסטודנטים זה לא מספיק: יש לכם כמה שחקנים אנושיים
-(לקוח, מנהל וכו׳), לכל אחד ה-UC שלו והמסכים שלו, וחוויית הפעלה ראשונה
-אמיתית צריכה לשקף את זה.</p>
+<h3 id="שלב-5.5-א-בוחרים-עיצוב">שלב 5.5 א׳: בוחרים עיצוב</h3>
+<p><strong>מה השלב הזה עושה:</strong> לפני שנבנה מסך אחד, בוחרים איך
+המערכת תיראה. Claude מכין דף עם ארבעה עיצובים שנבנו לפי הפרויקט שלכם: מי
+המשתמשים, מה הם עושים ומה האופי של הארגון. בדף מחליפים צבעים, תפריט,
+כפתורים, טבלאות וגופן, ורואים מיד איך ייראו מסך הכניסה, מסך הבית ומסך
+ניהול עם הישויות שלכם.</p>
+<p><strong>למה עכשיו:</strong> כל מסך שנוצר אחרי הבחירה נולד מעוצב
+ובעברית מימין לשמאל. מי שמעצב בסוף מתקן כל מסך מחדש.</p>
+<blockquote class="prompt">
+<p>Prepare a design picker for our project, so that we can choose how
+our system will look before any screen is built.</p>
+<ol type="1">
+<li>Update the sample project: <code>git -C cloned pull</code>. Then
+read <code>cloned/design/DESIGN_DATA.md</code>.</li>
+<li>Copy <code>cloned/design/design-picker.html</code> to
+<code>docs/design/design-picker.html</code>, unchanged.</li>
+<li>Read <code>CLAUDE.md</code>,
+<code>docs/org-analysis/01-organization.md</code>,
+<code>docs/org-analysis/03-problems.md</code>, the actors in
+<code>docs/00e-use-cases.md</code> and
+<code>docs/00a-data-dictionary.md</code>. Understand who uses the
+system, in what situation, and what the organization is like. Then write
+<code>docs/design/design-data.js</code> as described in
+<code>DESIGN_DATA.md</code>: our real entities, fields and menu items,
+two color palettes that come from our domain, and four different
+designs, each with a reason that fits only our project.</li>
+<li>Open the page in the browser for us and stop. Do not write any C#
+yet: we will choose, and paste our choice here.</li>
+</ol>
+</blockquote>
+<p><strong>בדף שנפתח:</strong></p>
+<ol type="1">
+<li>עברו על ארבעת העיצובים ובחרו את הקרוב ביותר. כל אחד מסביר למה הוא
+מתאים לכם.</li>
+<li>החליפו מה שתרצו. לחצו על שלוש הלשוניות וודאו שכל המסכים נראים לכם
+טוב.</li>
+<li>לחצו <strong>העתקה ל-Claude</strong>, חזרו ל-VS Code והדביקו באותה
+שיחה.</li>
+</ol>
+<p>Claude שומר את הבחירה בקובץ אחד, <code>Theme.cs</code>. משם כל המסכים
+מקבלים צבעים, גופן, כיווניות, תאריכים בפורמט ישראלי והודעות בעברית.
+<strong>רוצים להחליף עיצוב בהמשך?</strong> פתחו שוב את
+<code>docs/design/design-picker.html</code>, בחרו והדביקו. המסכים עצמם
+לא משתנים.</p>
+<p><strong>כבר יש לכם מסכים מהשיעור הקודם?</strong> עשו commit, והריצו
+את אותו Prompt. ה-Prompt שהדף מעתיק מחבר גם מסכים קיימים לעיצוב, בלי
+לגעת בלוגיקה. אחר כך עברו ישר ל-6.2.</p>
+<h3 id="שלב-5.5-ב-מסך-הכניסה-ומסכי-הבית">שלב 5.5 ב׳: מסך הכניסה ומסכי
+הבית</h3>
+<p>התחברות היא המסך הראשון שכל משתמש רואה. לרוב הפרויקטים יש כמה שחקנים
+אנושיים (לקוח, מנהל וכו׳), לכל אחד ה-UC שלו והמסכים שלו, והכניסה צריכה
+לשקף את זה.</p>
 <p>בשלב הזה Claude בוחן את השחקנים בפרויקט שלכם ומעצב מסך כניסה שמתאים
 <em>לתחום שלכם</em>, עוד לפני שקיים מסך CRUD ראשון. מסכי ה-CRUD של שלב 6
 יתחברו אז למקום הנכון תחת התפקיד הנכון.</p>
@@ -2093,44 +2138,53 @@ corresponding role home.</li>
 <p>Decide whether the entry flow should be: (a) <strong>Login → per-role
 home panels</strong>: when there are multiple human actors with distinct
 screens (e.g., Customer vs Manager). Each role gets its own home panel
-that hosts only the UCs that actor performs. (b) <strong>Flat menu on
-<code>mainForm</code></strong>: only when there’s a single human actor,
-no credentials on any entity, or no meaningful role distinction.</p>
+that hosts only the UCs that actor performs. (b) <strong>No login,
+straight to one home panel</strong>: only when there’s a single human
+actor, no credentials on any entity, or no meaningful role
+distinction.</p>
 <p>Tell me which design you’ve chosen, name every credential-holding
 entity and the home panel each one routes to, and ask for my
 confirmation before generating any files.</p>
 <p>Once I confirm, generate the entry-flow files in one batch (so they
-compile together):</p>
+compile together). Work exactly like the sample’s <code>mainForm</code>,
+<code>LoginPanel</code>, <code>CRUDPanel</code> and
+<code>Program.Main</code>: screens are laid out with layout panels,
+roles are marked with <code>Tag</code>, and all colors, fonts and RTL
+come from <code>Theme</code>.</p>
 <ul>
-<li><code>mainForm.cs</code> (+ Designer + resx): match the sample’s
-<code>cloned/example_project/mainForm.cs</code> pattern: hosts a single
-content area and a <code>showPanel(UserControl)</code> method.
-<strong><code>mainForm</code>’s entry point loads
-<code>LoginPanel</code> first</strong>, not a home panel directly.</li>
+<li><code>mainForm.cs</code> (+ Designer):
+<code>showPanel(UserControl)</code>, which calls
+<code>Theme.Apply</code>, and <code>showMenu</code>,
+<code>hideMenu</code> and <code>showHome</code>. <strong>Its entry point
+loads <code>LoginPanel</code> first</strong>, not a home panel
+directly.</li>
+<li><code>Program.Main</code>: <code>Theme.InitHebrew()</code>, the
+error handling with <code>error.log</code>, and the
+<code>--screens</code> mode.</li>
 <li>If you chose (a):
 <ul>
-<li><code>LoginPanel.cs</code> (+ Designer + resx): email + password
-fields, login button, Hebrew error message for missing/wrong
-credentials. On click, iterate through every credential-holding entity’s
-in-memory list (<code>Program.Employees</code>,
-<code>Program.UserProfiles</code>, etc.) in priority order, match
-email+password, and
-<code>mainForm.showPanel(new &lt;Role&gt;Home())</code> on the first
-match. Show a Hebrew “wrong credentials” message if no match. Per
-<code>PATTERNS.md</code>, login is a technical artifact, not a UC;
-that’s fine here.</li>
+<li><code>LoginPanel.cs</code> (+ Designer): email + password fields,
+login button, the brand area with the system name. On click, go through
+every credential-holding entity’s in-memory list
+(<code>Program.Employees</code>, <code>Program.UserProfiles</code>,
+etc.) in priority order, match email + password, and open the role’s
+home on the first match. Show a Hebrew message with
+<code>Theme.Error</code> if there is no match. Per
+<code>PATTERNS.md</code>, login is a technical artifact, not a UC.</li>
 <li><strong>Optional dev shortcut</strong>: a small secondary button
-labelled “כניסת מפתח” (dev login) or similar that bypasses
-authentication and opens a debug panel listing every panel in the app.
-Useful for development; remove or hide before submission.</li>
-<li>One <code>&lt;Role&gt;HomePanel.cs</code> (+ Designer + resx) per
-role identified. Each home panel has placeholder buttons for that role’s
-UCs (read them from the UC diagram). Buttons can be wired to
-<code>MessageBox.Show(&quot;TODO&quot;)</code> for now; they’ll get real handlers
-as later CRUD panels are added.</li>
+labelled “כניסת מפתח” that skips authentication and opens a panel
+listing every panel in the app. Useful for development; remove it before
+submission.</li>
+<li>One <code>&lt;Role&gt;HomePanel.cs</code> (+ Designer) per role,
+built like the sample’s <code>CRUDPanel</code>: one list of
+<code>MenuEntry</code> with that role’s UCs (read them from
+<code>docs/00e-use-cases.md</code>), which creates both the tiles and
+the menu. A screen that does not exist yet is
+<code>new MenuEntry(&quot;...&quot;, null)</code>.</li>
 </ul></li>
-<li>If you chose (b): <code>mainForm</code> opens directly to a flat
-menu with placeholder buttons for each UC.</li>
+<li>If you chose (b): one <code>HomePanel</code> with a
+<code>MenuEntry</code> for every UC. <code>mainForm</code> opens it
+directly.</li>
 </ul>
 <p>Add a short “Entry Flow” section to <code>CLAUDE.md</code>
 documenting the design you chose, including the list of
@@ -2144,12 +2198,12 @@ credential-holding entities and which home each routes to.</p>
 דיאגרמת ה-UC שלכם.</li>
 <li>ההתחברות (אם קיימת) מאמתת מול הישות הנכונה (<code>UserProfile</code>
 ללקוחות, <code>Employee</code> לעובדים, או מה שהעיצוב שלכם מגדיר).</li>
-<li>התוויות בעברית נקראות כראוי.</li>
+<li>המסך נראה כמו העיצוב שבחרתם, והעברית מיושרת לימין.</li>
 <li>הסעיף “Entry Flow” נוסף ל-<code>CLAUDE.md</code>.</li>
 </ul>
-<p>בנו (Ctrl+Shift+B). אמור לעבור בהצלחה. אתם אפילו יכולים ללחוץ F5 כאן
-כדי לראות את מסך ההתחברות ואת תפריט הבית. הכפתורים עדיין מציגים TODO,
-אבל חוויית הכניסה אמיתית.</p>
+<p>רוצים כבר לראות את מסך הכניסה ואת מסך הבית? הדביקו כאן את ה-Prompt של
+שלב 6.2. הפריטים בתפריט עדיין מציגים ״עוד לא נבנה״, אבל הכניסה והעיצוב
+אמיתיים.</p>
 <h3 id="מה-בכוונה-לא-נכלל-בשלב-5">מה בכוונה לא נכלל בשלב 5</h3>
 <ul>
 <li><strong>לוגיקת הרשאות מלאה</strong>: מסך ההתחברות שנוצר בשלב 5.5
@@ -2189,7 +2243,7 @@ first, help me resolve any conflict, and push again.</p>
 ב-Prompt אחד, לפי תבנית המסכים של פרויקט הדוגמה. זה השלב שבו רואים
 בבירור מה סוכן AI נותן: 8–10 מסכים במכה אחת.</p>
 <p><strong>בסיום השלב יהיה לכם:</strong> אפליקציה עם מסך CRUD לכל ישות,
-מחוברים למסכי הבית הנכונים, שרצה מ-Visual Studio.</p>
+מחוברים למסכי הבית הנכונים, בעיצוב שבחרתם, שרצה בלי שגיאות.</p>
 <p><strong>זמן צפוי:</strong> 20–40 דקות, תלוי במספר הישויות.</p>
 <p>שלב 5 יצר את כל מחלקות הישויות ואת מסך הכניסה עם מסך בית לכל תפקיד.
 עכשיו יוצרים את המסכים של כל הישויות: כל ישות בסיס, כל מחלקת קישור, וכל
@@ -2200,13 +2254,19 @@ first, help me resolve any conflict, and push again.</p>
 <blockquote class="prompt">
 <p>For every entity in <code>CLAUDE.md</code> that has a CRUD use case
 in our scope, generate its panel <code>&lt;EntityName&gt;Panel.cs</code>
-(UserControl + Designer + resx): a list view of all rows, fields to
-view/edit one row, Save / Update / Delete / Back buttons, Hebrew UI
-text. For each:</p>
+(UserControl + Designer + resx): a list view of all rows, fields to add
+or edit one row, Save / Delete / New / Back buttons, Hebrew UI text. For
+each:</p>
 <ul>
-<li>Follow the CRUD panels in <code>cloned/example_project/</code>
-exactly: event-handler shape, Designer.cs structure, RTL settings,
-return-to-home mechanism.</li>
+<li>Follow <code>cloned/example_project/WorkerPanel</code> exactly: its
+event handlers, its Designer.cs structure (a list in a card, a details
+card beside it, layout panels and no fixed positions), roles marked with
+<code>Tag</code>, and <code>mainForm.showHome()</code> for Back.</li>
+<li>The panel never sets colors, fonts or <code>RightToLeft</code>:
+<code>Theme</code> does. Labels and column headers are in Hebrew. A text
+box for phone, email or a link gets <code>Tag = &quot;ltr&quot;</code>. Messages
+only with <code>Theme.Info</code> and <code>Theme.Error</code>, and
+every delete asks <code>Theme.Confirm</code> first.</li>
 <li>Before saving, call the entity’s <code>validateXyz(...)</code>
 method and show the Hebrew message it returns. Do not write rules or
 calculations in the panel: they are already in the entity classes
@@ -2225,9 +2285,10 @@ static list to <code>Program.cs</code> in the load order documented in
 <code>CLAUDE.md</code>.</li>
 <li>Wire each panel under the role home panel whose actor owns that UC
 (read <code>docs/00e-use-cases.md</code> and the “Entry Flow” section in
-<code>CLAUDE.md</code>), replacing that home’s TODO placeholder button
-with <code>mainForm.showPanel(new &lt;EntityName&gt;Panel())</code>. The
-Back button returns to that role’s home.</li>
+<code>CLAUDE.md</code>), replacing the <code>null</code> in that home’s
+<code>MenuEntry</code> with
+<code>() =&gt; new &lt;EntityName&gt;Panel()</code>. The Back button
+returns to that role’s home.</li>
 </ul>
 <p>Report at the end which panels (and any entity classes) you
 generated, which role home each panel was wired under, and which methods
@@ -2236,16 +2297,56 @@ and multi-entity use cases get their screens later).</p>
 </blockquote>
 <p>אם Claude הבין את התבנית לא נכון, השגיאה מתפשטת לכל המסכים. לכן ההרצה
 והבדיקה שאחרי חשובות.</p>
-<h3 id="שלב-6.2-הריצו-ב-visual-studio">שלב 6.2: הריצו ב-Visual
-Studio</h3>
-<p>הבנייה נשארת אצל Claude, אבל את האפליקציה מריצים מ-Visual Studio:
-<code>File → Open → Project/Solution</code>, ובוחרים את קובץ
-ה-<code>.sln</code> שבשורש הפרויקט. לחצו F5 ועברו את המסלול:</p>
+<h3 id="שלב-6.2-ההרצה-הראשונה-דרך-claude">שלב 6.2: ההרצה הראשונה, דרך
+Claude</h3>
+<p>בהרצה הראשונה צצות לפעמים שגיאות: קומפילציה, חיבור לבסיס הנתונים,
+פרמטר שלא תואם. במקום להעתיק שגיאות מ-Visual Studio, תנו ל-Claude לבנות,
+לתקן ולבדוק בעצמו, ולהריץ רק כשהכול תקין. הישארו ב-VS Code והדביקו:</p>
+<blockquote class="prompt">
+<p>Get our system to its first run. Work through these steps in
+order.</p>
 <ol type="1">
-<li>מסך ההתחברות מופיע. התחברו כמשתמש בדיקה של אחד התפקידים.</li>
+<li><strong>Build.</strong> If our app is running, ask me to close it,
+because a running app locks its file. Build the solution, fix every
+error at its cause, and build again until there are 0 errors. Do not
+delete code, comment it out or bypass a check just to make it
+compile.</li>
+<li><strong>Database.</strong> Check that the app can connect with the
+connection string it uses, and that every stored procedure the code
+calls exists in the database with the same parameters. If the problem is
+a password, the Azure firewall or the network, stop and tell me exactly
+what to do.</li>
+<li><strong>Hebrew.</strong> Check the code against “RTL Layout for
+Hebrew UI” in <code>CLAUDE.md</code> (if that section is missing or
+older, use the one in <code>cloned/PATTERNS.md</code>), and fix what
+does not match: RTL comes from <code>Theme</code>, messages go only
+through <code>Theme</code>, values stored in English (status codes,
+true/false) are shown with Hebrew labels, every column that can hold
+Hebrew is <code>NVARCHAR</code>, and Hebrew values in SQL are written as
+<code>N&#39;...&#39;</code>.</li>
+<li><strong>Look at the screens.</strong> Run
+<code>dotnet run --project &lt;our project folder&gt; -- --screens docs/design/screens</code>.
+Read <code>report.txt</code> there and look at every image. Fix errors,
+text that is cut off or overlapping, Hebrew that is not aligned to the
+right, labels or column headers in English, and lists that are empty
+although the table has rows. Repeat until all the screens are clean, up
+to three rounds, and tell me what is left.</li>
+<li><strong>Run.</strong> Only when all of this passes, start the app in
+the background so that its window opens for me.</li>
+</ol>
+<p>At the end tell me in Hebrew, briefly: what was wrong, what you
+changed, and a user name and password from our seed data for every
+role.</p>
+</blockquote>
+<p>כשהחלון נפתח, עברו את המסלול בעצמכם. Claude בודק שהמסכים נפתחים, ורק
+אתם יכולים לבדוק שהם עושים את מה שהם צריכים:</p>
+<ol type="1">
+<li>מסך ההתחברות מופיע, בעיצוב שבחרתם. התחברו כמשתמש בדיקה של אחד
+התפקידים.</li>
 <li>מסך הבית הנכון נפתח עבור אותו תפקיד.</li>
-<li>לחצו על כפתור של מסך CRUD. המסך נפתח.</li>
-<li>בצעו create / read / update / delete דרך הממשק.</li>
+<li>לחצו על אריח או על פריט בתפריט. המסך נפתח.</li>
+<li>בצעו create / read / update / delete דרך הממשק. הקלידו גם עברית, וגם
+עברית עם אנגלית ומספרים באותו שדה.</li>
 <li>כפתור החזרה מחזיר למסך הבית של התפקיד (לא להתחברות).</li>
 </ol>
 <p>ודאו שהשורות באמת נוספו או נמחקו על ידי בקשה מ-Claude:</p>
@@ -2254,10 +2355,20 @@ Studio</h3>
 <code>SELECT * FROM &lt;entity_table&gt;</code>. Show me what’s in the
 DB right now.</p>
 </blockquote>
-<p><strong>עצרו את ההרצה (Shift+F5) לפני שמבקשים מ-Claude לבנות
-שוב.</strong> אחרת הבנייה נכשלת על קובץ נעול.</p>
-<p>אם משהו נכשל: ל-Claude יש את כל ההקשר (פרויקט הדוגמה, הקוד שלכם, בסיס
-הנתונים). תארו את התסמין ותנו לו לאבחן.</p>
+<p><strong>סגרו את האפליקציה לפני שמבקשים מ-Claude לבנות שוב.</strong>
+אחרת הבנייה נכשלת על קובץ נעול.</p>
+<p><strong>משהו קרס בזמן השימוש?</strong> הפרטים המלאים נשמרים בקובץ
+<code>error.log</code>, ליד קובץ ההרצה:</p>
+<blockquote class="prompt">
+<p>The app crashed. Read the last entry in <code>error.log</code> in the
+build output folder, explain in Hebrew what happened, and fix the
+cause.</p>
+</blockquote>
+<p><strong>ומה עם Visual Studio?</strong> אפשר להריץ גם משם:
+<code>File → Open → Project/Solution</code>, קובץ ה-<code>.sln</code>
+שבשורש הפרויקט, ו-F5 (עצירה: Shift+F5). הוא שימושי כשרוצים להזיז פקדים
+עם העכבר ב-Designer, או לעצור את הקוד בשורה מסוימת. להרצות הראשונות
+המסלול דרך Claude מהיר יותר.</p>
 <h3 id="שלב-6.3-בדיקה">שלב 6.3: בדיקה</h3>
 <p>עברו על כל מסך:</p>
 <ul>
@@ -2271,8 +2382,9 @@ DB right now.</p>
 ההודעה בעברית מופיעה, ובבסיס הנתונים לא השתנה כלום.</li>
 <li><strong>בנייה:</strong> קומפילציה נקייה, בלי אזהרות חדשות מעבר
 ל-CA1416 (שעדיין מושתקת).</li>
-<li><strong>סריקה ויזואלית:</strong> לכל מסך: F5 ← התחברו כשחקן הרלוונטי
-← היכנסו למסך ← ודאו שהתוויות בעברית נראות נכון (יישור לימין, בלי
+<li><strong>סריקה ויזואלית:</strong> פתחו את התמונות
+ב-<code>docs/design/screens</code>, ואז לכל מסך: התחברו כשחקן הרלוונטי ←
+היכנסו למסך ← ודאו שהתוויות בעברית נראות נכון (יישור לימין, בלי
 <code>?????</code>), שתצוגת הרשימה מציגה נתונים אמיתיים מנתוני הדמה,
 ושהכפתורים קיימים.</li>
 <li><strong>בדיקת חיווט מדגמית:</strong> צרו שורה, עדכנו שורה, מחקו
@@ -2632,11 +2744,12 @@ under the home panel of the actor who performs this use case.</p>
 Claude (שיעורי בית)</h2>
 <p><strong>לא נלמד בשיעור.</strong> מתועד כאן כדי שתוכלו לבצע אותו
 בעצמכם.</p>
-<p>המסכים שנוצרו בשלבים 5–9 פונקציונליים אבל פשוטים ויזואלית: פקדים
-אפורים, גופני ברירת מחדל, בלי משמעת ריווח ובלי מיתוג. Claude יכול לקרוא
-את המסכים הקיימים ולהציע עיצובים עשירים יותר: פריסות טובות יותר, מערכות
-צבע, גופנים, אייקונים, מצבי hover ומשוב, ועיצובים ברמת wireframe אמיתי
-שמעוגנים בתחום של הפרויקט שלכם.</p>
+<p>העיצוב שבחרתם ב-5.5 א׳ כבר חל על כל המסכים. השלב הזה הוא למי שרוצה
+לתת למסך מסוים יותר מהתבנית: לוח בקרה עם מספרים גדולים, תצוגת יומן,
+כרטיסים במקום טבלה.</p>
+<p><strong>רוצים רק צבעים, גופן או תפריט אחרים?</strong> לא צריך את השלב
+הזה: פתחו שוב את <code>docs/design/design-picker.html</code>, בחרו
+והדביקו.</p>
 <p>זה גם המסלול ל<strong>סגירת הפער בין ה-wireframes של ה-UC שציירתם
 בעיצוב לבין איך שהאפליקציה באמת נראית.</strong> אם wireframe הגדיר תצוגת
 לשוניות או רשת כרטיסים, כאן מפיחים בו חיים.</p>
@@ -2669,8 +2782,9 @@ this panel that:</p>
 <ul>
 <li>Keeps all the existing controls and event handlers wired exactly as
 they are (no behavior changes)</li>
-<li>Improves visual hierarchy, spacing, font choices, and color
-usage</li>
+<li>Improves visual hierarchy, spacing and layout. Colors and fonts
+still come only from <code>Theme</code>; if something is missing there,
+add it to <code>Theme</code>, not to the panel</li>
 <li>Stays RTL and Hebrew per <code>PATTERNS.md</code></li>
 <li>Targets the look-and-feel of [reference image or description]</li>
 </ul>
@@ -2686,19 +2800,19 @@ land.</p>
 <p>ברגע שמסך אחד נראה נכון, הפכו את שפת העיצוב למפורשת כדי ששאר המסכים
 יירשו אותה:</p>
 <blockquote class="prompt">
-<p>Document the design choices we made for
-<code>&lt;EntityName&gt;Panel.cs</code> (color palette with hex values,
-font choices, spacing rules, button styling) as a short “Visual Design”
-section in <code>CLAUDE.md</code>. Then apply the same rules to all the
-other panels in one pass.</p>
+<p>Document the layout choices we made for
+<code>&lt;EntityName&gt;Panel.cs</code> in the “Visual Design” section
+of <code>CLAUDE.md</code>, and move anything other screens can reuse
+into <code>Theme.cs</code>. Then apply the same rules to all the other
+panels in one pass.</p>
 </blockquote>
 <p>אחרי זה, מסכים עתידיים ש-Claude ייצר יאמצו את שפת העיצוב בלי שתצטרכו
 לבקש שוב.</p>
 <h3 id="ממה-להימנע">ממה להימנע</h3>
 <ul>
 <li>אל תשברו התנהגות בשם המראה. העיצוב מחדש נוגע
-ל-<code>Designer.cs</code> (פריסה ועיצוב), לא ל-<code>.cs</code> של המסך
-(לוגיקה).</li>
+ל-<code>Designer.cs</code> (פריסה) ול-<code>Theme.cs</code> (צבעים
+וגופנים), לא ל-<code>.cs</code> של המסך (לוגיקה).</li>
 <li>אל תחליפו תשתית ממשק באמצע הפרויקט (בלי קפיצות מ-WinForms ל-WPF כאן,
 כי זו כתיבה מחדש; ראו <code>ROADMAP.md</code>).</li>
 <li>אל תכניסו ספריות ממשק של צד שלישי (Telerik,‏ DevExpress) לפני שבדקתם

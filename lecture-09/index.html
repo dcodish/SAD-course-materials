@@ -216,7 +216,7 @@
             <div class="arw">←</div>
             <div class="ph"><div class="n">4.5</div><div class="w">נתוני דמה</div></div>
             <div class="arw">←</div>
-            <div class="ph"><div class="n">5</div><div class="w">שלד <span class="en">C#</span> + ישויות + <b>כל הלוגיקה</b> + כניסה</div></div>
+            <div class="ph"><div class="n">5</div><div class="w">שלד <span class="en">C#</span> + ישויות + <b>כל הלוגיקה</b> + עיצוב וכניסה</div></div>
             <div class="arw">←</div>
             <div class="ph"><div class="n">6</div><div class="w">כל מסכי ה-<span class="en">CRUD</span></div></div>
           </div>
@@ -1806,6 +1806,53 @@
       </aside>
     <div class="acro-footer"><span class="acro"><span class="en">CRUD</span> = <span class="en">Create, Read, Update, Delete</span> · יצירה, קריאה, עדכון, מחיקה</span></div>
     </section>
+    <section data-slug="phase55-design">
+      <div class="sdlc-chip" title="שלב 6 מתוך 8 ב-SDLC"><span class="sdlc-chip-dot"></span>פיתוח</div>
+      <style>
+        section[data-slug="phase55-design"] > .body { display:flex; flex-direction:column; gap:12px; }
+        section[data-slug="phase55-design"] .main { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:1fr 1.25fr; gap:18px; }
+        section[data-slug="phase55-design"] .steps { display:flex; flex-direction:column; gap:10px; min-height:0; }
+        section[data-slug="phase55-design"] .st { display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:start; border:1.5px solid #cbd5e1; border-radius:12px; background:#f8fafc; padding:10px 14px; }
+        section[data-slug="phase55-design"] .st .n { width:32px; height:32px; border-radius:999px; background:var(--blue); color:#fff; font-size:17px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+        section[data-slug="phase55-design"] .st .t { font-size:19.5px; line-height:1.42; color:var(--body); }
+        section[data-slug="phase55-design"] .st .t b { color:var(--dark-blue); }
+        section[data-slug="phase55-design"] .shot { margin:0; min-height:0; display:flex; align-items:flex-start; justify-content:center; }
+        section[data-slug="phase55-design"] .shot img { max-width:100%; max-height:100%; border:1.5px solid #cbd5e1; border-radius:10px; object-fit:contain; }
+        section[data-slug="phase55-design"] .callout { font-size:18.5px; line-height:1.42; padding:9px 14px; flex:0 0 auto; }
+        section[data-slug="phase55-design"] .callout .label { font-size:17.5px; }
+        section[data-slug="phase55-design"] code.inline { font-size:17px; }
+        section[data-slug="phase55-design"] .bottom-line { margin:0; font-size:20px; }
+      </style>
+      <h1>שלב 5.5 א׳: בוחרים עיצוב</h1>
+      <div class="subtitle">לפני שנבנה מסך אחד, בוחרים איך המערכת תיראה</div>
+      <div class="body">
+        <div class="main">
+          <div class="steps">
+            <div class="st"><div class="n">1</div><div class="t"><b><span class="en">Claude</span> מכין דף</b> עם ארבעה עיצובים לפי הפרויקט שלכם: מי המשתמשים, מה הם עושים ומה האופי של הארגון.</div></div>
+            <div class="st"><div class="n">2</div><div class="t"><b>אתם בוחרים ומחליפים</b>: צבעים, תפריט, מסך כניסה, כפתורים, טבלאות, גופן וצפיפות. התצוגה משתנה מיד.</div></div>
+            <div class="st"><div class="n">3</div><div class="t"><b>העתקה ל-<span class="en">Claude</span></b>, והדבקה באותה שיחה. הבחירה נשמרת בקובץ אחד, <code class="inline">Theme.cs</code>, וכל המסכים מקבלים ממנו את העיצוב.</div></div>
+            <div class="callout ai">
+              <span class="label">עברית מימין לשמאל, מההרצה הראשונה</span>
+              <code class="inline">Theme.cs</code> מטפל גם בכיווניות, בתאריכים ובהודעות בעברית.
+            </div>
+            <div class="callout warn">
+              <span class="label">כבר יש לכם מסכים?</span>
+              <span class="en">commit</span>, ואז אותו <span class="en">Prompt</span>. הוא מעצב גם מסכים קיימים, בלי לגעת בלוגיקה.
+            </div>
+          </div>
+          <figure class="shot"><img src="assets/design-picker.png" alt="דף בחירת העיצוב: עיצובים וצבעים מימין, ותצוגה של מסך הניהול משמאל"></figure>
+        </div>
+        <p class="bottom-line">מתחרטים? פותחים שוב את הדף, בוחרים ומדביקים. המסכים עצמם לא משתנים.</p>
+      </div>
+      <aside class="notes">
+        כל מסך שנוצר אחרי הבחירה נולד מעוצב. מי שמעצב בסוף מתקן כל מסך מחדש, ולכן הבחירה באה לפני מסך הכניסה.
+        הדף מציג את הישויות והשדות של הפרויקט שלכם, לא דוגמה כללית. התחילו מהעיצוב הקרוב ביותר, החליפו מה שתרצו,
+        ועברו על שלוש הלשוניות: מסך כניסה, מסך בית ומסך ניהול.
+        הבחירה היא קטע קצר בראש הקובץ Theme.cs. המסכים עצמם לא קובעים צבע, גופן או כיווניות: כל מסך רק מסמן מה כל
+        פקד (כותרת, כפתור ראשי, כפתור מחיקה), ו-Theme קובע איך זה נראה. לכן החלפת עיצוב היא החלפה של קטע אחד.
+        מי שכבר בנה מסכים בשיעור הקודם: עושים commit, מריצים את אותו Prompt, ומשם ישר ל-6.2.
+      </aside>
+    </section>
     <section data-slug="phase55-login">
       <div class="sdlc-chip" title="שלב 6 מתוך 8 ב-SDLC"><span class="sdlc-chip-dot"></span>פיתוח</div>
       <style>
@@ -1837,7 +1884,7 @@
         section[data-slug="phase55-login"] .mk { display:inline-block; font-size:16px; font-weight:700; padding:4px 12px; border-radius:999px; line-height:1.35; }
         section[data-slug="phase55-login"] .mk.cmt { background:#DCFCE7; color:#166534; border:1.5px solid #86efac; }
       </style>
-      <h1>שלב 5.5: מסך הכניסה</h1>
+      <h1>שלב 5.5 ב׳: מסך הכניסה</h1>
       <div class="subtitle">כאן דיאגרמות העיצוב שלכם משתלמות ויזואלית</div>
       <div class="body">
 
@@ -1858,10 +1905,10 @@
           <div class="arw">←</div>
           <div class="fs fragment"><div class="n">3</div><div class="h">מעצב את הכניסה</div>
             <div class="opt"><b>(א)</b> התחברות ← מסך בית לכל תפקיד: כשיש כמה שחקנים אנושיים</div>
-            <div class="opt"><b>(ב)</b> תפריט שטוח: רק כשיש שחקן אחד, או שאין פרטי הזדהות בכלל</div></div>
+            <div class="opt"><b>(ב)</b> מסך בית אחד, בלי התחברות: כשיש שחקן אחד</div></div>
           <div class="arw">←</div>
           <div class="fs stop fragment"><div class="n">4</div><div class="h">מציע, וממתין לאישור שלכם</div>
-            <div class="d">רק אחרי שאישרתם הוא כותב את הקבצים: <code class="inline">LoginPanel</code>, מסכי הבית (כפתורי <span class="en">TODO</span> בינתיים), וסעיף <span class="en">Entry Flow</span> ב-<span class="en">CLAUDE.md</span>.</div></div>
+            <div class="d">רק אחרי שאישרתם הוא כותב את הקבצים: <code class="inline">LoginPanel</code>, מסכי הבית (הפריטים עדיין מציגים ״עוד לא נבנה״), וסעיף <span class="en">Entry Flow</span> ב-<span class="en">CLAUDE.md</span>.</div></div>
         </div>
 
         <div class="row">
@@ -1882,8 +1929,8 @@
 
       </div>
       <aside class="notes">
-        פרויקט הדוגמה נפתח בתפריט שטוח של כפתורים, בלי התחברות. לרוב הפרויקטים שלכם זה לא מספיק: יש כמה
-        שחקנים אנושיים, לכל אחד תרחישי השימוש שלו, והמסך הראשון צריך לשקף את זה.
+        לרוב הפרויקטים שלכם יש כמה שחקנים אנושיים, לכל אחד תרחישי השימוש שלו, והמסך הראשון צריך לשקף את זה.
+        המסכים האלה נבנים כבר בעיצוב שבחרתם ב-5.5 א׳.
         למה ההתחברות היא לא Use Case? כי היא לא מטרה עסקית של המשתמש: אף אחד לא נכנס למערכת ״כדי להתחבר״.
         היא דרישה לא-פונקציונלית (אבטחה). ובכל זאת, היא המסך הראשון, ולכן בונים אותה כבר עכשיו.
         Claude לא ממציא את ההתחברות: הוא מוצא בדיאגרמת המחלקות את הישויות שמחזיקות מייל וסיסמה, וכל אחת
@@ -1927,7 +1974,7 @@
         section[data-slug="phase6-remaining"] .either .label { font-size:16.5px; }
       </style>
       <h1>שלב 6: כל מסכי ה-<span class="en">CRUD</span>, בבת אחת</h1>
-      <div class="subtitle">מסך לכל ישות, לפי מסכי פרויקט הדוגמה, ב-<span class="en">Prompt</span> אחד</div>
+      <div class="subtitle">מסך לכל ישות, בעיצוב שבחרתם, ב-<span class="en">Prompt</span> אחד</div>
       <div class="body">
 
         <div class="marks">
@@ -1939,19 +1986,19 @@
             <h3>6.1: Prompt אחד, כל המסכים</h3>
             <div class="how"><span class="en">Claude</span> מייצר את כל המסכים, מחבר כל אחד תחת מסך הבית של התפקיד שלו, ומדווח מה נבנה.</div>
             <div class="big">8–10 <span style="font-size:20px;color:var(--body);font-weight:700;">מסכים במכה</span></div>
-            <div class="pr">For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `&lt;EntityName&gt;Panel.cs` ... Follow the CRUD panels in `cloned/example_project/` exactly ...</div>
+            <div class="pr">For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `&lt;EntityName&gt;Panel.cs` ... Follow `cloned/example_project/WorkerPanel` exactly ...</div>
             <div class="pc">
-              <div class="pro"><b>למה זה עובד</b>מחלקות הישויות ומסכי הבית כבר בנויים; מסכי הדוגמה הם התבנית.</div>
+              <div class="pro"><b>למה זה עובד</b>מחלקות הישויות ומסכי הבית כבר בנויים; <span class="en">WorkerPanel</span> מפרויקט הדוגמה הוא התבנית.</div>
               <div class="con"><b>שימו לב</b>טעות בתבנית מתפשטת לכל המסכים. לכן מריצים ובודקים (6.2, 6.3).</div>
             </div>
           </div>
           <div class="chk fragment">
             <h3>📋 מה ה-<span class="en">Prompt</span> מבקש, לכל ישות</h3>
             <ul>
-              <li>מסך <code class="inline">&lt;Entity&gt;Panel.cs</code>: רשימה, שדות, וכפתורי שמירה, עדכון, מחיקה וחזרה, בעברית.</li>
+              <li>מסך <code class="inline">&lt;Entity&gt;Panel.cs</code>: רשימה, שדות, וכפתורי שמירה, מחיקה, רשומה חדשה וחזרה, בעברית.</li>
               <li>כל כפתור קורא למתודת הישות (<span class="en">createXyz / updateXyz / deleteXyz</span>). החוקים כבר שם: המסך רק מציג את ההודעה.</li>
               <li>כפתור לכל פעולה של הישות (אישור, ביטול, שיבוץ). הסטטוס עצמו לקריאה בלבד.</li>
-              <li>המסך מחובר תחת מסך הבית של התפקיד שמבצע את ה-<span class="en">Use Case</span>, במקום כפתור ה-<span class="en">TODO</span>.</li>
+              <li>המסך מחובר תחת מסך הבית של התפקיד שמבצע את ה-<span class="en">Use Case</span>, ופריט התפריט שלו מתחיל לעבוד.</li>
               <li>בסוף: דוח של כל המסכים שנוצרו ולאיזה מסך בית כל אחד חובר.</li>
             </ul>
           </div>
@@ -1960,7 +2007,7 @@
       </div>
       <aside class="notes">
         כאן רואים מה סוכן AI נותן: שמונה עד עשרה מסכים ב-Prompt אחד. זה עובד כי כל מה שהמסכים נשענים עליו כבר קיים:
-        מחלקות הישויות (5.3), מסך הכניסה ומסכי הבית לכל תפקיד (5.5), ומסכי פרויקט הדוגמה כתבנית.
+        מחלקות הישויות (5.3), מסך הכניסה ומסכי הבית לכל תפקיד (5.5), העיצוב שבחרתם, ומסך WorkerPanel מפרויקט הדוגמה כתבנית.
         אם Claude הבין את התבנית לא נכון, אותה טעות תופיע בכל המסכים, ולכן ההרצה והבדיקה בשקף הבא חשובות.
       </aside>
     <div class="acro-footer"><span class="acro"><span class="en">CRUD</span> = <span class="en">Create, Read, Update, Delete</span> · יצירה, קריאה, עדכון, מחיקה</span> &nbsp;·&nbsp; <span class="acro"><span class="en">AI</span> = <span class="en">Artificial Intelligence</span> · בינה מלאכותית</span></div>
@@ -2001,7 +2048,7 @@
         section[data-slug="phase6-run"] .bottom-line { margin:0; font-size:20px; }
       </style>
       <h1>שלבים 6.2 + 6.3: מריצים ובודקים</h1>
-      <div class="subtitle">הבנייה נשארת אצל <span class="en">Claude</span>; את האפליקציה מריצים מ-<span class="en">Visual Studio</span></div>
+      <div class="subtitle"><span class="en">Claude</span> בונה, מתקן ובודק. המערכת נפתחת רק כשהכול תקין</div>
       <div class="body">
 
         <div class="marks">
@@ -2010,10 +2057,13 @@
 
         <div class="main">
           <div class="p57 fragment">
-            <div class="top"><div class="n">6.2</div><h3>עוברים ל-<span class="en">Visual Studio</span> ומריצים</h3></div>
+            <div class="top"><div class="n">6.2</div><h3>הרצה ראשונה, דרך <span class="en">Claude</span></h3></div>
+            <div class="pr">Get our system to its first run. Work through these steps in order. ...</div>
             <div class="vs">
-              <div class="k">פתיחה</div><div class="v"><span class="en">File → Open → Project/Solution</span> ← קובץ ה-<code class="inline">.sln</code> שבשורש הפרויקט</div>
-              <div class="k">הרצה</div><div class="v"><span class="key">F5</span>, ועוברים את המסלול:</div>
+              <div class="k">1</div><div class="v">בונה, ומתקן כל שגיאה במקור שלה</div>
+              <div class="k">2</div><div class="v">בודק חיבור לבסיס הנתונים ו-<span class="en">Stored Procedures</span></div>
+              <div class="k">3</div><div class="v">בודק עברית וכיווניות, ומסתכל על צילום של כל מסך</div>
+              <div class="k">4</div><div class="v">ורק אז מריץ. עכשיו <b>אתם</b> עוברים את המסלול:</div>
             </div>
             <div class="path">
               <div class="s"><span>התחברות</span></div><div class="a">←</div>
@@ -2021,10 +2071,9 @@
               <div class="s"><span><span class="en">CRUD</span></span></div><div class="a">←</div>
               <div class="s db"><span>אימות ב-<span class="en">DB</span> דרך <span class="en">MCP</span></span></div>
             </div>
-            <div class="pr">Use the mssql MCP to run `SELECT * FROM &lt;entity_table&gt;`. Show me what's in the DB right now.</div>
             <div class="callout warn">
-              <span class="label">⚠️ עוצרים את ההרצה (<span class="key">Shift+F5</span>) לפני שמבקשים מ-<span class="en">Claude</span> לבנות שוב</span>
-              אחרת הבנייה נכשלת על קובץ נעול.
+              <span class="label">⚠️ סוגרים את האפליקציה לפני שמבקשים מ-<span class="en">Claude</span> לבנות שוב</span>
+              אחרת הבנייה נכשלת על קובץ נעול. אפשר להריץ גם מ-<span class="en">Visual Studio</span>: קובץ ה-<code class="inline">.sln</code> ו-<span class="key">F5</span>.
             </div>
           </div>
 
@@ -2035,7 +2084,7 @@
               <li>יצירה, עדכון ומחיקה על <b>שניים-שלושה</b> מסכים: ישות בסיס ומחלקת קישור. עובד בשניהם? סביר מאוד שהשאר תקינים.</li>
               <li>הכפתורים קוראים למתודות הישות, ו״חזרה״ מחזירה למסך הבית של התפקיד.</li>
               <li>תוויות בעברית בלי ״?????״, והרשימות מציגות את נתוני הדמה.</li>
-              <li>במסכי הבית לא נשארו כפתורי ״עוד לא מומש״ ל-<span class="en">Use Cases</span> שבהיקף.</li>
+              <li>במסכי הבית לא נשארו פריטים של ״עוד לא נבנה״ ל-<span class="en">Use Cases</span> שבהיקף.</li>
               <li>בעיה שחוזרת בכל המסכים? <span class="en">Prompt</span> אחד שמתקן את כולם.</li>
             </ul>
           </div>
@@ -2045,12 +2094,14 @@
 
       </div>
       <aside class="notes">
-        6.2: Claude ממשיך לבנות ולתקן, אבל את האפליקציה מריצים ב-Visual Studio. עוברים את כל המסלול: מתחברים
-        כמשתמש בדיקה מנתוני הדמה, מגיעים למסך הבית של התפקיד, נכנסים למסך CRUD, יוצרים, מעדכנים ומוחקים
-        שורה, ואז מבקשים מ-Claude לבדוק דרך ה-MCP שהשינוי באמת הגיע לבסיס הנתונים. מסך שמציג ״נשמר״ אינו
-        הוכחה: השורה בטבלה היא ההוכחה.
-        הטעות הנפוצה: להשאיר את האפליקציה רצה ולבקש מ-Claude לבנות שוב. הקובץ שנבנה נעול כל עוד התוכנית רצה,
-        והבנייה נכשלת בהודעה מבלבלת. Shift+F5 קודם.
+        6.2: בהרצה הראשונה צצות לפעמים שגיאות. במקום להעתיק אותן מ-Visual Studio, נותנים ל-Claude לבנות, לתקן ולבדוק
+        בעצמו. הוא גם מצלם כל מסך ומסתכל עליו: עברית שלא מיושרת, טקסט חתוך, טבלה ריקה. האפליקציה נפתחת רק כשהכול תקין.
+        Claude בודק שהמסכים נפתחים. רק אתם יכולים לבדוק שהם עושים את מה שהם צריכים: מתחברים כמשתמש בדיקה מנתוני הדמה,
+        מגיעים למסך הבית של התפקיד, יוצרים, מעדכנים ומוחקים שורה, ואז מבקשים מ-Claude לבדוק דרך ה-MCP שהשינוי הגיע לבסיס
+        הנתונים. מסך שמציג ״נשמר״ אינו הוכחה: השורה בטבלה היא ההוכחה.
+        קרסה האפליקציה בזמן השימוש? הפרטים נשמרים ב-error.log ליד קובץ ההרצה. מבקשים מ-Claude לקרוא אותו ולתקן.
+        Visual Studio נשאר שימושי להזזת פקדים עם העכבר ולעצירת הקוד בשורה מסוימת.
+        הטעות הנפוצה: להשאיר את האפליקציה פתוחה ולבקש מ-Claude לבנות שוב. הקובץ נעול, והבנייה נכשלת בהודעה מבלבלת.
         6.3: כל המסכים נוצרו מאותה תבנית, ולכן טעות בתבנית חוזרת בכולם. בודקים שניים-שלושה לעומק ועוברים על
         השאר בסריקה. מצאתם בעיה שחוזרת? Prompt אחד שמתקן את כולם, לא תיקון ידני מסך אחרי מסך.
         אם משהו נכשל: ל-Claude יש את כל ההקשר (פרויקט הדוגמה, הקוד שלכם, בסיס הנתונים). תארו את התסמין ותנו לו
@@ -2280,8 +2331,8 @@
           </div>
           <div class="ph p10 fragment">
             <div class="top"><div class="n">10</div><h3>ליטוש הממשק</h3></div>
-            <div class="what">מעצבים ב-<span class="en">Claude Design</span> או בכל כלי אחר, ו-<span class="en">Claude Code</span> מממש.</div>
-            <div class="shape"><span class="k">הצורה</span>משנים רק את <code class="inline">Designer.cs</code> (פריסה ועיצוב), לא את הלוגיקה. מסך אחד נראה נכון? שפת העיצוב נכתבת ל-<span class="en">CLAUDE.md</span> ומוחלת על כולם.</div>
+            <div class="what">העיצוב הכללי כבר נבחר ב-5.5. כאן משפרים מסך מסוים: מעצבים ב-<span class="en">Claude Design</span>, ו-<span class="en">Claude Code</span> מממש.</div>
+            <div class="shape"><span class="k">הצורה</span>פריסה ב-<code class="inline">Designer.cs</code>, צבעים וגופנים רק ב-<code class="inline">Theme.cs</code>. לא נוגעים בלוגיקה.</div>
             <div class="chk"><b>לא עושים:</b> מעבר מ-<span class="en">WinForms</span> לטכנולוגיה אחרת באמצע: זו כתיבה מחדש.</div>
           </div>
         </div>
@@ -2295,8 +2346,8 @@
         כבר כתוב כמתודה ב-C# משלב 5.4. אם המספרים בדוח שגויים, הבאג במתודת החישוב. לא כותבים GROUP BY ב-SQL.
         תרחישים מורכבים (9) דומים למעבר במכונת מצבים, אבל ברמת ה-Use Case: פעולה אחת שמעדכנת כמה ישויות. הבדיקה
         החשובה היא מקרה הכישלון: אם תנאי אחד נכשל, אסור שיישאר בבסיס הנתונים שינוי חלקי.
-        ליטוש (10) הוא עניין של טעם. הכלל: לא שוברים התנהגות בשם המראה. העיצוב נוגע בקובץ הפריסה, לא בלוגיקה,
-        ואחרי שמסך אחד נראה נכון כותבים את כללי העיצוב ל-CLAUDE.md כדי שכל המסכים הבאים ירשו אותם.
+        ליטוש (10) הוא למסך שצריך יותר מהתבנית, למשל לוח בקרה או יומן. הכלל: לא שוברים התנהגות בשם המראה. רוצים רק
+        צבעים או גופן אחרים? פותחים שוב את דף בחירת העיצוב מ-5.5, בלי השלב הזה.
         סטודנטים שהפנימו את משמעת הבדיקה בשלבים 1-7 יעברו את 8-10 מהר.
       </aside>
     <div class="acro-footer"><span class="acro"><span class="en">CRUD</span> = <span class="en">Create, Read, Update, Delete</span> · יצירה, קריאה, עדכון, מחיקה</span></div>
