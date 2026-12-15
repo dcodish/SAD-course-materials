@@ -1989,7 +1989,7 @@
             <div class="pr">For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `&lt;EntityName&gt;Panel.cs` ... Follow `cloned/example_project/WorkerPanel` exactly ...</div>
             <div class="pc">
               <div class="pro"><b>למה זה עובד</b>מחלקות הישויות ומסכי הבית כבר בנויים; <span class="en">WorkerPanel</span> מפרויקט הדוגמה הוא התבנית.</div>
-              <div class="con"><b>שימו לב</b>טעות בתבנית מתפשטת לכל המסכים. לכן מריצים ובודקים (6.2, 6.3).</div>
+              <div class="con"><b>שימו לב</b>טעות בתבנית מתפשטת לכל המסכים. לכן מריצים ובודקים (6.2 עד 6.4).</div>
             </div>
           </div>
           <div class="chk fragment">
@@ -2020,14 +2020,15 @@
         section[data-slug="phase6-run"] .mk { display:inline-block; font-size:16px; font-weight:700; padding:4px 12px; border-radius:999px; line-height:1.35; }
         section[data-slug="phase6-run"] .mk.cmt { background:#DCFCE7; color:#166534; border:1.5px solid #86efac; }
         section[data-slug="phase6-run"] .main { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:1.45fr 1fr; gap:14px; }
-        section[data-slug="phase6-run"] .p56 { padding:14px 20px; display:flex; flex-direction:column; gap:12px; }
+        section[data-slug="phase6-run"] .p56 { padding:10px 18px; display:flex; flex-direction:column; gap:7px; }
         section[data-slug="phase6-run"] .p56 .n, section[data-slug="phase6-run"] .p57 .n { font-size:28px; font-weight:800; color:var(--blue); line-height:1; }
         section[data-slug="phase6-run"] .p56 h3, section[data-slug="phase6-run"] .p57 h3 { font-size:23px; font-weight:800; color:var(--dark-blue); margin:0; }
         section[data-slug="phase6-run"] .p56 p { margin:0; font-size:20.5px; line-height:1.5; color:var(--body); }
         section[data-slug="phase6-run"] .p56 ul { margin:0; padding-inline-start:20px; }
-        section[data-slug="phase6-run"] .p56 li { font-size:19.5px; line-height:1.45; margin-bottom:10px; color:var(--body); }
+        section[data-slug="phase6-run"] .p56 li { font-size:19.5px; line-height:1.35; margin-bottom:5px; color:var(--body); }
         section[data-slug="phase6-run"] .p57 { background:#E1EFF7; border:2px solid var(--blue); border-radius:16px; padding:12px 18px;
           display:flex; flex-direction:column; justify-content:space-between; gap:10px; min-height:0; }
+        section[data-slug="phase6-run"] .p56 .top { display:flex; align-items:baseline; gap:12px; }
         section[data-slug="phase6-run"] .p57 .top { display:flex; align-items:baseline; gap:12px; }
         section[data-slug="phase6-run"] .p57 .sub { font-size:18px; color:var(--body); line-height:1.4; }
         section[data-slug="phase6-run"] .vs { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; align-items:center; }
@@ -2047,7 +2048,7 @@
         section[data-slug="phase6-run"] code.inline { font-size:15px; }
         section[data-slug="phase6-run"] .bottom-line { margin:0; font-size:20px; }
       </style>
-      <h1>שלבים 6.2 + 6.3: מריצים ובודקים</h1>
+      <h1>שלבים 6.2 עד 6.4: מריצים ובודקים</h1>
       <div class="subtitle"><span class="en">Claude</span> בונה, מתקן ובודק. המערכת נפתחת רק כשהכול תקין</div>
       <div class="body">
 
@@ -2078,14 +2079,17 @@
           </div>
 
           <div class="card p56 fragment">
-            <div class="n">6.3</div>
-            <h3>בודקים את כל המסכים</h3>
+            <div class="top"><div class="n">6.3</div><h3><span class="en">Claude</span> בודק דרך המסכים</h3></div>
+            <div class="pr">Test our system through its screens ...</div>
             <ul>
-              <li>יצירה, עדכון ומחיקה על <b>שניים-שלושה</b> מסכים: ישות בסיס ומחלקת קישור. עובד בשניהם? סביר מאוד שהשאר תקינים.</li>
-              <li>הכפתורים קוראים למתודות הישות, ו״חזרה״ מחזירה למסך הבית של התפקיד.</li>
-              <li>תוויות בעברית בלי ״?????״, והרשימות מציגות את נתוני הדמה.</li>
-              <li>במסכי הבית לא נשארו פריטים של ״עוד לא נבנה״ ל-<span class="en">Use Cases</span> שבהיקף.</li>
-              <li>בעיה שחוזרת בכל המסכים? <span class="en">Prompt</span> אחד שמתקן את כולם.</li>
+              <li>נכנס בכל תפקיד, ממלא שדות ולוחץ על כל הכפתורים.</li>
+              <li>מנסה להפר כל חוק עסקי, ובודק מה <b>באמת</b> נשמר בבסיס הנתונים.</li>
+              <li>מתקן את הקוד עד שהבדיקות עוברות. הנתונים שלכם לא משתנים.</li>
+            </ul>
+            <div class="top"><div class="n">6.4</div><h3>בודקים בעצמכם</h3></div>
+            <ul>
+              <li>קוראים את <code class="inline">report.md</code>: ״צפוי״ תואם למסמכים?</li>
+              <li>מנסים להפר שניים-שלושה חוקים ביד.</li>
             </ul>
           </div>
         </div>
@@ -2102,8 +2106,12 @@
         קרסה האפליקציה בזמן השימוש? הפרטים נשמרים ב-error.log ליד קובץ ההרצה. מבקשים מ-Claude לקרוא אותו ולתקן.
         Visual Studio נשאר שימושי להזזת פקדים עם העכבר ולעצירת הקוד בשורה מסוימת.
         הטעות הנפוצה: להשאיר את האפליקציה פתוחה ולבקש מ-Claude לבנות שוב. הקובץ נעול, והבנייה נכשלת בהודעה מבלבלת.
-        6.3: כל המסכים נוצרו מאותה תבנית, ולכן טעות בתבנית חוזרת בכולם. בודקים שניים-שלושה לעומק ועוברים על
-        השאר בסריקה. מצאתם בעיה שחוזרת? Prompt אחד שמתקן את כולם, לא תיקון ידני מסך אחרי מסך.
+        6.3: Claude כותב בדיקות שמפעילות את המסכים כמו משתמש: כניסה בכל תפקיד, הוספה, עדכון ומחיקה, וניסיון להפר כל חוק.
+        כך מוצאים שגיאות שלא רואים בתמונה: לקוח שרואה נתונים של אחרים, חוק שלא נאכף, רשימה במסך שלא תואמת לבסיס הנתונים.
+        כל בדיקה מבטלת בסופה את השינויים שלה, ולכן נתוני הדמה נשארים כמו שהיו. הבדיקות נשארות בפרויקט ומריצים אותן שוב
+        אחרי כל שינוי גדול.
+        6.4: הבדיקה טובה רק כמו ההבנה של Claude את המסמכים. אם הוא הבין חוק לא נכון, גם הקוד וגם הבדיקה שגויים, והבדיקה
+        עוברת. לכן קוראים את העמודה ״צפוי״ מול המסמכים, ומנסים כמה חוקים ביד. מצאתם בעיה שחוזרת? Prompt אחד שמתקן את כולם, לא תיקון ידני מסך אחרי מסך.
         אם משהו נכשל: ל-Claude יש את כל ההקשר (פרויקט הדוגמה, הקוד שלכם, בסיס הנתונים). תארו את התסמין ותנו לו
         לאבחן. אחרי ה-commit, שאר חברי הקבוצה מושכים את השינויים ובונים אצלם.
       </aside>

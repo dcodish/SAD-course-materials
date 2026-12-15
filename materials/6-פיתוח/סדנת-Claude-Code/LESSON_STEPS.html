@@ -2008,16 +2008,17 @@ procedures we already have. Do not write calculations, conditions,
 <li><strong>Actions that save more than one row must succeed or fail
 together.</strong> Add a method
 <code>execute_transaction(List&lt;SqlCommand&gt;)</code> to
-<code>SQL_CON</code>: it runs all the commands on one connection inside
-one <code>SqlTransaction</code>, commits at the end, rolls back on any
-error, shows one message only, and returns <code>true</code> or
-<code>false</code>. To use it, separate building the command from
-running it in <code>createXyz</code>, <code>updateXyz</code> and
-<code>deleteXyz</code>. A new object that is part of such an action is
-constructed with <code>is_new = false</code> and an ID from
-<code>getNextXyzId()</code>. Add it to its <code>Program</code> list
-only after the commit; if the transaction fails, restore the previous
-values of the objects you changed.</li>
+<code>SQL_CON</code>, if it is not there yet, like the one in
+<code>cloned/example_project/SQL_CON.cs</code>: it runs all the commands
+on one connection inside one <code>SqlTransaction</code>, commits at the
+end, rolls back on any error, shows one message only, and returns
+<code>true</code> or <code>false</code>. To use it, separate building
+the command from running it in <code>createXyz</code>,
+<code>updateXyz</code> and <code>deleteXyz</code>. A new object that is
+part of such an action is constructed with <code>is_new = false</code>
+and an ID from <code>getNextXyzId()</code>. Add it to its
+<code>Program</code> list only after the commit; if the transaction
+fails, restore the previous values of the objects you changed.</li>
 <li><strong>Actions started by time</strong> (reminders, expiry,
 automatic closing): write the method and call it from
 <code>Program</code> after <code>initLists()</code>, so it runs every
@@ -2167,14 +2168,15 @@ error handling with <code>error.log</code>, and the
 login button, the brand area with the system name. On click, go through
 every credential-holding entity’s in-memory list
 (<code>Program.Employees</code>, <code>Program.UserProfiles</code>,
-etc.) in priority order, match email + password, and open the role’s
-home on the first match. Show a Hebrew message with
+etc.) staff before customers, match email + password, and open the
+role’s home on the first match. Pass the matching object to the
+constructor of the home panel. Show a Hebrew message with
 <code>Theme.Error</code> if there is no match. Per
 <code>PATTERNS.md</code>, login is a technical artifact, not a UC.</li>
 <li><strong>Optional dev shortcut</strong>: a small secondary button
-labelled “כניסת מפתח” that skips authentication and opens a panel
-listing every panel in the app. Useful for development; remove it before
-submission.</li>
+labelled “כניסת מפתח” that skips authentication and opens a panel with
+one tile per screen, labelled with the screen’s Hebrew title. Useful for
+development; remove it before submission.</li>
 <li>One <code>&lt;Role&gt;HomePanel.cs</code> (+ Designer) per role,
 built like the sample’s <code>CRUDPanel</code>: one list of
 <code>MenuEntry</code> with that role’s UCs (read them from
@@ -2258,6 +2260,9 @@ in our scope, generate its panel <code>&lt;EntityName&gt;Panel.cs</code>
 or edit one row, Save / Delete / New / Back buttons, Hebrew UI text. For
 each:</p>
 <ul>
+<li>Read “RTL Layout for Hebrew UI” and “Visual Design” in
+<code>cloned/PATTERNS.md</code> first: they apply even if our
+<code>CLAUDE.md</code> has an older version of them.</li>
 <li>Follow <code>cloned/example_project/WorkerPanel</code> exactly: its
 event handlers, its Designer.cs structure (a list in a card, a details
 card beside it, layout panels and no fixed positions), roles marked with
@@ -2271,10 +2276,22 @@ every delete asks <code>Theme.Confirm</code> first.</li>
 method and show the Hebrew message it returns. Do not write rules or
 calculations in the panel: they are already in the entity classes
 (<code>docs/design/logic-map.md</code> lists every method).</li>
-<li>The status field is read-only. For every action method of the entity
-that this actor performs (approve, cancel, assign and so on), add a
-button with a Hebrew verb. It calls the method, shows the message if the
-action was refused, and refreshes the list.</li>
+<li><strong>Who sees what:</strong> for every screen decide which actor
+uses it, from the use cases. An actor who handles only their own data (a
+customer, for example) sees, edits and cancels only their own rows,
+never other people’s details. Such a panel has one constructor, and it
+takes the user: <code>new &lt;EntityName&gt;Panel(user)</code>. The list
+is filtered by that user, the combo box that chooses the customer is
+hidden, and a new row is saved for that user. If staff use the same
+panel, they pass <code>null</code> and see all the rows.
+<code>WatchOrdersPanel</code> in the sample receives the logged-in user
+this way.</li>
+<li>The status field is read-only. A new row gets its first status from
+the entity class, not from the panel; if no method sets it, add one
+there. For every action method of the entity that this actor performs
+(approve, cancel, assign and so on), add a button with a Hebrew verb. It
+calls the method, shows the message if the action was refused, and
+refreshes the list.</li>
 <li>Calculated values are shown by calling the method that computes
 them.</li>
 <li>Wire each button to the entity’s
@@ -2286,10 +2303,17 @@ static list to <code>Program.cs</code> in the load order documented in
 <li>Wire each panel under the role home panel whose actor owns that UC
 (read <code>docs/00e-use-cases.md</code> and the “Entry Flow” section in
 <code>CLAUDE.md</code>), replacing the <code>null</code> in that home’s
-<code>MenuEntry</code> with
-<code>() =&gt; new &lt;EntityName&gt;Panel()</code>. The Back button
-returns to that role’s home.</li>
+<code>MenuEntry</code> with a call that creates the panel:
+<code>() =&gt; new &lt;EntityName&gt;Panel(user)</code> in the home of
+an actor who sees only their own data,
+<code>() =&gt; new &lt;EntityName&gt;Panel(null)</code> in a staff home
+that uses the same panel, and
+<code>() =&gt; new &lt;EntityName&gt;Panel()</code> when only staff use
+it. The Back button returns to that role’s home.</li>
 </ul>
+<p>Before you finish, open the home panel of every actor who sees only
+their own data, and check that each of its entries passes the user and
+that the panel filters its list by it. Fix what does not.</p>
 <p>Report at the end which panels (and any entity classes) you
 generated, which role home each panel was wired under, and which methods
 in <code>docs/design/logic-map.md</code> no screen calls yet (reports
@@ -2313,9 +2337,14 @@ delete code, comment it out or bypass a check just to make it
 compile.</li>
 <li><strong>Database.</strong> Check that the app can connect with the
 connection string it uses, and that every stored procedure the code
-calls exists in the database with the same parameters. If the problem is
-a password, the Azure firewall or the network, stop and tell me exactly
-what to do.</li>
+calls exists in the database with the same parameters. Compare our
+<code>SQL_CON.cs</code> and entity classes with the sample’s
+(<code>cloned/example_project/SQL_CON.cs</code> and
+<code>Worker.cs</code>): <code>createXyz</code>, <code>updateXyz</code>
+and <code>deleteXyz</code> return <code>true</code> or
+<code>false</code>, and the lists in <code>Program</code> change only
+when the database did. If the problem is a password, the Azure firewall
+or the network, stop and tell me exactly what to do.</li>
 <li><strong>Hebrew.</strong> Check the code against “RTL Layout for
 Hebrew UI” in <code>CLAUDE.md</code> (if that section is missing or
 older, use the one in <code>cloned/PATTERNS.md</code>), and fix what
@@ -2369,7 +2398,90 @@ cause.</p>
 שבשורש הפרויקט, ו-F5 (עצירה: Shift+F5). הוא שימושי כשרוצים להזיז פקדים
 עם העכבר ב-Designer, או לעצור את הקוד בשורה מסוימת. להרצות הראשונות
 המסלול דרך Claude מהיר יותר.</p>
-<h3 id="שלב-6.3-בדיקה">שלב 6.3: בדיקה</h3>
+<h3 id="שלב-6.3-claude-בודק-את-המערכת-דרך-המסכים">שלב 6.3: Claude בודק
+את המערכת דרך המסכים</h3>
+<p>עכשיו Claude עובר על המערכת במקומכם, כמו משתמש: נכנס בכל תפקיד, פותח
+כל מסך, ממלא שדות, לוחץ על הכפתורים, מנסה להפר את החוקים העסקיים, ובודק
+מה באמת נשמר בבסיס הנתונים. כך מוצאים שגיאות שלא רואים בתמונה: לקוח
+שרואה נתונים של אחרים, חוק שלא נאכף, רשימה במסך שלא תואמת לבסיס
+הנתונים.</p>
+<p>הבדיקה לא משנה את הנתונים שלכם: כל השינויים מתבטלים בסופה. בזמן שהיא
+רצה כדאי שחברי הקבוצה לא יעבדו על בסיס הנתונים המשותף.</p>
+<blockquote class="prompt">
+<p>Test our system through its screens, the way a real user works with
+it, and fix what does not work.</p>
+<ol type="1">
+<li><strong>Set up the tool.</strong> If our app is running, ask me to
+close it. Run <code>git -C cloned pull</code>. Copy
+<code>cloned/example_project/ScreenTests.cs</code> to our project and
+change its namespace to ours. Compare our <code>Program.cs</code>,
+<code>SQL_CON.cs</code>, <code>Theme.cs</code>,
+<code>MenuEntry.cs</code> and <code>mainForm.cs</code> with the
+sample’s, and add what the tool needs: the <code>--test</code> mode,
+<code>beginTest</code> and <code>endTest</code>,
+<code>execute_transaction</code> that works inside a test, and
+<code>Theme.TestAnswer</code>. Do not change our design choices, our
+connection string or our logic. Every command to the database must go
+through <code>SQL_CON</code>: the tool runs each test in a transaction
+and cancels it at the end, so our data does not change.</li>
+<li><strong>Write the tests</strong> in the first part of the file,
+instead of the sample’s tests. Leave the second part as it is. What is
+expected comes from our documents and from the seed data, never from
+what the code does. In the source column write the <code>BR-n</code>,
+the <code>FR-n.m</code> or the use case. Cover:
+<ul>
+<li><strong>Every role:</strong> login, login with a wrong password, and
+<code>OpenAllScreens</code>.</li>
+<li><strong>Who sees what:</strong> an actor who handles only their own
+data sees only their own rows, in tables and in lists to choose from.
+Compare with the database.</li>
+<li><strong>Every CRUD screen:</strong> add a row with Hebrew text,
+update it and delete it with the real buttons, and check the database
+after each step.</li>
+<li><strong>Every row in <code>docs/design/logic-map.md</code> that a
+screen can reach:</strong> one case that must be refused (a Hebrew
+message appears and the database did not change), and one case right at
+the limit that must be accepted.</li>
+<li><strong>Every action button:</strong> the new status, and every
+other entity the action changes.</li>
+<li><strong>Every calculated value on a screen:</strong> work out the
+expected number by hand from the document, and write the calculation in
+a comment.</li>
+<li><strong>Deleting a row that other rows refer to:</strong> afterwards
+the list on the screen and the database agree.</li>
+</ul></li>
+<li><strong>Run and fix.</strong> Build, run
+<code>dotnet run --project &lt;our project folder&gt; -- --test docs/design/tests</code>,
+and read <code>report.md</code> and the pictures of the failed tests
+there. For each failure, check our documents to decide what is wrong. If
+it is the code, fix the code. If the test contradicts the documents, fix
+the test and tell me. Never delete a test or make it easier just so that
+it passes. Run again after every fix, up to five rounds.</li>
+<li><strong>Check that the data did not change:</strong> count the rows
+of every table before the first run and after the last one.</li>
+</ol>
+<p>At the end tell me in Hebrew, briefly: how many tests passed, which
+errors you found and fixed, what still fails, which screens are not
+built yet, which rules no screen can reach yet, and questions where our
+documents are not clear. Then list up to five things we should try by
+hand.</p>
+</blockquote>
+<p>פתחו את <code>docs/design/tests/report.md</code> וקראו את הטבלה: לכל
+בדיקה כתוב מה נבדק, לפי איזה חוק, מה היה צפוי ומה קרה בפועל.
+<strong>השוו את העמודה “צפוי” למסמכים שלכם.</strong> אם Claude הבין חוק
+לא נכון, גם הקוד וגם הבדיקה שגויים, והבדיקה עוברת. את זה רק אתם יכולים
+לגלות.</p>
+<p>הבדיקות נשארות בפרויקט. אחרי כל שינוי גדול, ובסוף כל אחד מהשלבים 7 עד
+9, הריצו אותן שוב:</p>
+<blockquote class="prompt">
+<p>Add screen tests for what we changed in this phase to
+<code>ScreenTests.cs</code>, in the same way as the existing ones. Then
+run all the tests
+(<code>dotnet run --project &lt;our project folder&gt; -- --test docs/design/tests</code>),
+and fix the code until they pass. Do not make an existing test easier;
+if it no longer matches our documents, tell me first.</p>
+</blockquote>
+<h3 id="שלב-6.4-בדיקה-שלכם">שלב 6.4: בדיקה שלכם</h3>
 <p>עברו על כל מסך:</p>
 <ul>
 <li><strong>מחלקות הישויות:</strong> לכל ישות שקיבלה מסך יש גם קובץ
