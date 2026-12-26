@@ -17,8 +17,8 @@
 - **הרצאה 6-7**: תרשים מחלקות (Class Diagram) → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-06-07/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-06-07.pdf) · _עודכן 08.12.2026_
 - **הרצאה 8**: תרשים מצבים (State Diagram) → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-08/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-08.pdf) · _עודכן 08.12.2026_
 - **הרצאה 9**: סדנת Claude Code: מהניתוח למערכת עובדת → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-09/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-09.pdf) · _עודכן 15.12.2026_
-- **הרצאה 10**: חקר ישימות והערכת חלופות → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-10/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-10.pdf) · _עודכן 08.12.2026_
-- **הרצאה 11**: מתודולוגיות פיתוח → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-11/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-11.pdf) · _עודכן 08.12.2026_
+- **הרצאה 10**: חקר ישימות והערכת חלופות → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-10/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-10.pdf) · _עודכן 26.12.2026_
+- **הרצאה 11**: מתודולוגיות פיתוח → [צפייה במצגת](https://dcodish.github.io/SAD-course-materials/lecture-11/) · [PDF להדפסה](Lectures%20PDF%20Format/lecture-11.pdf) · _עודכן 25.12.2026_
 
 עמוד נחיתה מסודר לכל ההרצאות: <https://dcodish.github.io/SAD-course-materials/>
 
